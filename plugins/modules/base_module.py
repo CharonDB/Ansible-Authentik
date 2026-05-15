@@ -3,12 +3,11 @@ from __future__ import absolute_import, division, print_function
 __metaclass__ = type
 
 import traceback
-import importlib
 from ansible.module_utils.basic import AnsibleModule
 from ansible.module_utils._text import to_text
 
 try:
-    from plugins.module_utils.authentik import (
+    from ansible_collections.authentik.authentik.plugins.module_utils.authentik import (
         AuthentikConnection,
         AuthentikError,
         AuthentikManager,
@@ -18,16 +17,25 @@ try:
 
 except ImportError:
     try:
-        _authentik_utils = importlib.import_module(
-            "ansible_collections.authentik.authentik.plugins.module_utils.authentik"
+        from plugins.module_utils.authentik import (
+            AuthentikConnection,
+            AuthentikError,
+            AuthentikManager,
         )
-        AuthentikConnection = _authentik_utils.AuthentikConnection
-        AuthentikError = _authentik_utils.AuthentikError
-        AuthentikManager = _authentik_utils.AuthentikManager
+
         HAS_LIB = True
     except ImportError:
         HAS_LIB = False
 
+
+DEFAULT_MODULE_ARGS = dict(
+    server_url=dict(type="str", required=True),
+    api_token=dict(type="str", required=False, no_log=True),
+    api_token_id=dict(type="str", required=False),
+    verify_ssl=dict(type="bool", default=True),
+    timeout=dict(type="int", default=30),
+    state=dict(type="str", choices=["present", "absent"], default="present"),
+)
 
 class AuthentikBaseModule:
     """Base class for Authentik Ansible modules"""
@@ -54,7 +62,7 @@ class AuthentikBaseModule:
         required_if: list = None,
     ):
         module = AnsibleModule(
-            argument_spec=module_args,
+            argument_spec={**DEFAULT_MODULE_ARGS, **(module_args or {})},
             supports_check_mode=check_mode,
             required_if=required_if,
         )

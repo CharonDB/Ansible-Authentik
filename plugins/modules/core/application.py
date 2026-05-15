@@ -10,7 +10,7 @@ try:
         AuthentikBaseModule,
     )
 except ImportError:
-    from plugins.module_utils.base_module import BaseModule
+    from plugins.module_utils.base_module import AuthentikBaseModule
 
 __metaclass__ = type
 
@@ -36,16 +36,10 @@ options:
 """
 
 MODULE_ARGS = dict(
-    server_url=dict(type="str", required=True),
-    api_token=dict(type="str", required=False, no_log=True),
-    api_token_id=dict(type="str", required=False),
-    verify_ssl=dict(type="bool", default=True),
-    timeout=dict(type="int", default=30),
     name=dict(type="str", required=True),
     slug=dict(type="str", required=True),
     state=dict(type="str", choices=["present", "absent"], default="present"),
 )
-CHECK_MODE_SUPPORTED = True
 REQUIRED_IF = [("state", "present", ["name"])]
 MODEL = "application"
 
@@ -123,4 +117,4 @@ class AuthentikApplicationModule(AuthentikBaseModule):
 
 
 if __name__ == "__main__":
-    AuthentikApplicationModule(MODULE_ARGS, CHECK_MODE_SUPPORTED, REQUIRED_IF).run()
+    AuthentikApplicationModule(MODULE_ARGS, False, REQUIRED_IF).run()
