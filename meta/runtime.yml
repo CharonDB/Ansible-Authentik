@@ -1,0 +1,7 @@
+---
+requires_ansible: ">=2.15"
+
+action_groups:
+  core:
+    - core.application
+    - core.token
