@@ -67,3 +67,14 @@ class AuthentikBaseModule:
         raise NotImplementedError(
             f"{self.__class__.__name__} must implement exec_module()"
         )
+
+    @property
+    def params(self):
+        return self.module.params
+
+    @property
+    def check_mode(self):
+        return self.module.check_mode
+
+    def fail(self, msg: str, **kwargs):
+        self.module.fail_json(msg=msg, **kwargs)
