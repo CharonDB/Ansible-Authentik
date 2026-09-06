@@ -68,10 +68,12 @@ class AuthentikBaseModule:
                 self.client.close()
 
     def exec_module(self, **kwargs):
-        raise NotImplementedError(
-            f"{self.__class__.__name__} must implement exec_module()"
-        )
+        current = self.get_resource()
 
+        if self.params["state"] == "absent":
+            return self.ensure_absent(current)
+
+        return self.ensure_present(current)
     # Properties
     @property
     def params(self):
