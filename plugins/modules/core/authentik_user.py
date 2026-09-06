@@ -3,8 +3,6 @@
 
 from __future__ import absolute_import, division, print_function
 
-import authentik_client
-import json
 
 try:
     from ansible_collections.authentik.authentik.plugins.module_utils.base_module import (
@@ -28,7 +26,7 @@ author:
 requirements:
     - authentik_client
 notes:
-    - Check mode is not supported.
+    - Check mode is supported.
     - This module requires access to an Authentik instance with appropriate API permissions.
     - Uses the /core/users API endpoints to manage user objects.
 extends_documentation_fragment:
@@ -116,17 +114,9 @@ class AuthentikUserModule(AuthentikBaseModule):
         return response.results[0]
 
     def create_resource(self):
-        response = self.client.core.core_users_list(
-            username=self.params["username"]
+        raise NotImplementedError(
+            f"{self.__class__.__name__} must implement create_resource()"
         )
-
-        if not response.results:
-            return None
-
-        if len(response.results) > 1:
-            self.fail("Multiple users matched")
-
-        return response.results[0]
 
     def delete_resource(self, current):
         self.client.core.core_users_destroy(
@@ -134,38 +124,8 @@ class AuthentikUserModule(AuthentikBaseModule):
         )
 
     def update_resource(self, current):
-        desired = self.desired_state()
-
-        # Later replace this with shared diff logic.
-        changes = {}
-
-        for key, value in desired.items():
-            if value is None:
-                continue
-
-            current_value = getattr(current, key, None)
-
-            if current_value != value:
-                changes[key] = value
-
-        if not changes:
-            return {
-                "changed": False,
-                "user": current.to_dict(),
-            }
-
-        if self.check_mode:
-            return {
-                "changed": True,
-                "user": current.to_dict(),
-            }
-
-        updated = ...
-
-        return {
-            "changed": True,
-            "user": updated.to_dict(),
-        }
+        raise NotImplementedError(
+            f"{self.__class__.__name__} must implement update_resource()"
 
     def desired_state(self):
         return {
