@@ -78,3 +78,55 @@ class AuthentikBaseModule:
 
     def fail(self, msg: str, **kwargs):
         self.module.fail_json(msg=msg, **kwargs)
+
+
+    # Ansible module result helpers
+    def ensure_present(self, current):
+    if current is None:
+        if self.check_mode:
+            return {"changed": True}
+
+        resource = self.create_resource()
+
+        return {
+            "changed": True,
+            AUTHENTIK_RESOURCE: self.serialize(resource),
+        }
+
+    return self.update_resource(current)
+
+
+    def ensure_absent(self, current):
+        if current is None:
+            return {
+                "changed": False,
+            }
+
+        if not self.check_mode:
+            self.delete_resource(current)
+
+        return {
+            "changed": True,
+        }
+
+    # Contracts
+    ## These methods MUST be implemented by subclasses
+    def get_resource(self):
+        raise NotImplementedError(
+            f"{self.__class__.__name__} must implement get_resource()"
+        )
+
+    def create_resource(self):
+        raise NotImplementedError(
+            f"{self.__class__.__name__} must implement create_resource()"
+        )
+    
+    def update_resource(self):
+        raise NotImplementedError(
+            f"{self.__class__.__name__} must implement update_resource()"
+        )
+
+    def delete_resource(self):
+        raise NotImplementedError(
+            f"{self.__class__.__name__} must implement delete_resource()"
+        )
