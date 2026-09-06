@@ -95,26 +95,7 @@ MODEL = "user"
 class AuthentikUserModule(AuthentikBaseModule):
     def __init__(self):
         super().__init__(
-            argument_spec={
-                "username": {
-                    "type": "str",
-                    "required": True,
-                },
-                "name": {
-                    "type": "str",
-                },
-                "email": {
-                    "type": "str",
-                },
-                "is_active": {
-                    "type": "bool",
-                },
-                "state": {
-                    "type": "str",
-                    "choices": ["present", "absent"],
-                    "default": "present",
-                },
-            },
+            argument_spec=MODULE_ARGS,
             supports_check_mode=True,
         )
     

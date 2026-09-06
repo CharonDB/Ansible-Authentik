@@ -28,12 +28,14 @@ AUTHENTIK_COMMON_ARGS = dict(
 
 class AuthentikBaseModule:
     def __init__(self, argument_spec=None, supports_check_mode=False, mutually_exclusive=None, required_together=None,requires_one_of=None,required_if=None):
-        spec = dict(AUTHENTIK_COMMON_ARGS)
+        ## Set default specs
+        self.argument_spec = dict(AUTHENTIK_COMMON_ARGS)
+        ## Add the specs from the subclass
         if argument_spec:
-            spec.update(argument_spec)
-        
+            self.argument_spec.update(argument_spec)
+
         self.module = AnsibleModule(
-            argument_spec=spec,
+            argument_spec=self.argument_spec,
             supports_check_mode=supports_check_mode,
             mutually_exclusive=mutually_exclusive,
             required_together=required_together,
