@@ -98,15 +98,6 @@ class AuthentikUserModule(AuthentikBaseModule):
             argument_spec=MODULE_ARGS,
             supports_check_mode=True,
         )
-    
-    def exec_module(self, **kwargs):
-        current = self.get_user()
-
-        if self.params["state"] == "absent":
-            return self.ensure_absent(current)
-
-        return self.ensure_present(current)
-
 
     def get_resource(self):
         response = self.client.core.core_users_list(
