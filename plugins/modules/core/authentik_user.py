@@ -15,6 +15,7 @@ except ImportError:
 
 __metaclass__ = type
 
+AUTHENTIK_RESOURCE = "user"
 DOCUMENTATION = """
 ---
 module: user
@@ -90,7 +91,6 @@ MODULE_ARGS = dict(
     state=dict(type="str", choices=["present", "absent"], default="present"),
 )
 REQUIRED_IF = [("state", "present", ["username"])]
-MODEL = "user"
 
 class AuthentikUserModule(AuthentikBaseModule):
     def __init__(self):
@@ -108,7 +108,7 @@ class AuthentikUserModule(AuthentikBaseModule):
         return self.ensure_present(current)
 
 
-def get_user(self):
+    def get_resource(self):
         response = self.client.core.core_users_list(
             username=self.params["username"],
         )
@@ -124,45 +124,25 @@ def get_user(self):
 
         return response.results[0]
 
-    def ensure_present(self, current):
-        if current is None:
-            return self.create_user()
+    def create_resource(self):
+        response = self.client.core.core_users_list(
+            username=self.params["username"]
+        )
 
-        return self.update_user(current)
+        if not response.results:
+            return None
 
-    def ensure_absent(self, current):
-        if current is None:
-            return {
-                "changed": False,
-            }
+        if len(response.results) > 1:
+            self.fail("Multiple users matched")
 
-        if not self.check_mode:
-            self.client.core.core_users_destroy(
-                id=current.pk,
-            )
+        return response.results[0]
 
-        return {
-            "changed": True,
-        }
+    def delete_resource(self, current):
+        self.client.core.core_users_destroy(
+            id=current.pk
+        )
 
-    def create_user(self):
-        desired = self.desired_state()
-
-        if self.check_mode:
-            return {
-                "changed": True,
-                "user": desired,
-            }
-
-        # Build Authentik SDK request object here
-        created = ...
-
-        return {
-            "changed": True,
-            "user": created.to_dict(),
-        }
-
-    def update_user(self, current):
+    def update_resource(self, current):
         desired = self.desired_state()
 
         # Later replace this with shared diff logic.

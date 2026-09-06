@@ -25,6 +25,7 @@ AUTHENTIK_COMMON_ARGS = dict(
     ),
     verify_ssl=dict(type="bool", default=True),
 )
+AUTHENTIK_RESOURCE = None
 
 class AuthentikBaseModule:
     def __init__(self, argument_spec=None, supports_check_mode=False, mutually_exclusive=None, required_together=None,requires_one_of=None,required_if=None):
@@ -45,6 +46,7 @@ class AuthentikBaseModule:
 
         self.client = None
 
+        ## TODO: Reevaluate module parameters, currently these have a discrepnacy
         try:
             self.client = AuthentikClient(
                 host=self.module.params["server_url"],
@@ -70,6 +72,7 @@ class AuthentikBaseModule:
             f"{self.__class__.__name__} must implement exec_module()"
         )
 
+    # Properties
     @property
     def params(self):
         return self.module.params
