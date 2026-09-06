@@ -116,7 +116,7 @@ class AuthentikBaseModule:
 
     # Contracts
     ## These methods MUST be implemented by subclasses
-    def get_resource(self):
+    def get_resource(self, resource_id=None):
         raise NotImplementedError(
             f"{self.__class__.__name__} must implement get_resource()"
         )
@@ -126,12 +126,17 @@ class AuthentikBaseModule:
             f"{self.__class__.__name__} must implement create_resource()"
         )
     
-    def update_resource(self):
+    def update_resource(self, current):
         raise NotImplementedError(
             f"{self.__class__.__name__} must implement update_resource()"
         )
 
-    def delete_resource(self):
+    def delete_resource(self, current):
         raise NotImplementedError(
             f"{self.__class__.__name__} must implement delete_resource()"
+        )
+    
+    def desired_state(self):
+        raise NotImplementedError(
+            f"{self.__class__.__name__} must implement desired_state()"
         )
