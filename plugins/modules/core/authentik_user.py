@@ -13,7 +13,6 @@ except ImportError:
 
 __metaclass__ = type
 
-AUTHENTIK_RESOURCE = "user"
 DOCUMENTATION = """
 ---
 module: user
@@ -91,6 +90,8 @@ MODULE_ARGS = dict(
 REQUIRED_IF = [("state", "present", ["username"])]
 
 class AuthentikUserModule(AuthentikBaseModule):
+    RESOURCE_NAME = "user"
+
     def __init__(self):
         super().__init__(
             argument_spec=MODULE_ARGS,
@@ -126,6 +127,7 @@ class AuthentikUserModule(AuthentikBaseModule):
     def update_resource(self, current):
         raise NotImplementedError(
             f"{self.__class__.__name__} must implement update_resource()"
+        )
 
     def desired_state(self):
         return {

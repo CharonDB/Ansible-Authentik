@@ -28,6 +28,9 @@ AUTHENTIK_COMMON_ARGS = dict(
 AUTHENTIK_RESOURCE = None
 
 class AuthentikBaseModule:
+
+    RESOURCE_NAME = None
+
     def __init__(self, argument_spec=None, supports_check_mode=False, mutually_exclusive=None, required_together=None,requires_one_of=None,required_if=None):
         ## Set default specs
         self.argument_spec = dict(AUTHENTIK_COMMON_ARGS)
@@ -89,18 +92,18 @@ class AuthentikBaseModule:
 
     # Ansible module result helpers
     def ensure_present(self, current):
-    if current is None:
-        if self.check_mode:
-            return {"changed": True}
+        if current is None:
+            if self.check_mode:
+                return {"changed": True}
 
-        resource = self.create_resource()
+            resource = self.create_resource()
 
-        return {
-            "changed": True,
-            AUTHENTIK_RESOURCE: self.serialize(resource),
-        }
+            return {
+                "changed": True,
+                self.RESOURCE_NAME: self.serialize(resource),
+            }
 
-    return self.update_resource(current)
+        return self.update_resource(current)
 
 
     def ensure_absent(self, current):
@@ -142,3 +145,11 @@ class AuthentikBaseModule:
         raise NotImplementedError(
             f"{self.__class__.__name__} must implement desired_state()"
         )
+    def serialize(self, resource):
+        if resource is None:
+            
+
+        if hasattr(resource, "to_dict"):
+            return resource.to_dict()
+
+        return resource
