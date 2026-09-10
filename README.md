@@ -34,31 +34,30 @@ Use `module_defaults` to set the connection parameters once for all modules in t
 - name: Manage Authentik resources
   hosts: localhost
   gather_facts: false
-  collections:
-    - charondb.authentik
 
   module_defaults:
-    group/charondb.authentik.all:
+    group/charondb.authentik.core:
       server_url: "https://authentik.example.com"
-      api_token: "{{ lookup('env', 'AUTHENTIK_API_TOKEN') }}"
+      api_token: "{{ lookup('ansible.builtin.env', 'AUTHENTIK_API_TOKEN') }}"
       verify_ssl: true
-      timeout: 30
 
   tasks:
-    - name: Create an application
-      charondb.authentik.core.application:
-        name: "My App"
-        slug: "my-app"
+    - name: Ensure a user is present
+      charondb.authentik.core.user:
+        username: jdoe
+        email: jdoe@example.com
         state: present
 ```
 
-Connection parameters (`server_url`, `api_token`, `api_token_id`, `verify_ssl`, `timeout`) can all be set this way and will apply to every module in the collection automatically.
+Connection parameters (`server_url`, `api_token`, `verify_ssl`) can all be set this way and will apply to every module in the `core` action group automatically.
 
 ## Modules
 
 | Module | Description | Status
 |---|---|---|
-| `core.application` | Manage Authentik application objects | WIP |
+| `core.user` | Manage Authentik user objects | WIP |
+| `core.group` | Manage Authentik group objects | Planned |
+| `core.application` | Manage Authentik application objects | Planned |
 
 ## License
 
