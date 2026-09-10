@@ -7,7 +7,7 @@ from ansible.module_utils.basic import AnsibleModule
 from ansible.module_utils._text import to_text
 
 try:
-    from ansible_collections.authentik.authentik.plugins.module_utils.authentik import (
+    from ansible_collections.charondb.authentik.plugins.module_utils.authentik import (
         AuthentikConnection,
         AuthentikError,
         AuthentikManager,

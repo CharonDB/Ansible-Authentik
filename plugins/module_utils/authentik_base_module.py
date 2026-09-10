@@ -6,7 +6,7 @@ from ansible.module_utils.basic import (
     missing_required_lib,
 )
 
-from ansible_collections.charond.authentik.plugins.module_utils.authentik_client import (
+from ansible_collections.charondb.authentik.plugins.module_utils.authentik_client import (
     AuthentikClient,
     HAS_AUTHENTIK_CLIENT,
     AUTHENTIK_CLIENT_IMPORT_ERROR,

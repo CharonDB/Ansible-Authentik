@@ -5,11 +5,11 @@ from __future__ import absolute_import, division, print_function
 
 
 try:
-    from ansible_collections.authentik.authentik.plugins.module_utils.base_module import (
+    from ansible_collections.charondb.authentik.plugins.module_utils.authentik_base_module import (
         AuthentikBaseModule,
     )
 except ImportError:
-    from plugins.module_utils.base_module import AuthentikBaseModule
+    from plugins.module_utils.authentik_base_module import AuthentikBaseModule
 
 __metaclass__ = type
 
@@ -29,7 +29,7 @@ notes:
     - This module requires access to an Authentik instance with appropriate API permissions.
     - Uses the /core/users API endpoints to manage user objects.
 extends_documentation_fragment:
-    - authentik.authentik.base.PROVIDER
+    - charondb.authentik.base.PROVIDER
 options:
     username:
         description: The unique username for the user.

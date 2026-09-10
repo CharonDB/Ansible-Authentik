@@ -1,4 +1,4 @@
-# authentik.authentik
+# charondb.authentik
 
 Ansible collection for automating the configuration and operational tasks of [Authentik](https://goauthentik.io) using the Authentik Python client.
 
@@ -15,7 +15,7 @@ pip install authentik-client
 ## Installation
 
 ```bash
-ansible-galaxy collection install authentik.authentik
+ansible-galaxy collection install charondb.authentik
 ```
 
 Or from source:
@@ -35,10 +35,10 @@ Use `module_defaults` to set the connection parameters once for all modules in t
   hosts: localhost
   gather_facts: false
   collections:
-    - authentik.authentik
+    - charondb.authentik
 
   module_defaults:
-    group/authentik.authentik.all:
+    group/charondb.authentik.all:
       server_url: "https://authentik.example.com"
       api_token: "{{ lookup('env', 'AUTHENTIK_API_TOKEN') }}"
       verify_ssl: true
@@ -46,7 +46,7 @@ Use `module_defaults` to set the connection parameters once for all modules in t
 
   tasks:
     - name: Create an application
-      authentik.authentik.core.application:
+      charondb.authentik.core.application:
         name: "My App"
         slug: "my-app"
         state: present

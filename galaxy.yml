@@ -1,5 +1,5 @@
 ---
-namespace: authentik
+namespace: charondb
 name: authentik
 version: 2026.2.3
 readme: README.md

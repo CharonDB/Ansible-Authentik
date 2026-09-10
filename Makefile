@@ -1,4 +1,4 @@
-COLLECTION_NAMESPACE := authentik
+COLLECTION_NAMESPACE := charondb
 COLLECTION_NAME := authentik
 COLLECTION_VERSION := $(shell grep version galaxy.yml | sed 's/version: //')
 
