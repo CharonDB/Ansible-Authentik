@@ -10,7 +10,7 @@ class ModuleDocFragment(object):
     options:
         server:
             description: 
-                - The FQDN of the Authentik server (e.g. https://authentik.example.com)
+                - The FQDN (or IP) of the Authentik server (e.g. https://authentik.example.com)
             type: str
             required: true
     
