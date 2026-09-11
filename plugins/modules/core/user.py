@@ -150,18 +150,30 @@ class AuthentikUserModule(AuthentikBaseModule):
         return response.results[0]
 
     def create_resource(self):
-        raise NotImplementedError(
-            f"{self.__class__.__name__} must implement create_resource()"
+        request = UserRequest(
+            username=self.params["username"],
+            name=self.params["name"] or self.params["username"],
+            email=self.params["email"],
+            is_active=self.params["is_active"],
+            groups=self.params["groups"] or [],
+            attributes=self.params["attributes"] or {},
+            path=self.params["path"],
+            type=self.params["type"],
+        )
+
+        return self.client.core.core_users_create(user_request=request)
+
+    def update_resource(self, current, changes):
+        request = PatchedUserRequest(**changes)
+
+        return self.client.core.core_users_partial_update(
+            id=current.pk,
+            patched_user_request=request,
         )
 
     def delete_resource(self, current):
         self.client.core.core_users_destroy(
             id=current.pk
-        )
-
-    def update_resource(self, current):
-        raise NotImplementedError(
-            f"{self.__class__.__name__} must implement update_resource()"
         )
 
     def desired_state(self):
@@ -170,4 +182,15 @@ class AuthentikUserModule(AuthentikBaseModule):
             "name": self.params["name"],
             "email": self.params["email"],
             "is_active": self.params["is_active"],
+            "groups": self.params["groups"],
+            "attributes": self.params["attributes"],
+            "path": self.params["path"],
+            "type": self.params["type"],
         }
+
+def main():
+    AuthentikUserModule()
+
+
+if __name__ == "__main__":
+    main()
