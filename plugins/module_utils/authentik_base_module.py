@@ -23,13 +23,13 @@ except ImportError:
 
 AUTHENTIK_COMMON_ARGS = dict(
     server_url=dict(
-        type="str", required=True, fallback=env_fallback("AUTHENTIK_SERVER_URL")
+        type="str", required=True, fallback=(env_fallback, ["AUTHENTIK_SERVER_URL"])
     ),
     api_token=dict(
         type="str",
         required=False,
         no_log=True,
-        fallback=env_fallback("AUTHENTIK_API_TOKEN"),
+        fallback=(env_fallback, ["AUTHENTIK_API_TOKEN"]),
     ),
     verify_ssl=dict(type="bool", default=True),
 )
