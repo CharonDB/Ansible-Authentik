@@ -102,7 +102,10 @@ class AuthentikClient:
         return authentik_client.OutpostsApi(self.api_client)
 
     def close(self) -> None:
-        if self.api_client is not None:
+        # authentik_client's generated ApiClient (openapi-generator, sync/urllib3
+        # variant) has no close()/pool teardown of its own to call.
+        # This needs to be guarded to stay safe across SDK versions that may add one.
+        if self.api_client is not None and hasattr(self.api_client, "close"):
             self.api_client.close()
 
     def __enter__(self) -> "AuthentikClient":
