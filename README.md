@@ -56,7 +56,7 @@ Connection parameters (`server_url`, `api_token`, `verify_ssl`) can all be set t
 | Module | Description | Status
 |---|---|---|
 | `core.user` | Manage Authentik user objects | WIP |
-| `core.group` | Manage Authentik group objects | Planned |
+| `core.group` | Manage Authentik group objects | WIP |
 | `core.application` | Manage Authentik application objects | Planned |
 
 ## Development
