@@ -5,11 +5,11 @@ from __future__ import absolute_import, division, print_function
 
 
 try:
-    from ansible_collections.charondb.authentik.plugins.module_utils.authentik_base_module import (
-        AuthentikBaseModule,
+    from ansible_collections.charondb.authentik.plugins.module_utils.authentik_core_domain_module import (
+        AuthentikCoreDomainModule,
     )
 except ImportError:
-    from plugins.module_utils.authentik_base_module import AuthentikBaseModule
+    from plugins.module_utils.authentik_core_domain_module import AuthentikCoreDomainModule
 
 try:
     from authentik_client import PatchedUserRequest, UserRequest
@@ -57,7 +57,7 @@ options:
         type: bool
         default: true
     groups:
-        description: List of group UUIDs the user should belong to.
+        description: List of groups the user should belong to - each entry can be an exact group name or the group's UUID.
         type: list
         elements: str
         required: false
@@ -124,7 +124,7 @@ MODULE_ARGS = dict(
 )
 
 
-class AuthentikUserModule(AuthentikBaseModule):
+class AuthentikUserModule(AuthentikCoreDomainModule):
     RESOURCE_NAME = "user"
 
     def __init__(self):
@@ -155,7 +155,7 @@ class AuthentikUserModule(AuthentikBaseModule):
             name=self.params["name"] or self.params["username"],
             email=self.params["email"],
             is_active=self.params["is_active"],
-            groups=self.params["groups"] or [],
+            groups=self.resolve_group_references(self.params["groups"]) or [],
             attributes=self.params["attributes"] or {},
             path=self.params["path"],
             type=self.params["type"],
@@ -182,7 +182,7 @@ class AuthentikUserModule(AuthentikBaseModule):
             "name": self.params["name"],
             "email": self.params["email"],
             "is_active": self.params["is_active"],
-            "groups": self.params["groups"],
+            "groups": self.resolve_group_references(self.params["groups"]),
             "attributes": self.params["attributes"],
             "path": self.params["path"],
             "type": self.params["type"],

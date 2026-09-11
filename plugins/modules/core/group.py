@@ -5,11 +5,11 @@ from __future__ import absolute_import, division, print_function
 
 
 try:
-    from ansible_collections.charondb.authentik.plugins.module_utils.authentik_base_module import (
-        AuthentikBaseModule,
+    from ansible_collections.charondb.authentik.plugins.module_utils.authentik_core_domain_module import (
+        AuthentikCoreDomainModule,
     )
 except ImportError:
-    from plugins.module_utils.authentik_base_module import AuthentikBaseModule
+    from plugins.module_utils.authentik_core_domain_module import AuthentikCoreDomainModule
 
 try:
     from authentik_client import GroupRequest, PatchedGroupRequest
@@ -49,7 +49,7 @@ options:
         type: bool
         default: false
     parents:
-        description: List of parent group UUIDs.
+        description: List of parent groups - each entry can be an exact group name or the group's UUID.
         type: list
         elements: str
         required: false
@@ -109,7 +109,7 @@ MODULE_ARGS = dict(
 )
 
 
-class AuthentikGroupModule(AuthentikBaseModule):
+class AuthentikGroupModule(AuthentikCoreDomainModule):
     RESOURCE_NAME = "group"
 
     def __init__(self):
@@ -138,7 +138,7 @@ class AuthentikGroupModule(AuthentikBaseModule):
         request = GroupRequest(
             name=self.params["name"],
             is_superuser=self.params["is_superuser"],
-            parents=self.params["parents"] or [],
+            parents=self.resolve_group_references(self.params["parents"]) or [],
             users=self.params["users"] or [],
             attributes=self.params["attributes"] or {},
             roles=self.params["roles"] or [],
@@ -163,7 +163,7 @@ class AuthentikGroupModule(AuthentikBaseModule):
         return {
             "name": self.params["name"],
             "is_superuser": self.params["is_superuser"],
-            "parents": self.params["parents"],
+            "parents": self.resolve_group_references(self.params["parents"]),
             "users": self.params["users"],
             "attributes": self.params["attributes"],
             "roles": self.params["roles"],
