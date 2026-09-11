@@ -122,7 +122,7 @@ MODULE_ARGS = dict(
     ),
     state=dict(type="str", choices=["present", "absent"], default="present"),
 )
-REQUIRED_IF = [("state", "present", ["username"])]
+
 
 class AuthentikUserModule(AuthentikBaseModule):
     RESOURCE_NAME = "user"
