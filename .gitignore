@@ -7,3 +7,7 @@
 
 # Built collection artifacts
 *.tar.gz
+
+# Python
+__pycache__/
+.pytest_cache/
