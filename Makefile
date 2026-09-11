@@ -10,6 +10,10 @@ help: ## Show this help
 build: ## Build the Ansible collection
 	ansible-galaxy collection build --force
 
+.PHONY: test
+test: ## Run the unit test suite
+	pytest tests/unit -v
+
 .PHONY: lint
 lint: ## Run ansible-lint on the collection
 	ansible-lint
