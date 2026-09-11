@@ -231,6 +231,17 @@ class AuthentikBaseModule:
             return None
 
         if hasattr(resource, "to_dict"):
-            return resource.to_dict()
+            data = resource.to_dict()
+            # authentik_client's generated to_dict() drops OpenAPI `readOnly`
+            # fields, which includes `pk` on every model (Group, User, ...).
+            # `resource.pk` itself is always present though, and callers rely
+            # on being able to chain it (e.g. a group's `parents`/`users`
+            # reference another resource's pk) - put it back.
+            if "pk" not in data and hasattr(resource, "pk"):
+                data["pk"] = resource.pk
+            # to_dict() itself leaves other UUID-typed fields (e.g. a Group's
+            # own `parents` list) as raw uuid.UUID objects too - sanitize the
+            # whole result so it's always safe to return from exit_json().
+            return _json_safe(data)
 
         return resource
