@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import datetime
+import uuid
+
 from ansible.module_utils.basic import (
     AnsibleModule,
     env_fallback,
@@ -33,6 +36,21 @@ AUTHENTIK_COMMON_ARGS = dict(
     ),
     verify_ssl=dict(type="bool", default=True),
 )
+
+
+def _json_safe(value):
+    """Recursively convert types authentik_client's generated to_dict()
+    leaves as non-JSON-native (uuid.UUID, datetime) into plain str, so module
+    results are always safe to hand to exit_json()."""
+    if isinstance(value, uuid.UUID):
+        return str(value)
+    if isinstance(value, (datetime.datetime, datetime.date)):
+        return value.isoformat()
+    if isinstance(value, dict):
+        return {key: _json_safe(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_json_safe(item) for item in value]
+    return value
 
 
 class AuthentikBaseModule:
