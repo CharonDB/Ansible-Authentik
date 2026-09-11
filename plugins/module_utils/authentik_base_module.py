@@ -147,8 +147,8 @@ class AuthentikBaseModule:
         )
     def serialize(self, resource):
         if resource is None:
+            pass
             
-
         if hasattr(resource, "to_dict"):
             return resource.to_dict()
 
