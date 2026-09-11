@@ -3,17 +3,12 @@ COLLECTION_NAME := authentik
 COLLECTION_VERSION := $(shell grep version galaxy.yml | sed 's/version: //')
 
 .PHONY: help
-help:
-	@echo "Available targets:"
-	@echo "  build       Build the Ansible collection"
-	@echo "  publish     Publish the Ansible collection to Ansible Galaxy"
-	@echo "  clean       Remove build artifacts"
+help: ## Show this help
+	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-24s\033[0m %s\n", $$1, $$2}'
 
 .PHONY: build
-build:
+build: ## Build the Ansible collection
 	ansible-galaxy collection build --force
-
-.PHONY: install
 
 .PHONY: lint
 lint: ## Run ansible-lint on the collection
@@ -29,14 +24,29 @@ format: ## Format code using black
 	isort plugins/
 
 .PHONY: init-local-dev
-init-local-dev: ## Initialize local development environment (install dependencies, etc.)
+init-local-dev: .env ## Install dev dependencies and create .env
 	pip install -r requirements-dev.txt
-	curl -O https://docs.goauthentik.io/compose.yml
-	echo "PG_PASS=$(openssl rand -base64 36 | tr -d '\n')" >> .env
-	echo "AUTHENTIK_SECRET_KEY=$(openssl rand -base64 60 | tr -d '\n')" >> .env
-	echo "AUTHENTIK_ERROR_REPORTING__ENABLED=true" >> .env
-	echo "COMPOSE_PORT_HTTP=80" >> .env
-	echo "COMPOSE_PORT_HTTPS=443" >> .env
+
+.env: ## Create .env from .env.example if it does not exist
+	@test -f .env || (cp .env.example .env && echo "Created .env from .env.example")
+
+.PHONY: dev-up
+dev-up: .env ## Start the local Authentik dev stack
+	docker compose up -d
+	@echo "Authentik: http://localhost:$$(grep -E '^COMPOSE_PORT_HTTP=' .env | cut -d= -f2)  (admin creds + API token in .env)"
+
+.PHONY: dev-down
+dev-down: ## Stop the local Authentik dev stack (keeps data)
+	docker compose down
+
+.PHONY: dev-logs
+dev-logs: ## Follow the dev stack logs
+	docker compose logs -f
+
+.PHONY: dev-reset
+dev-reset: ## Destroy the dev stack and ALL its data
+	docker compose down -v
+	rm -rf dev/
 
 .PHONY: ansible-install-collection
 ansible-install-collection: build ## Install the built collection into the local Ansible environment
