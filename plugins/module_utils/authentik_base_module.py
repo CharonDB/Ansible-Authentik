@@ -6,12 +6,20 @@ from ansible.module_utils.basic import (
     missing_required_lib,
 )
 
-from ansible_collections.charondb.authentik.plugins.module_utils.authentik_client import (
-    AuthentikClient,
-    HAS_AUTHENTIK_CLIENT,
-    AUTHENTIK_CLIENT_IMPORT_ERROR,
-    AuthentikClientError,
-)
+try:
+    from ansible_collections.charondb.authentik.plugins.module_utils.authentik_client import (
+        AuthentikClient,
+        HAS_AUTHENTIK_CLIENT,
+        AUTHENTIK_CLIENT_IMPORT_ERROR,
+        AuthentikClientError,
+    )
+except ImportError:
+    from plugins.module_utils.authentik_client import (
+        AuthentikClient,
+        HAS_AUTHENTIK_CLIENT,
+        AUTHENTIK_CLIENT_IMPORT_ERROR,
+        AuthentikClientError,
+    )
 
 AUTHENTIK_COMMON_ARGS = dict(
     server_url=dict(
