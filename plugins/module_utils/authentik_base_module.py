@@ -39,7 +39,15 @@ class AuthentikBaseModule:
 
     RESOURCE_NAME = None
 
-    def __init__(self, argument_spec=None, supports_check_mode=False, mutually_exclusive=None, required_together=None,requires_one_of=None,required_if=None):
+    def __init__(
+        self,
+        argument_spec=None,
+        supports_check_mode=False,
+        mutually_exclusive=None,
+        required_together=None,
+        required_one_of=None,
+        required_if=None,
+    ):
         ## Set default specs
         self.argument_spec = dict(AUTHENTIK_COMMON_ARGS)
         ## Add the specs from the subclass
@@ -51,13 +59,18 @@ class AuthentikBaseModule:
             supports_check_mode=supports_check_mode,
             mutually_exclusive=mutually_exclusive,
             required_together=required_together,
-            requires_one_of=requires_one_of,
+            required_one_of=required_one_of,
             required_if=required_if,
         )
 
+        if not HAS_AUTHENTIK_CLIENT:
+            self.module.fail_json(
+                msg=missing_required_lib("authentik_client"),
+                exception=AUTHENTIK_CLIENT_IMPORT_ERROR,
+            )
+
         self.client = None
 
-        ## TODO: Reevaluate module parameters, currently these have a discrepnacy
         try:
             self.client = AuthentikClient(
                 host=self.module.params["server_url"],
@@ -68,15 +81,27 @@ class AuthentikBaseModule:
             result = self.exec_module(**self.module.params)
         except AuthentikClientError as exc:
             self.module.fail_json(msg=str(exc))
+            return
 
         except Exception as exc:
             self.module.fail_json(
                 msg=f"Unexpected error: {exc}"
             )
+            return
 
         finally:
+            # A failure here must never replace/mask whatever just happened in
+            # the try/except above - an exception raised inside `finally`
+            # supersedes one already propagating from `except` (e.g. the
+            # fail_json() calls above raise SystemExit, which this would
+            # otherwise silently swallow and replace).
             if self.client is not None:
-                self.client.close()
+                try:
+                    self.client.close()
+                except Exception:
+                    pass
+
+        self.module.exit_json(**result)
 
     def exec_module(self, **kwargs):
         current = self.get_resource()
@@ -111,8 +136,37 @@ class AuthentikBaseModule:
                 self.RESOURCE_NAME: self.serialize(resource),
             }
 
-        return self.update_resource(current)
+        changes = self.diff(current)
 
+        if not changes:
+            return {
+                "changed": False,
+                self.RESOURCE_NAME: self.serialize(current),
+            }
+
+        if self.check_mode:
+            return {
+                "changed": True,
+                self.RESOURCE_NAME: self.serialize(current),
+            }
+
+        resource = self.update_resource(current, changes)
+
+        return {
+            "changed": True,
+            self.RESOURCE_NAME: self.serialize(resource),
+        }
+
+    def diff(self, current):
+        """Return only the desired fields that differ from the current resource."""
+        desired = self.desired_state()
+        current_dict = self.serialize(current) or {}
+
+        return {
+            key: value
+            for key, value in desired.items()
+            if value is not None and current_dict.get(key) != value
+        }
 
     def ensure_absent(self, current):
         if current is None:
@@ -138,8 +192,8 @@ class AuthentikBaseModule:
         raise NotImplementedError(
             f"{self.__class__.__name__} must implement create_resource()"
         )
-    
-    def update_resource(self, current):
+
+    def update_resource(self, current, changes):
         raise NotImplementedError(
             f"{self.__class__.__name__} must implement update_resource()"
         )
@@ -148,15 +202,16 @@ class AuthentikBaseModule:
         raise NotImplementedError(
             f"{self.__class__.__name__} must implement delete_resource()"
         )
-    
+
     def desired_state(self):
         raise NotImplementedError(
             f"{self.__class__.__name__} must implement desired_state()"
         )
+
     def serialize(self, resource):
         if resource is None:
-            pass
-            
+            return None
+
         if hasattr(resource, "to_dict"):
             return resource.to_dict()
 
