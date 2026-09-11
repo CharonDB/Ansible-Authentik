@@ -28,7 +28,7 @@ module: user
 short_description: Manage users in Authentik
 description:
     - Create, update and delete users in Authentik.
-version_added: "2024.12.3"
+version_added: "2026.2.3"
 author:
     - Charon De Beukelaer (@charondb)
 requirements:
