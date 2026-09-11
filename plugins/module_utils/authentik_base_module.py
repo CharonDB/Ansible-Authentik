@@ -33,7 +33,7 @@ AUTHENTIK_COMMON_ARGS = dict(
     ),
     verify_ssl=dict(type="bool", default=True),
 )
-AUTHENTIK_RESOURCE = None
+
 
 class AuthentikBaseModule:
 
