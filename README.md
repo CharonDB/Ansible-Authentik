@@ -59,6 +59,27 @@ Connection parameters (`server_url`, `api_token`, `verify_ssl`) can all be set t
 | `core.group` | Manage Authentik group objects | Planned |
 | `core.application` | Manage Authentik application objects | Planned |
 
+## Development
+
+A local Authentik instance for testing the collection:
+
+```bash
+cp .env.example .env          # local-dev credentials, tweak if you like
+docker compose up -d          # or: make dev-up
+```
+
+This starts PostgreSQL + Authentik server + worker (no Redis — dropped upstream in
+Authentik 2025.10). On first boot it bootstraps an admin user and a static API token
+from `.env`. Point the collection at it:
+
+```bash
+export AUTHENTIK_SERVER_URL="http://localhost:9000/api/v3"
+export AUTHENTIK_API_TOKEN="authentik-dev-api-token"   # AUTHENTIK_BOOTSTRAP_TOKEN from .env
+ansible-playbook playbooks/main.yml
+```
+
+`make dev-down` stops it (data kept); `make dev-reset` destroys it and all data.
+
 ## License
 
 GPLv3 — see [LICENSE](LICENSE).

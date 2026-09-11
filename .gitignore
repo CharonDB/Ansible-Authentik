@@ -1,3 +1,9 @@
 .venv/
 .vscode
 .env
+
+# Local dev stack runtime data (compose bind mounts)
+/dev/
+
+# Built collection artifacts
+*.tar.gz
