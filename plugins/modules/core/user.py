@@ -81,6 +81,32 @@ options:
         default: present
 """
 
+EXAMPLES = """
+- name: Ensure a user is present
+  charondb.authentik.core.user:
+    username: jdoe
+    name: John Doe
+    email: jdoe@example.com
+    is_active: true
+    state: present
+
+- name: Ensure a user is absent
+  charondb.authentik.core.user:
+    username: jdoe
+    state: absent
+"""
+
+RETURN = """
+user:
+    description: The user object, as returned by the Authentik API.
+    type: dict
+    returned: when state is present
+changed:
+    description: Whether any change was made.
+    type: bool
+    returned: always
+"""
+
 MODULE_ARGS = dict(
     username=dict(type="str", required=True),
     name=dict(type="str", required=False),
