@@ -11,6 +11,15 @@ try:
 except ImportError:
     from plugins.module_utils.authentik_base_module import AuthentikBaseModule
 
+try:
+    from authentik_client import PatchedUserRequest, UserRequest
+except ImportError:
+    # AuthentikBaseModule.__init__ already fails the module cleanly if the
+    # authentik_client library is missing, before create_resource/update_resource
+    # ever run - this just keeps the module importable for documentation tooling.
+    UserRequest = None
+    PatchedUserRequest = None
+
 __metaclass__ = type
 
 DOCUMENTATION = """
