@@ -19,7 +19,7 @@ Evidence inspection: `.venv/Lib/site-packages/authentik_client/api/core_api.py::
 | Managed/read fields | `pk`, `num_pk`, `name`, `is_superuser`, `parents`, `parents_obj`, `users`, `users_obj`, `attributes`, `roles`, `roles_obj`, `inherited_roles_obj`, `children`, `children_obj` |
 | Sensitive fields | **None.** Groups carry no secrets |
 | Normalization | UUIDs kept as strings; lists of UUIDs as lists; `attributes` passed through as JSON dict; no datetime/duration semantics in v1 |
-| Non-goals | CRUD; users lookup refactor; role lookup; automation of page traversal; client-side exact-name filtering; groups source-connection modules |
+| Non-goals | CRUD; users lookup refactor; role lookup; client-side exact-name filtering; groups source-connection modules |
 
 ## Supported filters (pass-through to `core_groups_list`)
 
@@ -29,7 +29,7 @@ Evidence inspection: `.venv/Lib/site-packages/authentik_client/api/core_api.py::
 | `search` | str | Free-text search across fields |
 | `attributes` | str | Attributes filter (JSON/CSV string per API) |
 | `ordering` | str | Server-side ordering |
-| `page` / `page_size` | int | Pagination (see below) |
+| `page_size` | int | Per-request batch size while traversing all pages (see below) |
 | `is_superuser` | bool | Filter by superuser status |
 | `include_children` | bool | Include children in response |
 | `include_parents` | bool | Include parents in response |
@@ -38,13 +38,13 @@ Evidence inspection: `.venv/Lib/site-packages/authentik_client/api/core_api.py::
 | `members_by_pk` | list[int] | Filter by member integer pks |
 | `members_by_username` | list[str] | Filter by member usernames |
 
-Anything not listed (e.g. CRUD, `members_by_*` advanced forms) is a non-goal.
+Anything not listed (e.g. CRUD, `page` as a caller-selected result page, `members_by_*` advanced forms) is a non-goal.
 
 ## Pagination
 
-- Single-page response: the lookup does **not** auto-paginate. It passes `page`/`page_size` to `core_groups_list` and returns the current page.
-- Client contract: the returned list contains the current page's items only. Callers wanting all pages must loop themselves (non-goal).
-- Response shape: `response.results` is a list of `Group`; `response.pagination` exposes `next`, `previous`, `count`, `current`, `total_pages`, `start_index`, `end_index`. The lookup returns the list; `pagination`/`autocomplete` are not returned to the user in v1.
+- The lookup auto-paginates from page 1 through `response.pagination.total_pages` and returns every group matching the configured filters.
+- `page_size` controls only the SDK request batch size; it never limits the final result. The implementation increments `page` internally and callers cannot select a single result page.
+- Each `response.results` list is appended in API order. `pagination` exposes `next`, `previous`, `count`, `current`, `total_pages`, `start_index`, `end_index`; pagination metadata and `autocomplete` are not returned to the user in v1.
 
 ## Exact-name behavior
 
@@ -92,7 +92,8 @@ Use the existing `AuthentikClient` wrapper (`plugins/module_utils/authentik_clie
 | API exception | `AnsibleError` without token leakage |
 | `verify_ssl=false` | forwarded to `Configuration` |
 | filter params passed through | forwarded verbatim to `core_groups_list` |
-| `page`/`page_size` passed | single page returned; no auto-pagination |
+| multiple API pages | every matching group returned once, in API order |
+| `page_size` passed | forwarded on every request; final result still contains all pages |
 
 ## Unresolved decisions
 
