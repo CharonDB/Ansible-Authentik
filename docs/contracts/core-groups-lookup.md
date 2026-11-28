@@ -29,7 +29,7 @@ Evidence inspection: `.venv/Lib/site-packages/authentik_client/api/core_api.py::
 | `search` | str | Free-text search across fields |
 | `attributes` | str | Attributes filter (JSON/CSV string per API) |
 | `ordering` | str | Server-side ordering |
-| `page_size` | int | Per-request batch size while traversing all pages (see below) |
+| `page` / `page_size` | int | Optional explicit pagination controls (see below) |
 | `is_superuser` | bool | Filter by superuser status |
 | `include_children` | bool | Include children in response |
 | `include_parents` | bool | Include parents in response |
@@ -38,13 +38,13 @@ Evidence inspection: `.venv/Lib/site-packages/authentik_client/api/core_api.py::
 | `members_by_pk` | list[int] | Filter by member integer pks |
 | `members_by_username` | list[str] | Filter by member usernames |
 
-Anything not listed (e.g. CRUD, `page` as a caller-selected result page, `members_by_*` advanced forms) is a non-goal.
+Anything not listed (e.g. CRUD, `members_by_*` advanced forms) is a non-goal.
 
 ## Pagination
 
-- The lookup auto-paginates from page 1 through `response.pagination.total_pages` and returns every group matching the configured filters.
-- `page_size` controls only the SDK request batch size; it never limits the final result. The implementation increments `page` internally and callers cannot select a single result page.
-- Each `response.results` list is appended in API order. `pagination` exposes `next`, `previous`, `count`, `current`, `total_pages`, `start_index`, `end_index`; pagination metadata and `autocomplete` are not returned to the user in v1.
+- With neither `page` nor `page_size` configured, the lookup auto-paginates from page 1 through `response.pagination.total_pages` and returns every group matching the configured filters.
+- If `page` and/or `page_size` is configured, explicit pagination applies: both configured values are passed to one `core_groups_list` request and only that response page is returned. `page_size` without `page` therefore limits the default first page; `page` without `page_size` uses the API's default page size.
+- During automatic traversal, each `response.results` list is appended in API order. `pagination` exposes `next`, `previous`, `count`, `current`, `total_pages`, `start_index`, `end_index`; pagination metadata and `autocomplete` are not returned to the user in v1.
 
 ## Exact-name behavior
 
@@ -92,8 +92,10 @@ Use the existing `AuthentikClient` wrapper (`plugins/module_utils/authentik_clie
 | API exception | `AnsibleError` without token leakage |
 | `verify_ssl=false` | forwarded to `Configuration` |
 | filter params passed through | forwarded verbatim to `core_groups_list` |
-| multiple API pages | every matching group returned once, in API order |
-| `page_size` passed | forwarded on every request; final result still contains all pages |
+| no explicit pagination | every matching group returned once, in API order |
+| `page` only | requested page returned using the API's default page size |
+| `page_size` only | first page returned with the requested size |
+| `page` and `page_size` | requested page returned with the requested size |
 
 ## Unresolved decisions
 
