@@ -1,0 +1,24 @@
+{
+  "flow_info": {
+    "title": "test_title",
+    "background": "test_background",
+    "background_themed_urls": {
+      "light": "test_light",
+      "dark": "test_dark"
+    },
+    "cancel_url": "test_cancel_url",
+    "layout": "stacked",
+    "messages": [
+      {
+        "level": "debug",
+        "message": "test_message"
+      }
+    ],
+    "continuous_login_hold": false
+  },
+  "component": "ak-stage-access-denied",
+  "response_errors": {},
+  "pending_user": "test_pending_user",
+  "pending_user_avatar": "test_pending_user_avatar",
+  "error_message": "test_error_message"
+}

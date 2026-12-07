@@ -1,0 +1,101 @@
+---
+- name: Test updating user name
+  block:
+    - name: Update user name
+      charondb.authentik.core.user:
+        username: testuser_basic
+        name: Test User Updated
+        email: testuser_basic@example.com
+        is_active: true
+        state: present
+      register: update_name_result
+
+    - name: Assert user name was updated
+      ansible.builtin.assert:
+        that:
+          - update_name_result.changed
+          - update_name_result.user.name == 'Test User Updated'
+        fail_msg: "Failed to update user name"
+
+- name: Test updating user email
+  block:
+    - name: Update user email
+      charondb.authentik.core.user:
+        username: testuser_basic
+        email: newemail@example.com
+        state: present
+      register: update_email_result
+
+    - name: Assert user email was updated
+      ansible.builtin.assert:
+        that:
+          - update_email_result.changed
+          - update_email_result.user.email == 'newemail@example.com'
+        fail_msg: "Failed to update user email"
+
+- name: Test updating user is_active status
+  block:
+    - name: Deactivate active user
+      charondb.authentik.core.user:
+        username: testuser_basic
+        is_active: false
+        state: present
+      register: deactivate_result
+
+    - name: Assert user was deactivated
+      ansible.builtin.assert:
+        that:
+          - deactivate_result.changed
+          - deactivate_result.user.is_active == false
+        fail_msg: "Failed to deactivate user"
+
+    - name: Reactivate user
+      charondb.authentik.core.user:
+        username: testuser_basic
+        is_active: true
+        state: present
+      register: reactivate_result
+
+    - name: Assert user was reactivated
+      ansible.builtin.assert:
+        that:
+          - reactivate_result.changed
+          - reactivate_result.user.is_active == true
+        fail_msg: "Failed to reactivate user"
+
+- name: Test updating user attributes
+  block:
+    - name: Update user attributes
+      charondb.authentik.core.user:
+        username: testuser_attrs
+        attributes:
+          department: Sales
+          location: New York
+          level: Senior
+        state: present
+      register: update_attrs_result
+
+    - name: Assert user attributes were updated
+      ansible.builtin.assert:
+        that:
+          - update_attrs_result.changed
+          - update_attrs_result.user.attributes.department == 'Sales'
+          - update_attrs_result.user.attributes.location == 'New York'
+          - update_attrs_result.user.attributes.level == 'Senior'
+        fail_msg: "Failed to update user attributes"
+
+- name: Test partial update (some fields unchanged)
+  block:
+    - name: Update only user name, leaving others unchanged
+      charondb.authentik.core.user:
+        username: testuser_attrs
+        name: Test User Attrs Updated
+        state: present
+      register: partial_update_result
+
+    - name: Assert partial update succeeded
+      ansible.builtin.assert:
+        that:
+          - partial_update_result.user.name == 'Test User Attrs Updated'
+          - partial_update_result.user.email == 'testuser_attrs@example.com'
+        fail_msg: "Failed partial update"

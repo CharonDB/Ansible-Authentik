@@ -1,0 +1,5 @@
+---
+# Default variables for core_user integration tests
+# These should be overridden by integration_config.yml
+authentik_server_url: http://localhost:9000/api/v3
+authentik_api_token: authentik-dev-api-token

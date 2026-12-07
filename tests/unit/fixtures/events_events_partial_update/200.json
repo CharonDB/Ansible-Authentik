@@ -1,0 +1,11 @@
+{
+  "pk": "00000000-0000-4000-8000-000000000001",
+  "user": {},
+  "action": "login",
+  "app": "test_app",
+  "context": {},
+  "client_ip": "test_client_ip",
+  "created": "2026-01-01T00:00:00Z",
+  "expires": "2026-01-01T00:00:00Z",
+  "brand": {}
+}

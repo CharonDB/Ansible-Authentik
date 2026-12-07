@@ -1,0 +1,13 @@
+[
+  {
+    "name": "Test Resource",
+    "verbose_name": "test_verbose_name",
+    "urls_customizable": false,
+    "request_token_url": "test_request_token_url",
+    "authorization_url": "test_authorization_url",
+    "access_token_url": "test_access_token_url",
+    "profile_url": "test_profile_url",
+    "oidc_well_known_url": "test_oidc_well_known_url",
+    "oidc_jwks_url": "test_oidc_jwks_url"
+  }
+]

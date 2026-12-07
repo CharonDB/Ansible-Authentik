@@ -1,0 +1,14 @@
+{
+  "pk": "00000000-0000-4000-8000-000000000001",
+  "name": "Test Resource",
+  "execution_logging": false,
+  "component": "test_component",
+  "verbose_name": "test_verbose_name",
+  "verbose_name_plural": "test_verbose_name_plural",
+  "meta_model_name": "test_meta_model_name",
+  "bound_to": 1,
+  "last_updated": "2026-01-01T00:00:00Z",
+  "created": "2026-01-01T00:00:00Z",
+  "password_field": "test_password_field",
+  "num_historical_passwords": 1
+}

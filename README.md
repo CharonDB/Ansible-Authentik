@@ -1,0 +1,104 @@
+# charondb.authentik
+
+Ansible collection for automating the configuration and operational tasks of [Authentik](https://goauthentik.io) using the Authentik Python client.
+
+## Requirements
+
+- Python 3.10+
+- `ansible-core` >= 2.15
+- `authentik-client` Python package
+
+```bash
+pip install authentik-client
+```
+
+## Installation
+
+```bash
+ansible-galaxy collection install charondb.authentik
+```
+
+Or from source:
+
+```bash
+git clone https://github.com/charondb/Ansible-Authentik
+cd Ansible-Authentik
+make ansible-install-collection
+```
+
+## Usage
+
+Example playbooks live in [playbooks/examples](playbooks/examples). After setting
+`AUTHENTIK_SERVER_URL` and `AUTHENTIK_API_TOKEN`, look up a user with:
+
+```bash
+ansible-playbook -i localhost, playbooks/examples/lookup_users.yml -e authentik_username=akadmin
+```
+
+Use `module_defaults` to set the connection parameters once for all modules in the collection, instead of repeating them on every task:
+
+```yaml
+- name: Manage Authentik resources
+  hosts: localhost
+  gather_facts: false
+
+  module_defaults:
+    group/charondb.authentik.core:
+      server_url: "https://authentik.example.com"
+      api_token: "{{ lookup('ansible.builtin.env', 'AUTHENTIK_API_TOKEN') }}"
+      verify_ssl: true
+
+  tasks:
+    - name: Ensure a user is present
+      charondb.authentik.core.user:
+        username: jdoe
+        email: jdoe@example.com
+        state: present
+```
+
+Connection parameters (`server_url`, `api_token`, `verify_ssl`) can all be set this way and will apply to every module in the `core` action group automatically.
+
+## Modules
+
+| Module | Description | Status
+|---|---|---|
+| `core.user` | Manage Authentik user objects | Usable |
+| `core.group` | Manage Authentik group objects | WIP |
+| `core.application` | Manage Authentik application objects | Planned |
+
+### Lookup modules
+
+| Module | Description | Status
+|---|---|---|
+| `core.users` | Manage Authentik user objects | Usable |
+| `core.group` | Manage Authentik group objects | WIP |
+| `core.application` | Manage Authentik application objects | Planned |
+
+
+## Development
+
+Module documentation lives in adjacent YAML files; lookup documentation remains
+in Python so Ansible can load its options.
+
+A local Authentik instance for testing the collection:
+
+```bash
+cp .env.example .env          # local-dev credentials, tweak if you like
+docker compose up -d          # or: make dev-up
+```
+
+This starts PostgreSQL + Authentik server + worker (no Redis — dropped upstream in
+Authentik 2025.10). On first boot it bootstraps an admin user and a static API token
+from `.env`. Point the collection at it:
+
+```bash
+export AUTHENTIK_SERVER_URL="http://localhost:9000/api/v3"
+export AUTHENTIK_API_TOKEN="authentik-dev-api-token"   # AUTHENTIK_BOOTSTRAP_TOKEN from .env
+ansible-playbook playbooks/main.yml
+```
+
+`make dev-down` stops it (data kept); `make dev-reset` destroys it and all data.
+
+## License
+
+GPLv3 — see [LICENSE](LICENSE).

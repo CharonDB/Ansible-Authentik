@@ -1,0 +1,13 @@
+{
+  "pk": "00000000-0000-4000-8000-000000000001",
+  "name": "Test Resource",
+  "mode": "local",
+  "mode_verbose": "test_mode_verbose",
+  "webhook_url": "https://example.com",
+  "webhook_ca": "00000000-0000-4000-8000-000000000001",
+  "webhook_mapping_body": "00000000-0000-4000-8000-000000000001",
+  "webhook_mapping_headers": "00000000-0000-4000-8000-000000000001",
+  "email_subject_prefix": "test_email_subject_prefix",
+  "email_template": "test_email_template",
+  "send_once": false
+}

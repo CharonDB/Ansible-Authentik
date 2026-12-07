@@ -1,0 +1,72 @@
+DOCUMENTATION:
+  module: group
+  short_description: Manage groups in Authentik
+  description:
+    - Create, update and delete groups in Authentik.
+  version_added: "2026.2.3"
+  author:
+    - Charon De Beukelaer (@charondb)
+  requirements:
+    - authentik_client
+  notes:
+    - Check mode is supported.
+    - This module requires access to an Authentik instance with appropriate API permissions.
+    - Uses the /core/groups API endpoints to manage group objects.
+  extends_documentation_fragment:
+    - charondb.authentik.base.PROVIDER
+  options:
+    name:
+      description: The unique name for the group.
+      type: str
+      required: true
+    is_superuser:
+      description: Whether members of this group should be treated as superusers.
+      type: bool
+      default: false
+    parents:
+      description: List of parent groups - each entry can be an exact group name or the group's UUID.
+      type: list
+      elements: str
+      required: false
+    users:
+      description: List of user IDs (integer primary keys, not usernames) that should be members of this group.
+      type: list
+      elements: int
+      required: false
+    attributes:
+      description: Custom attributes for the group.
+      type: dict
+      required: false
+    roles:
+      description: List of role UUIDs assigned to this group.
+      type: list
+      elements: str
+      required: false
+    state:
+      description: Whether the group should exist or not.
+      type: str
+      choices: [present, absent]
+      default: present
+
+EXAMPLES: |
+
+  - name: Ensure a group is present
+    charondb.authentik.core.group:
+      name: engineering
+      is_superuser: false
+      state: present
+
+  - name: Ensure a group is absent
+    charondb.authentik.core.group:
+      name: engineering
+      state: absent
+
+RETURN:
+  group:
+    description: The group object, as returned by the Authentik API.
+    type: dict
+    returned: when state is present
+  changed:
+    description: Whether any change was made.
+    type: bool
+    returned: always

@@ -1,0 +1,83 @@
+{
+  "pagination": {
+    "next": 1.0,
+    "previous": 1.0,
+    "count": 1.0,
+    "current": 1.0,
+    "total_pages": 1.0,
+    "start_index": 1.0,
+    "end_index": 1.0
+  },
+  "results": [
+    {
+      "verbose_name": "test_verbose_name",
+      "verbose_name_plural": "test_verbose_name_plural",
+      "meta_model_name": "test_meta_model_name",
+      "pbm_uuid": "test_pbm_uuid",
+      "label": "test_label",
+      "parent": {
+        "pk": "00000000-0000-4000-8000-000000000001",
+        "pbm_uuid": "00000000-0000-4000-8000-000000000001",
+        "name": "Test Resource",
+        "slug": "test-resource",
+        "provider": 1,
+        "provider_obj": {
+          "pk": 1,
+          "name": "Test Resource",
+          "authentication_flow": "00000000-0000-4000-8000-000000000001",
+          "authorization_flow": "00000000-0000-4000-8000-000000000001",
+          "invalidation_flow": "00000000-0000-4000-8000-000000000001",
+          "property_mappings": [
+            "00000000-0000-4000-8000-000000000001"
+          ],
+          "component": "test_component",
+          "assigned_application_slug": "test_assigned_application_slug",
+          "assigned_application_name": "test_assigned_application_name",
+          "assigned_backchannel_application_slug": "test_assigned_backchannel_application_slug",
+          "assigned_backchannel_application_name": "test_assigned_backchannel_application_name",
+          "verbose_name": "test_verbose_name",
+          "verbose_name_plural": "test_verbose_name_plural",
+          "meta_model_name": "test_meta_model_name"
+        },
+        "backchannel_providers": [
+          1
+        ],
+        "backchannel_providers_obj": [
+          {
+            "pk": 1,
+            "name": "Test Resource",
+            "authentication_flow": "00000000-0000-4000-8000-000000000001",
+            "authorization_flow": "00000000-0000-4000-8000-000000000001",
+            "invalidation_flow": "00000000-0000-4000-8000-000000000001",
+            "property_mappings": [
+              "00000000-0000-4000-8000-000000000001"
+            ],
+            "component": "test_component",
+            "assigned_application_slug": "test_assigned_application_slug",
+            "assigned_application_name": "test_assigned_application_name",
+            "assigned_backchannel_application_slug": "test_assigned_backchannel_application_slug",
+            "assigned_backchannel_application_name": "test_assigned_backchannel_application_name",
+            "verbose_name": "test_verbose_name",
+            "verbose_name_plural": "test_verbose_name_plural",
+            "meta_model_name": "test_meta_model_name"
+          }
+        ],
+        "launch_url": "test_launch_url",
+        "open_in_new_tab": false,
+        "meta_launch_url": "https://example.com",
+        "meta_icon": "test_meta_icon",
+        "meta_icon_url": "test_meta_icon_url",
+        "meta_icon_themed_urls": {
+          "light": "test_light",
+          "dark": "test_dark"
+        },
+        "meta_description": "test_meta_description",
+        "meta_publisher": "test_meta_publisher",
+        "policy_engine_mode": "all",
+        "group": "test_group",
+        "meta_hide": false
+      }
+    }
+  ],
+  "autocomplete": {}
+}

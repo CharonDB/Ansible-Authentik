@@ -1,0 +1,29 @@
+---
+- name: Manage Authentik resources
+  hosts: localhost
+  gather_facts: false
+
+  module_defaults:
+    group/charondb.authentik.core:
+      server_url: "{{ authentik_server_url | default('http://localhost/api/v3') }}"
+      api_token: "{{ lookup('ansible.builtin.env', 'AUTHENTIK_API_TOKEN') }}"
+      verify_ssl: true
+
+  tasks:
+    - name: Ensure a user is present
+      charondb.authentik.core.user:
+        username: ansible-demo
+        name: Ansible Demo
+        email: ansible-demo@example.com
+        state: present
+      register: authentik_user_result
+
+    - name: Show user result
+      ansible.builtin.debug:
+        var: authentik_user_result
+
+    # - name: Ensure an application is present
+    #   charondb.authentik.core.application:
+    #     name: My Internal App
+    #     slug: my-internal-app
+    #     state: present

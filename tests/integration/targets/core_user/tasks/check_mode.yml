@@ -1,0 +1,90 @@
+---
+- name: Test check mode - create user
+  block:
+    - name: Create user in check mode
+      charondb.authentik.core.user:
+        username: testuser_check_create
+        name: Check Mode User Create
+        email: check_create@example.com
+        state: present
+      check_mode: true
+      register: check_create_result
+
+    - name: Assert check mode create shows changed but doesn't create
+      ansible.builtin.assert:
+        that:
+          - check_create_result.changed == true
+        fail_msg: "Check mode should report changed"
+
+    - name: Verify user was not actually created
+      ansible.builtin.set_fact:
+        lookup_result: "{{ lookup('charondb.authentik.core.users', server_url=authentik_server_url, api_token=authentik_api_token, username='testuser_check_create') }}"
+
+    - name: Assert user does not exist
+      ansible.builtin.assert:
+        that:
+          - lookup_result | length == 0
+        fail_msg: "Check mode should not create the user"
+
+- name: Test check mode - update user
+  block:
+    - name: Create a test user for update check mode
+      charondb.authentik.core.user:
+        username: testuser_check_update
+        name: Original Name
+        email: check_update@example.com
+        state: present
+      register: create_for_check
+
+    - name: Update user in check mode
+      charondb.authentik.core.user:
+        username: testuser_check_update
+        name: Updated Name in Check Mode
+        email: newemail_check@example.com
+        state: present
+      check_mode: true
+      register: check_update_result
+
+    - name: Assert check mode update shows changed
+      ansible.builtin.assert:
+        that:
+          - check_update_result.changed == true
+        fail_msg: "Check mode update should report changed"
+
+    - name: Verify user was not actually updated
+      ansible.builtin.set_fact:
+        verify_not_updated: "{{ lookup('charondb.authentik.core.users', server_url=authentik_server_url, api_token=authentik_api_token, username='testuser_check_update') }}"
+
+    - name: Assert user still has original values
+      ansible.builtin.assert:
+        that:
+          - verify_not_updated | length == 1
+          - verify_not_updated[0].name == 'Original Name'
+          - verify_not_updated[0].email == 'check_update@example.com'
+        fail_msg: "Check mode should not update values"
+
+- name: Test check mode - delete user
+  block:
+    - name: Delete user in check mode
+      charondb.authentik.core.user:
+        username: testuser_check_update
+        state: absent
+      check_mode: true
+      register: check_delete_result
+
+    - name: Assert check mode delete shows changed
+      ansible.builtin.assert:
+        that:
+          - check_delete_result.changed == true
+        fail_msg: "Check mode delete should report changed"
+
+    - name: Verify user was not actually deleted
+      ansible.builtin.set_fact:
+        verify_not_deleted: "{{ lookup('charondb.authentik.core.users', server_url=authentik_server_url, api_token=authentik_api_token, username='testuser_check_update') }}"
+
+    - name: Assert user still exists
+      ansible.builtin.assert:
+        that:
+          - verify_not_deleted | length == 1
+          - verify_not_deleted[0].username == 'testuser_check_update'
+        fail_msg: "Check mode should not delete user"

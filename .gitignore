@@ -1,0 +1,15 @@
+.venv/
+.vscode
+.github/skills/*
+.agents
+.env
+
+# Local dev stack runtime data (compose bind mounts)
+/dev/
+
+# Built collection artifacts
+*.tar.gz
+
+# Python
+__pycache__/
+.pytest_cache/

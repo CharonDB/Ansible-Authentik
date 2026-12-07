@@ -1,0 +1,17 @@
+{
+  "id": "00000000-0000-4000-8000-000000000001",
+  "microsoft_id": "test_microsoft_id",
+  "user": 1,
+  "user_obj": {
+    "pk": 1,
+    "username": "test-user",
+    "name": "Test Resource",
+    "is_active": true,
+    "last_login": "2026-01-01T00:00:00Z",
+    "email": "test@example.com",
+    "attributes": {},
+    "uid": "test_uid"
+  },
+  "provider": 1,
+  "attributes": {}
+}

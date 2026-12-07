@@ -1,0 +1,24 @@
+{
+  "avatars": "test_avatars",
+  "base_url": "https://example.com",
+  "default_user_change_name": false,
+  "default_user_change_email": false,
+  "default_user_change_username": false,
+  "event_retention": "test_event_retention",
+  "reputation_lower_limit": 0,
+  "reputation_upper_limit": 1,
+  "footer_links": {},
+  "gdpr_compliance": false,
+  "impersonation": false,
+  "impersonation_require_reason": false,
+  "default_token_duration": "test_default_token_duration",
+  "default_token_length": 1,
+  "pagination_default_page_size": 1,
+  "pagination_max_page_size": 1,
+  "flags": {
+    "core_default_app_access": false,
+    "enterprise_audit_include_expanded_diff": false,
+    "flows_continuous_login": false,
+    "rbac_custom_permissions": false
+  }
+}

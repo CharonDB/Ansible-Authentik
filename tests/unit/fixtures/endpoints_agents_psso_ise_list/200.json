@@ -1,0 +1,21 @@
+{
+  "pagination": {
+    "next": 1.0,
+    "previous": 1.0,
+    "count": 1.0,
+    "current": 1.0,
+    "total_pages": 1.0,
+    "start_index": 1.0,
+    "end_index": 1.0
+  },
+  "results": [
+    {
+      "uuid": "00000000-0000-4000-8000-000000000001",
+      "user": 1,
+      "apple_secure_enclave_key": "test_apple_secure_enclave_key",
+      "apple_enclave_key_id": "test_apple_enclave_key_id",
+      "device_type": "test_device_type"
+    }
+  ],
+  "autocomplete": {}
+}

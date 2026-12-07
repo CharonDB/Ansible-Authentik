@@ -1,0 +1,16 @@
+[
+  {
+    "uid": "test_uid",
+    "last_seen": "2026-01-01T00:00:00Z",
+    "version": "test_version",
+    "golang_version": "test_golang_version",
+    "openssl_enabled": false,
+    "openssl_version": "test_openssl_version",
+    "fips_enabled": false,
+    "version_should": "test_version_should",
+    "version_outdated": false,
+    "build_hash": "test_build_hash",
+    "build_hash_should": "test_build_hash_should",
+    "hostname": "test_hostname"
+  }
+]

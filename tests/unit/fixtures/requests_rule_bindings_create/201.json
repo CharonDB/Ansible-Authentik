@@ -1,0 +1,37 @@
+{
+  "uuid": "00000000-0000-4000-8000-000000000001",
+  "pbm_uuid": "00000000-0000-4000-8000-000000000001",
+  "policy_engine_mode": "all",
+  "rule": "00000000-0000-4000-8000-000000000001",
+  "rule_obj": {
+    "uuid": "00000000-0000-4000-8000-000000000001",
+    "pbm_uuid": "00000000-0000-4000-8000-000000000001",
+    "policy_engine_mode": "all",
+    "name": "Test Resource",
+    "targets": [
+      "00000000-0000-4000-8000-000000000001"
+    ],
+    "notification_transports": [
+      "00000000-0000-4000-8000-000000000001"
+    ],
+    "notification_mode": "all",
+    "min_reviewers": 1,
+    "min_reviewers_is_per_group": false,
+    "request_flow": "00000000-0000-4000-8000-000000000001"
+  },
+  "target": "00000000-0000-4000-8000-000000000001",
+  "related": [
+    "00000000-0000-4000-8000-000000000001"
+  ],
+  "related_obj": [
+    {
+      "verbose_name": "test_verbose_name",
+      "verbose_name_plural": "test_verbose_name_plural",
+      "meta_model_name": "test_meta_model_name",
+      "pbm_uuid": "test_pbm_uuid",
+      "label": "test_label"
+    }
+  ],
+  "expiry_pending": "test_expiry_pending",
+  "expiry_granted_max": "test_expiry_granted_max"
+}

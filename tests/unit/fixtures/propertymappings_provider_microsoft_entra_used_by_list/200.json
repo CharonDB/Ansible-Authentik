@@ -1,0 +1,9 @@
+[
+  {
+    "app": "test_app",
+    "model_name": "test_model_name",
+    "pk": "test_pk",
+    "name": "Test Resource",
+    "action": "cascade"
+  }
+]

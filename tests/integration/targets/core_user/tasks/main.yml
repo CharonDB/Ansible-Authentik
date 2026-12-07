@@ -1,0 +1,16 @@
+---
+- name: Run user integration tests
+  block:
+    - ansible.builtin.import_tasks: create.yml
+    - ansible.builtin.import_tasks: update.yml
+    - ansible.builtin.import_tasks: check_mode.yml
+    - ansible.builtin.import_tasks: delete.yml
+    - ansible.builtin.import_tasks: validation.yml
+
+  always:
+    - ansible.builtin.import_tasks: cleanup.yml
+  
+  module_defaults:
+    group/charondb.authentik.core:
+      server_url: "{{ authentik_server_url }}"
+      api_token: "{{ authentik_api_token }}"

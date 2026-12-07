@@ -1,0 +1,17 @@
+{
+  "error_reporting": {
+    "enabled": false,
+    "sentry_dsn": "test_sentry_dsn",
+    "environment": "test_environment",
+    "send_pii": false,
+    "traces_sample_rate": 1.0
+  },
+  "capabilities": [
+    "can_save_media"
+  ],
+  "cache_timeout": 1,
+  "cache_timeout_flows": 1,
+  "cache_timeout_policies": 1,
+  "cache_timeout_brands": 1,
+  "cache_timeout_system_settings": 1
+}

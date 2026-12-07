@@ -1,0 +1,15 @@
+[
+  {
+    "name": "Test Resource",
+    "description": "Generated test fixture",
+    "component": "test_component",
+    "model_name": "test_model_name",
+    "icon_url": "test_icon_url",
+    "icon_themed_urls": {
+      "light": "test_light",
+      "dark": "test_dark"
+    },
+    "requires_enterprise": false,
+    "deprecated": false
+  }
+]

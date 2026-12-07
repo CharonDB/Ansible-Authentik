@@ -1,0 +1,26 @@
+{
+  "brand_uuid": "00000000-0000-4000-8000-000000000001",
+  "domain": "test_domain",
+  "default": false,
+  "branding_title": "test_branding_title",
+  "branding_logo": "test_branding_logo",
+  "branding_favicon": "test_branding_favicon",
+  "branding_custom_css": "test_branding_custom_css",
+  "branding_default_flow_background": "test_branding_default_flow_background",
+  "branding_map_tiles": "test_branding_map_tiles",
+  "flow_authentication": "00000000-0000-4000-8000-000000000001",
+  "flow_user_switch": "00000000-0000-4000-8000-000000000001",
+  "flow_invalidation": "00000000-0000-4000-8000-000000000001",
+  "flow_recovery": "00000000-0000-4000-8000-000000000001",
+  "flow_unenrollment": "00000000-0000-4000-8000-000000000001",
+  "flow_user_settings": "00000000-0000-4000-8000-000000000001",
+  "flow_device_code": "00000000-0000-4000-8000-000000000001",
+  "flow_lockdown": "00000000-0000-4000-8000-000000000001",
+  "flow_request": "00000000-0000-4000-8000-000000000001",
+  "default_application": "00000000-0000-4000-8000-000000000001",
+  "web_certificate": "00000000-0000-4000-8000-000000000001",
+  "client_certificates": [
+    "00000000-0000-4000-8000-000000000001"
+  ],
+  "attributes": {}
+}

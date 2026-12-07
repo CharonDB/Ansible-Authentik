@@ -1,0 +1,6116 @@
+{
+  "admin_apps_list": {
+    "200": {
+      "array": true,
+      "model": "App"
+    }
+  },
+  "admin_file_list": {
+    "200": {
+      "array": true,
+      "model": "FileList"
+    }
+  },
+  "admin_file_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "admin_models_list": {
+    "200": {
+      "array": true,
+      "model": "App"
+    }
+  },
+  "admin_settings_partial_update": {
+    "200": {
+      "array": false,
+      "model": "Settings"
+    }
+  },
+  "admin_settings_retrieve": {
+    "200": {
+      "array": false,
+      "model": "Settings"
+    }
+  },
+  "admin_settings_update": {
+    "200": {
+      "array": false,
+      "model": "Settings"
+    }
+  },
+  "admin_system_create": {
+    "200": {
+      "array": false,
+      "model": "SystemInfo"
+    }
+  },
+  "admin_system_retrieve": {
+    "200": {
+      "array": false,
+      "model": "SystemInfo"
+    }
+  },
+  "admin_version_history_list": {
+    "200": {
+      "array": true,
+      "model": "VersionHistory"
+    }
+  },
+  "admin_version_history_retrieve": {
+    "200": {
+      "array": false,
+      "model": "VersionHistory"
+    }
+  },
+  "admin_version_retrieve": {
+    "200": {
+      "array": false,
+      "model": "Version"
+    }
+  },
+  "agents_agents_create": {
+    "201": {
+      "array": false,
+      "model": "AgentCreated"
+    }
+  },
+  "agents_agents_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedAgentList"
+    }
+  },
+  "agents_agents_partial_update": {
+    "200": {
+      "array": false,
+      "model": "Agent"
+    }
+  },
+  "agents_agents_retrieve": {
+    "200": {
+      "array": false,
+      "model": "Agent"
+    }
+  },
+  "agents_agents_update": {
+    "200": {
+      "array": false,
+      "model": "Agent"
+    }
+  },
+  "authenticators_admin_all_list": {
+    "200": {
+      "array": true,
+      "model": "Device"
+    }
+  },
+  "authenticators_admin_duo_create": {
+    "201": {
+      "array": false,
+      "model": "DuoDevice"
+    }
+  },
+  "authenticators_admin_duo_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedDuoDeviceList"
+    }
+  },
+  "authenticators_admin_duo_partial_update": {
+    "200": {
+      "array": false,
+      "model": "DuoDevice"
+    }
+  },
+  "authenticators_admin_duo_retrieve": {
+    "200": {
+      "array": false,
+      "model": "DuoDevice"
+    }
+  },
+  "authenticators_admin_duo_update": {
+    "200": {
+      "array": false,
+      "model": "DuoDevice"
+    }
+  },
+  "authenticators_admin_email_create": {
+    "201": {
+      "array": false,
+      "model": "EmailDevice"
+    }
+  },
+  "authenticators_admin_email_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedEmailDeviceList"
+    }
+  },
+  "authenticators_admin_email_partial_update": {
+    "200": {
+      "array": false,
+      "model": "EmailDevice"
+    }
+  },
+  "authenticators_admin_email_retrieve": {
+    "200": {
+      "array": false,
+      "model": "EmailDevice"
+    }
+  },
+  "authenticators_admin_email_update": {
+    "200": {
+      "array": false,
+      "model": "EmailDevice"
+    }
+  },
+  "authenticators_admin_endpoint_create": {
+    "201": {
+      "array": false,
+      "model": "GoogleEndpointDevice"
+    }
+  },
+  "authenticators_admin_endpoint_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedGoogleEndpointDeviceList"
+    }
+  },
+  "authenticators_admin_endpoint_partial_update": {
+    "200": {
+      "array": false,
+      "model": "GoogleEndpointDevice"
+    }
+  },
+  "authenticators_admin_endpoint_retrieve": {
+    "200": {
+      "array": false,
+      "model": "GoogleEndpointDevice"
+    }
+  },
+  "authenticators_admin_endpoint_update": {
+    "200": {
+      "array": false,
+      "model": "GoogleEndpointDevice"
+    }
+  },
+  "authenticators_admin_sms_create": {
+    "201": {
+      "array": false,
+      "model": "SMSDevice"
+    }
+  },
+  "authenticators_admin_sms_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedSMSDeviceList"
+    }
+  },
+  "authenticators_admin_sms_partial_update": {
+    "200": {
+      "array": false,
+      "model": "SMSDevice"
+    }
+  },
+  "authenticators_admin_sms_retrieve": {
+    "200": {
+      "array": false,
+      "model": "SMSDevice"
+    }
+  },
+  "authenticators_admin_sms_update": {
+    "200": {
+      "array": false,
+      "model": "SMSDevice"
+    }
+  },
+  "authenticators_admin_static_create": {
+    "201": {
+      "array": false,
+      "model": "StaticDevice"
+    }
+  },
+  "authenticators_admin_static_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedStaticDeviceList"
+    }
+  },
+  "authenticators_admin_static_partial_update": {
+    "200": {
+      "array": false,
+      "model": "StaticDevice"
+    }
+  },
+  "authenticators_admin_static_retrieve": {
+    "200": {
+      "array": false,
+      "model": "StaticDevice"
+    }
+  },
+  "authenticators_admin_static_update": {
+    "200": {
+      "array": false,
+      "model": "StaticDevice"
+    }
+  },
+  "authenticators_admin_totp_create": {
+    "201": {
+      "array": false,
+      "model": "TOTPDevice"
+    }
+  },
+  "authenticators_admin_totp_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedTOTPDeviceList"
+    }
+  },
+  "authenticators_admin_totp_partial_update": {
+    "200": {
+      "array": false,
+      "model": "TOTPDevice"
+    }
+  },
+  "authenticators_admin_totp_retrieve": {
+    "200": {
+      "array": false,
+      "model": "TOTPDevice"
+    }
+  },
+  "authenticators_admin_totp_update": {
+    "200": {
+      "array": false,
+      "model": "TOTPDevice"
+    }
+  },
+  "authenticators_admin_webauthn_create": {
+    "201": {
+      "array": false,
+      "model": "WebAuthnDevice"
+    }
+  },
+  "authenticators_admin_webauthn_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedWebAuthnDeviceList"
+    }
+  },
+  "authenticators_admin_webauthn_partial_update": {
+    "200": {
+      "array": false,
+      "model": "WebAuthnDevice"
+    }
+  },
+  "authenticators_admin_webauthn_retrieve": {
+    "200": {
+      "array": false,
+      "model": "WebAuthnDevice"
+    }
+  },
+  "authenticators_admin_webauthn_update": {
+    "200": {
+      "array": false,
+      "model": "WebAuthnDevice"
+    }
+  },
+  "authenticators_all_list": {
+    "200": {
+      "array": true,
+      "model": "Device"
+    }
+  },
+  "authenticators_duo_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedDuoDeviceList"
+    }
+  },
+  "authenticators_duo_partial_update": {
+    "200": {
+      "array": false,
+      "model": "DuoDevice"
+    }
+  },
+  "authenticators_duo_retrieve": {
+    "200": {
+      "array": false,
+      "model": "DuoDevice"
+    }
+  },
+  "authenticators_duo_update": {
+    "200": {
+      "array": false,
+      "model": "DuoDevice"
+    }
+  },
+  "authenticators_duo_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "authenticators_email_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedEmailDeviceList"
+    }
+  },
+  "authenticators_email_partial_update": {
+    "200": {
+      "array": false,
+      "model": "EmailDevice"
+    }
+  },
+  "authenticators_email_retrieve": {
+    "200": {
+      "array": false,
+      "model": "EmailDevice"
+    }
+  },
+  "authenticators_email_update": {
+    "200": {
+      "array": false,
+      "model": "EmailDevice"
+    }
+  },
+  "authenticators_email_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "authenticators_endpoint_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedGoogleEndpointDeviceList"
+    }
+  },
+  "authenticators_endpoint_retrieve": {
+    "200": {
+      "array": false,
+      "model": "GoogleEndpointDevice"
+    }
+  },
+  "authenticators_endpoint_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "authenticators_sms_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedSMSDeviceList"
+    }
+  },
+  "authenticators_sms_partial_update": {
+    "200": {
+      "array": false,
+      "model": "SMSDevice"
+    }
+  },
+  "authenticators_sms_retrieve": {
+    "200": {
+      "array": false,
+      "model": "SMSDevice"
+    }
+  },
+  "authenticators_sms_update": {
+    "200": {
+      "array": false,
+      "model": "SMSDevice"
+    }
+  },
+  "authenticators_sms_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "authenticators_static_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedStaticDeviceList"
+    }
+  },
+  "authenticators_static_partial_update": {
+    "200": {
+      "array": false,
+      "model": "StaticDevice"
+    }
+  },
+  "authenticators_static_retrieve": {
+    "200": {
+      "array": false,
+      "model": "StaticDevice"
+    }
+  },
+  "authenticators_static_update": {
+    "200": {
+      "array": false,
+      "model": "StaticDevice"
+    }
+  },
+  "authenticators_static_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "authenticators_totp_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedTOTPDeviceList"
+    }
+  },
+  "authenticators_totp_partial_update": {
+    "200": {
+      "array": false,
+      "model": "TOTPDevice"
+    }
+  },
+  "authenticators_totp_retrieve": {
+    "200": {
+      "array": false,
+      "model": "TOTPDevice"
+    }
+  },
+  "authenticators_totp_update": {
+    "200": {
+      "array": false,
+      "model": "TOTPDevice"
+    }
+  },
+  "authenticators_totp_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "authenticators_webauthn_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedWebAuthnDeviceList"
+    }
+  },
+  "authenticators_webauthn_partial_update": {
+    "200": {
+      "array": false,
+      "model": "WebAuthnDevice"
+    }
+  },
+  "authenticators_webauthn_retrieve": {
+    "200": {
+      "array": false,
+      "model": "WebAuthnDevice"
+    }
+  },
+  "authenticators_webauthn_update": {
+    "200": {
+      "array": false,
+      "model": "WebAuthnDevice"
+    }
+  },
+  "authenticators_webauthn_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "core_application_entitlements_create": {
+    "201": {
+      "array": false,
+      "model": "ApplicationEntitlement"
+    }
+  },
+  "core_application_entitlements_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedApplicationEntitlementList"
+    }
+  },
+  "core_application_entitlements_partial_update": {
+    "200": {
+      "array": false,
+      "model": "ApplicationEntitlement"
+    }
+  },
+  "core_application_entitlements_requestable_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedRequestableTargetList"
+    }
+  },
+  "core_application_entitlements_retrieve": {
+    "200": {
+      "array": false,
+      "model": "ApplicationEntitlement"
+    }
+  },
+  "core_application_entitlements_update": {
+    "200": {
+      "array": false,
+      "model": "ApplicationEntitlement"
+    }
+  },
+  "core_application_entitlements_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "core_applications_accessible_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedApplicationList"
+    }
+  },
+  "core_applications_check_access_retrieve": {
+    "200": {
+      "array": false,
+      "model": "PolicyTestResult"
+    }
+  },
+  "core_applications_create": {
+    "201": {
+      "array": false,
+      "model": "Application"
+    }
+  },
+  "core_applications_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedApplicationList"
+    }
+  },
+  "core_applications_partial_update": {
+    "200": {
+      "array": false,
+      "model": "Application"
+    }
+  },
+  "core_applications_requestable_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedApplicationList"
+    }
+  },
+  "core_applications_retrieve": {
+    "200": {
+      "array": false,
+      "model": "Application"
+    }
+  },
+  "core_applications_update": {
+    "200": {
+      "array": false,
+      "model": "Application"
+    }
+  },
+  "core_applications_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "core_authenticated_sessions_bulk_delete_destroy": {
+    "200": {
+      "array": false,
+      "model": "BulkDeleteSessionResponse"
+    }
+  },
+  "core_authenticated_sessions_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedAuthenticatedSessionList"
+    }
+  },
+  "core_authenticated_sessions_retrieve": {
+    "200": {
+      "array": false,
+      "model": "AuthenticatedSession"
+    }
+  },
+  "core_authenticated_sessions_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "core_brands_create": {
+    "201": {
+      "array": false,
+      "model": "Brand"
+    }
+  },
+  "core_brands_current_retrieve": {
+    "200": {
+      "array": false,
+      "model": "CurrentBrand"
+    }
+  },
+  "core_brands_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedBrandList"
+    }
+  },
+  "core_brands_partial_update": {
+    "200": {
+      "array": false,
+      "model": "Brand"
+    }
+  },
+  "core_brands_retrieve": {
+    "200": {
+      "array": false,
+      "model": "Brand"
+    }
+  },
+  "core_brands_update": {
+    "200": {
+      "array": false,
+      "model": "Brand"
+    }
+  },
+  "core_brands_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "core_groups_create": {
+    "201": {
+      "array": false,
+      "model": "Group"
+    }
+  },
+  "core_groups_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedGroupList"
+    }
+  },
+  "core_groups_partial_update": {
+    "200": {
+      "array": false,
+      "model": "Group"
+    }
+  },
+  "core_groups_retrieve": {
+    "200": {
+      "array": false,
+      "model": "Group"
+    }
+  },
+  "core_groups_update": {
+    "200": {
+      "array": false,
+      "model": "Group"
+    }
+  },
+  "core_groups_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "core_object_attributes_create": {
+    "201": {
+      "array": false,
+      "model": "ObjectAttribute"
+    }
+  },
+  "core_object_attributes_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedObjectAttributeList"
+    }
+  },
+  "core_object_attributes_partial_update": {
+    "200": {
+      "array": false,
+      "model": "ObjectAttribute"
+    }
+  },
+  "core_object_attributes_retrieve": {
+    "200": {
+      "array": false,
+      "model": "ObjectAttribute"
+    }
+  },
+  "core_object_attributes_update": {
+    "200": {
+      "array": false,
+      "model": "ObjectAttribute"
+    }
+  },
+  "core_tokens_create": {
+    "201": {
+      "array": false,
+      "model": "Token"
+    }
+  },
+  "core_tokens_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedTokenList"
+    }
+  },
+  "core_tokens_partial_update": {
+    "200": {
+      "array": false,
+      "model": "Token"
+    }
+  },
+  "core_tokens_retrieve": {
+    "200": {
+      "array": false,
+      "model": "Token"
+    }
+  },
+  "core_tokens_update": {
+    "200": {
+      "array": false,
+      "model": "Token"
+    }
+  },
+  "core_tokens_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "core_tokens_view_key_retrieve": {
+    "200": {
+      "array": false,
+      "model": "TokenView"
+    }
+  },
+  "core_transactional_applications_update": {
+    "200": {
+      "array": false,
+      "model": "TransactionApplicationResponse"
+    }
+  },
+  "core_user_consent_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedUserConsentList"
+    }
+  },
+  "core_user_consent_retrieve": {
+    "200": {
+      "array": false,
+      "model": "UserConsent"
+    }
+  },
+  "core_user_consent_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "core_users_account_lockdown_create": {
+    "200": {
+      "array": false,
+      "model": "Link"
+    }
+  },
+  "core_users_create": {
+    "201": {
+      "array": false,
+      "model": "User"
+    }
+  },
+  "core_users_export_create": {
+    "201": {
+      "array": false,
+      "model": "DataExport"
+    }
+  },
+  "core_users_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedUserList"
+    }
+  },
+  "core_users_me_retrieve": {
+    "200": {
+      "array": false,
+      "model": "SessionUser"
+    }
+  },
+  "core_users_partial_update": {
+    "200": {
+      "array": false,
+      "model": "User"
+    }
+  },
+  "core_users_paths_retrieve": {
+    "200": {
+      "array": false,
+      "model": "UserPath"
+    }
+  },
+  "core_users_recovery_create": {
+    "200": {
+      "array": false,
+      "model": "Link"
+    }
+  },
+  "core_users_retrieve": {
+    "200": {
+      "array": false,
+      "model": "User"
+    }
+  },
+  "core_users_service_account_create": {
+    "200": {
+      "array": false,
+      "model": "UserServiceAccountResponse"
+    }
+  },
+  "core_users_switch_create": {
+    "200": {
+      "array": false,
+      "model": "UserSwitchResponse"
+    }
+  },
+  "core_users_update": {
+    "200": {
+      "array": false,
+      "model": "User"
+    }
+  },
+  "core_users_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "crypto_certificatekeypairs_create": {
+    "201": {
+      "array": false,
+      "model": "CertificateKeyPair"
+    }
+  },
+  "crypto_certificatekeypairs_generate_create": {
+    "200": {
+      "array": false,
+      "model": "CertificateKeyPair"
+    }
+  },
+  "crypto_certificatekeypairs_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedCertificateKeyPairList"
+    }
+  },
+  "crypto_certificatekeypairs_partial_update": {
+    "200": {
+      "array": false,
+      "model": "CertificateKeyPair"
+    }
+  },
+  "crypto_certificatekeypairs_retrieve": {
+    "200": {
+      "array": false,
+      "model": "CertificateKeyPair"
+    }
+  },
+  "crypto_certificatekeypairs_update": {
+    "200": {
+      "array": false,
+      "model": "CertificateKeyPair"
+    }
+  },
+  "crypto_certificatekeypairs_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "crypto_certificatekeypairs_view_certificate_retrieve": {
+    "200": {
+      "array": false,
+      "model": "CertificateData"
+    }
+  },
+  "crypto_certificatekeypairs_view_private_key_retrieve": {
+    "200": {
+      "array": false,
+      "model": "CertificateData"
+    }
+  },
+  "endpoints_agents_connectors_agent_config_retrieve": {
+    "200": {
+      "array": false,
+      "model": "AgentConfig"
+    }
+  },
+  "endpoints_agents_connectors_auth_fed_create": {
+    "200": {
+      "array": false,
+      "model": "AgentTokenResponse"
+    }
+  },
+  "endpoints_agents_connectors_auth_ia_create": {
+    "200": {
+      "array": false,
+      "model": "AgentAuthenticationResponse"
+    }
+  },
+  "endpoints_agents_connectors_create": {
+    "201": {
+      "array": false,
+      "model": "AgentConnector"
+    }
+  },
+  "endpoints_agents_connectors_enroll_create": {
+    "200": {
+      "array": false,
+      "model": "AgentTokenResponse"
+    }
+  },
+  "endpoints_agents_connectors_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedAgentConnectorList"
+    }
+  },
+  "endpoints_agents_connectors_mdm_config_create": {
+    "200": {
+      "array": false,
+      "model": "MDMConfigResponse"
+    }
+  },
+  "endpoints_agents_connectors_partial_update": {
+    "200": {
+      "array": false,
+      "model": "AgentConnector"
+    }
+  },
+  "endpoints_agents_connectors_retrieve": {
+    "200": {
+      "array": false,
+      "model": "AgentConnector"
+    }
+  },
+  "endpoints_agents_connectors_update": {
+    "200": {
+      "array": false,
+      "model": "AgentConnector"
+    }
+  },
+  "endpoints_agents_connectors_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "endpoints_agents_enrollment_tokens_create": {
+    "201": {
+      "array": false,
+      "model": "EnrollmentToken"
+    }
+  },
+  "endpoints_agents_enrollment_tokens_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedEnrollmentTokenList"
+    }
+  },
+  "endpoints_agents_enrollment_tokens_partial_update": {
+    "200": {
+      "array": false,
+      "model": "EnrollmentToken"
+    }
+  },
+  "endpoints_agents_enrollment_tokens_retrieve": {
+    "200": {
+      "array": false,
+      "model": "EnrollmentToken"
+    }
+  },
+  "endpoints_agents_enrollment_tokens_update": {
+    "200": {
+      "array": false,
+      "model": "EnrollmentToken"
+    }
+  },
+  "endpoints_agents_enrollment_tokens_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "endpoints_agents_enrollment_tokens_view_key_retrieve": {
+    "200": {
+      "array": false,
+      "model": "TokenView"
+    }
+  },
+  "endpoints_agents_psso_ise_create": {
+    "201": {
+      "array": false,
+      "model": "AppleIndependentSecureEnclave"
+    }
+  },
+  "endpoints_agents_psso_ise_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedAppleIndependentSecureEnclaveList"
+    }
+  },
+  "endpoints_agents_psso_ise_partial_update": {
+    "200": {
+      "array": false,
+      "model": "AppleIndependentSecureEnclave"
+    }
+  },
+  "endpoints_agents_psso_ise_retrieve": {
+    "200": {
+      "array": false,
+      "model": "AppleIndependentSecureEnclave"
+    }
+  },
+  "endpoints_agents_psso_ise_update": {
+    "200": {
+      "array": false,
+      "model": "AppleIndependentSecureEnclave"
+    }
+  },
+  "endpoints_agents_psso_ise_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "endpoints_agents_psso_register_device_create": {
+    "200": {
+      "array": false,
+      "model": "AgentPSSODeviceRegistrationResponse"
+    }
+  },
+  "endpoints_agents_psso_register_device_retrieve": {
+    "200": {
+      "array": false,
+      "model": "AgentPSSODeviceState"
+    }
+  },
+  "endpoints_agents_psso_register_user_create": {
+    "200": {
+      "array": false,
+      "model": "UserSelf"
+    }
+  },
+  "endpoints_connectors_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedConnectorList"
+    }
+  },
+  "endpoints_connectors_retrieve": {
+    "200": {
+      "array": false,
+      "model": "Connector"
+    }
+  },
+  "endpoints_connectors_types_list": {
+    "200": {
+      "array": true,
+      "model": "TypeCreate"
+    }
+  },
+  "endpoints_connectors_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "endpoints_device_access_groups_create": {
+    "201": {
+      "array": false,
+      "model": "DeviceAccessGroup"
+    }
+  },
+  "endpoints_device_access_groups_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedDeviceAccessGroupList"
+    }
+  },
+  "endpoints_device_access_groups_partial_update": {
+    "200": {
+      "array": false,
+      "model": "DeviceAccessGroup"
+    }
+  },
+  "endpoints_device_access_groups_retrieve": {
+    "200": {
+      "array": false,
+      "model": "DeviceAccessGroup"
+    }
+  },
+  "endpoints_device_access_groups_update": {
+    "200": {
+      "array": false,
+      "model": "DeviceAccessGroup"
+    }
+  },
+  "endpoints_device_access_groups_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "endpoints_device_bindings_create": {
+    "201": {
+      "array": false,
+      "model": "DeviceUserBinding"
+    }
+  },
+  "endpoints_device_bindings_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedDeviceUserBindingList"
+    }
+  },
+  "endpoints_device_bindings_partial_update": {
+    "200": {
+      "array": false,
+      "model": "DeviceUserBinding"
+    }
+  },
+  "endpoints_device_bindings_retrieve": {
+    "200": {
+      "array": false,
+      "model": "DeviceUserBinding"
+    }
+  },
+  "endpoints_device_bindings_update": {
+    "200": {
+      "array": false,
+      "model": "DeviceUserBinding"
+    }
+  },
+  "endpoints_device_bindings_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "endpoints_devices_create": {
+    "201": {
+      "array": false,
+      "model": "EndpointDevice"
+    }
+  },
+  "endpoints_devices_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedEndpointDeviceList"
+    }
+  },
+  "endpoints_devices_partial_update": {
+    "200": {
+      "array": false,
+      "model": "EndpointDevice"
+    }
+  },
+  "endpoints_devices_retrieve": {
+    "200": {
+      "array": false,
+      "model": "EndpointDeviceDetails"
+    }
+  },
+  "endpoints_devices_summary_retrieve": {
+    "200": {
+      "array": false,
+      "model": "DeviceSummary"
+    }
+  },
+  "endpoints_devices_update": {
+    "200": {
+      "array": false,
+      "model": "EndpointDevice"
+    }
+  },
+  "endpoints_devices_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "endpoints_fleet_connectors_create": {
+    "201": {
+      "array": false,
+      "model": "FleetConnector"
+    }
+  },
+  "endpoints_fleet_connectors_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedFleetConnectorList"
+    }
+  },
+  "endpoints_fleet_connectors_partial_update": {
+    "200": {
+      "array": false,
+      "model": "FleetConnector"
+    }
+  },
+  "endpoints_fleet_connectors_retrieve": {
+    "200": {
+      "array": false,
+      "model": "FleetConnector"
+    }
+  },
+  "endpoints_fleet_connectors_update": {
+    "200": {
+      "array": false,
+      "model": "FleetConnector"
+    }
+  },
+  "endpoints_fleet_connectors_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "endpoints_google_chrome_connectors_create": {
+    "201": {
+      "array": false,
+      "model": "GoogleChromeConnector"
+    }
+  },
+  "endpoints_google_chrome_connectors_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedGoogleChromeConnectorList"
+    }
+  },
+  "endpoints_google_chrome_connectors_partial_update": {
+    "200": {
+      "array": false,
+      "model": "GoogleChromeConnector"
+    }
+  },
+  "endpoints_google_chrome_connectors_retrieve": {
+    "200": {
+      "array": false,
+      "model": "GoogleChromeConnector"
+    }
+  },
+  "endpoints_google_chrome_connectors_update": {
+    "200": {
+      "array": false,
+      "model": "GoogleChromeConnector"
+    }
+  },
+  "endpoints_google_chrome_connectors_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "endpoints_microsoft_intune_connectors_create": {
+    "201": {
+      "array": false,
+      "model": "MicrosoftIntuneConnector"
+    }
+  },
+  "endpoints_microsoft_intune_connectors_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedMicrosoftIntuneConnectorList"
+    }
+  },
+  "endpoints_microsoft_intune_connectors_partial_update": {
+    "200": {
+      "array": false,
+      "model": "MicrosoftIntuneConnector"
+    }
+  },
+  "endpoints_microsoft_intune_connectors_retrieve": {
+    "200": {
+      "array": false,
+      "model": "MicrosoftIntuneConnector"
+    }
+  },
+  "endpoints_microsoft_intune_connectors_update": {
+    "200": {
+      "array": false,
+      "model": "MicrosoftIntuneConnector"
+    }
+  },
+  "endpoints_microsoft_intune_connectors_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "enterprise_license_create": {
+    "201": {
+      "array": false,
+      "model": "License"
+    }
+  },
+  "enterprise_license_install_id_retrieve": {
+    "200": {
+      "array": false,
+      "model": "InstallID"
+    }
+  },
+  "enterprise_license_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedLicenseList"
+    }
+  },
+  "enterprise_license_partial_update": {
+    "200": {
+      "array": false,
+      "model": "License"
+    }
+  },
+  "enterprise_license_retrieve": {
+    "200": {
+      "array": false,
+      "model": "License"
+    }
+  },
+  "enterprise_license_summary_retrieve": {
+    "200": {
+      "array": false,
+      "model": "LicenseSummary"
+    }
+  },
+  "enterprise_license_update": {
+    "200": {
+      "array": false,
+      "model": "License"
+    }
+  },
+  "enterprise_license_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "enterprise_license_user_counts_retrieve": {
+    "200": {
+      "array": false,
+      "model": "LicenseUserCounts"
+    }
+  },
+  "events_events_actions_list": {
+    "200": {
+      "array": true,
+      "model": "TypeCreate"
+    }
+  },
+  "events_events_create": {
+    "201": {
+      "array": false,
+      "model": "Event"
+    }
+  },
+  "events_events_export_create": {
+    "201": {
+      "array": false,
+      "model": "DataExport"
+    }
+  },
+  "events_events_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedEventList"
+    }
+  },
+  "events_events_partial_update": {
+    "200": {
+      "array": false,
+      "model": "Event"
+    }
+  },
+  "events_events_retrieve": {
+    "200": {
+      "array": false,
+      "model": "Event"
+    }
+  },
+  "events_events_stats_retrieve": {
+    "200": {
+      "array": false,
+      "model": "EventStats"
+    }
+  },
+  "events_events_top_per_user_list": {
+    "200": {
+      "array": true,
+      "model": "EventTopPerUser"
+    }
+  },
+  "events_events_update": {
+    "200": {
+      "array": false,
+      "model": "Event"
+    }
+  },
+  "events_events_volume_list": {
+    "200": {
+      "array": true,
+      "model": "EventVolume"
+    }
+  },
+  "events_notifications_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedNotificationList"
+    }
+  },
+  "events_notifications_partial_update": {
+    "200": {
+      "array": false,
+      "model": "Notification"
+    }
+  },
+  "events_notifications_retrieve": {
+    "200": {
+      "array": false,
+      "model": "Notification"
+    }
+  },
+  "events_notifications_update": {
+    "200": {
+      "array": false,
+      "model": "Notification"
+    }
+  },
+  "events_notifications_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "events_rules_create": {
+    "201": {
+      "array": false,
+      "model": "NotificationRule"
+    }
+  },
+  "events_rules_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedNotificationRuleList"
+    }
+  },
+  "events_rules_partial_update": {
+    "200": {
+      "array": false,
+      "model": "NotificationRule"
+    }
+  },
+  "events_rules_retrieve": {
+    "200": {
+      "array": false,
+      "model": "NotificationRule"
+    }
+  },
+  "events_rules_update": {
+    "200": {
+      "array": false,
+      "model": "NotificationRule"
+    }
+  },
+  "events_rules_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "events_transports_create": {
+    "201": {
+      "array": false,
+      "model": "NotificationTransport"
+    }
+  },
+  "events_transports_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedNotificationTransportList"
+    }
+  },
+  "events_transports_partial_update": {
+    "200": {
+      "array": false,
+      "model": "NotificationTransport"
+    }
+  },
+  "events_transports_retrieve": {
+    "200": {
+      "array": false,
+      "model": "NotificationTransport"
+    }
+  },
+  "events_transports_test_create": {
+    "200": {
+      "array": false,
+      "model": "NotificationTransportTest"
+    }
+  },
+  "events_transports_update": {
+    "200": {
+      "array": false,
+      "model": "NotificationTransport"
+    }
+  },
+  "events_transports_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "flows_bindings_create": {
+    "201": {
+      "array": false,
+      "model": "FlowStageBinding"
+    }
+  },
+  "flows_bindings_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedFlowStageBindingList"
+    }
+  },
+  "flows_bindings_partial_update": {
+    "200": {
+      "array": false,
+      "model": "FlowStageBinding"
+    }
+  },
+  "flows_bindings_retrieve": {
+    "200": {
+      "array": false,
+      "model": "FlowStageBinding"
+    }
+  },
+  "flows_bindings_update": {
+    "200": {
+      "array": false,
+      "model": "FlowStageBinding"
+    }
+  },
+  "flows_bindings_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "flows_executor_get": {
+    "200": {
+      "array": false,
+      "model": "ChallengeTypes"
+    }
+  },
+  "flows_executor_solve": {
+    "200": {
+      "array": false,
+      "model": "ChallengeTypes"
+    }
+  },
+  "flows_inspector_get": {
+    "200": {
+      "array": false,
+      "model": "FlowInspection"
+    }
+  },
+  "flows_instances_cache_info_retrieve": {
+    "200": {
+      "array": false,
+      "model": "Cache"
+    }
+  },
+  "flows_instances_create": {
+    "201": {
+      "array": false,
+      "model": "Flow"
+    }
+  },
+  "flows_instances_diagram_retrieve": {
+    "200": {
+      "array": false,
+      "model": "FlowDiagram"
+    }
+  },
+  "flows_instances_execute_retrieve": {
+    "200": {
+      "array": false,
+      "model": "Link"
+    }
+  },
+  "flows_instances_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedFlowList"
+    }
+  },
+  "flows_instances_partial_update": {
+    "200": {
+      "array": false,
+      "model": "Flow"
+    }
+  },
+  "flows_instances_retrieve": {
+    "200": {
+      "array": false,
+      "model": "Flow"
+    }
+  },
+  "flows_instances_update": {
+    "200": {
+      "array": false,
+      "model": "Flow"
+    }
+  },
+  "flows_instances_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "lifecycle_iterations_create": {
+    "201": {
+      "array": false,
+      "model": "LifecycleIteration"
+    }
+  },
+  "lifecycle_iterations_list_latest": {
+    "200": {
+      "array": true,
+      "model": "LifecycleIteration"
+    }
+  },
+  "lifecycle_iterations_list_open": {
+    "200": {
+      "array": false,
+      "model": "PaginatedLifecycleIterationList"
+    }
+  },
+  "lifecycle_reviews_create": {
+    "201": {
+      "array": false,
+      "model": "Review"
+    }
+  },
+  "lifecycle_rules_create": {
+    "201": {
+      "array": false,
+      "model": "LifecycleRule"
+    }
+  },
+  "lifecycle_rules_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedLifecycleRuleList"
+    }
+  },
+  "lifecycle_rules_partial_update": {
+    "200": {
+      "array": false,
+      "model": "LifecycleRule"
+    }
+  },
+  "lifecycle_rules_retrieve": {
+    "200": {
+      "array": false,
+      "model": "LifecycleRule"
+    }
+  },
+  "lifecycle_rules_update": {
+    "200": {
+      "array": false,
+      "model": "LifecycleRule"
+    }
+  },
+  "lifecycle_user_expiration_rules_create": {
+    "201": {
+      "array": false,
+      "model": "UserExpirationRule"
+    }
+  },
+  "lifecycle_user_expiration_rules_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedUserExpirationRuleList"
+    }
+  },
+  "lifecycle_user_expiration_rules_partial_update": {
+    "200": {
+      "array": false,
+      "model": "UserExpirationRule"
+    }
+  },
+  "lifecycle_user_expiration_rules_preview_create": {
+    "200": {
+      "array": false,
+      "model": "UserExpirationRulePreview"
+    }
+  },
+  "lifecycle_user_expiration_rules_preview_retrieve": {
+    "200": {
+      "array": false,
+      "model": "UserExpirationRulePreview"
+    }
+  },
+  "lifecycle_user_expiration_rules_retrieve": {
+    "200": {
+      "array": false,
+      "model": "UserExpirationRule"
+    }
+  },
+  "lifecycle_user_expiration_rules_update": {
+    "200": {
+      "array": false,
+      "model": "UserExpirationRule"
+    }
+  },
+  "lifecycle_user_expiration_rules_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "lifecycle_user_offboarding_create": {
+    "201": {
+      "array": false,
+      "model": "UserOffboarding"
+    }
+  },
+  "lifecycle_user_offboarding_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedUserOffboardingList"
+    }
+  },
+  "lifecycle_user_offboarding_retrieve": {
+    "200": {
+      "array": false,
+      "model": "UserOffboarding"
+    }
+  },
+  "managed_blueprints_apply_create": {
+    "200": {
+      "array": false,
+      "model": "BlueprintInstance"
+    }
+  },
+  "managed_blueprints_available_list": {
+    "200": {
+      "array": true,
+      "model": "BlueprintFile"
+    }
+  },
+  "managed_blueprints_create": {
+    "201": {
+      "array": false,
+      "model": "BlueprintInstance"
+    }
+  },
+  "managed_blueprints_import_create": {
+    "200": {
+      "array": false,
+      "model": "BlueprintImportResult"
+    }
+  },
+  "managed_blueprints_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedBlueprintInstanceList"
+    }
+  },
+  "managed_blueprints_partial_update": {
+    "200": {
+      "array": false,
+      "model": "BlueprintInstance"
+    }
+  },
+  "managed_blueprints_retrieve": {
+    "200": {
+      "array": false,
+      "model": "BlueprintInstance"
+    }
+  },
+  "managed_blueprints_update": {
+    "200": {
+      "array": false,
+      "model": "BlueprintInstance"
+    }
+  },
+  "managed_blueprints_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "managed_blueprints_validate_create": {
+    "200": {
+      "array": false,
+      "model": "BlueprintImportResult"
+    }
+  },
+  "oauth2_access_tokens_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedTokenModelList"
+    }
+  },
+  "oauth2_access_tokens_retrieve": {
+    "200": {
+      "array": false,
+      "model": "TokenModel"
+    }
+  },
+  "oauth2_access_tokens_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "oauth2_authorization_codes_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedExpiringBaseGrantModelList"
+    }
+  },
+  "oauth2_authorization_codes_retrieve": {
+    "200": {
+      "array": false,
+      "model": "ExpiringBaseGrantModel"
+    }
+  },
+  "oauth2_authorization_codes_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "oauth2_refresh_tokens_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedTokenModelList"
+    }
+  },
+  "oauth2_refresh_tokens_retrieve": {
+    "200": {
+      "array": false,
+      "model": "TokenModel"
+    }
+  },
+  "oauth2_refresh_tokens_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "outposts_instances_create": {
+    "201": {
+      "array": false,
+      "model": "Outpost"
+    }
+  },
+  "outposts_instances_default_settings_retrieve": {
+    "200": {
+      "array": false,
+      "model": "OutpostDefaultConfig"
+    }
+  },
+  "outposts_instances_health_list": {
+    "200": {
+      "array": true,
+      "model": "OutpostHealth"
+    }
+  },
+  "outposts_instances_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedOutpostList"
+    }
+  },
+  "outposts_instances_partial_update": {
+    "200": {
+      "array": false,
+      "model": "Outpost"
+    }
+  },
+  "outposts_instances_retrieve": {
+    "200": {
+      "array": false,
+      "model": "Outpost"
+    }
+  },
+  "outposts_instances_update": {
+    "200": {
+      "array": false,
+      "model": "Outpost"
+    }
+  },
+  "outposts_instances_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "outposts_ldap_access_check": {
+    "200": {
+      "array": false,
+      "model": "LDAPCheckAccess"
+    }
+  },
+  "outposts_ldap_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedLDAPOutpostConfigList"
+    }
+  },
+  "outposts_proxy_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedProxyOutpostConfigList"
+    }
+  },
+  "outposts_radius_access_check": {
+    "200": {
+      "array": false,
+      "model": "RadiusCheckAccess"
+    }
+  },
+  "outposts_radius_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedRadiusOutpostConfigList"
+    }
+  },
+  "outposts_service_connections_all_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedServiceConnectionList"
+    }
+  },
+  "outposts_service_connections_all_retrieve": {
+    "200": {
+      "array": false,
+      "model": "ServiceConnection"
+    }
+  },
+  "outposts_service_connections_all_state_retrieve": {
+    "200": {
+      "array": false,
+      "model": "ServiceConnectionState"
+    }
+  },
+  "outposts_service_connections_all_types_list": {
+    "200": {
+      "array": true,
+      "model": "TypeCreate"
+    }
+  },
+  "outposts_service_connections_all_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "outposts_service_connections_docker_create": {
+    "201": {
+      "array": false,
+      "model": "DockerServiceConnection"
+    }
+  },
+  "outposts_service_connections_docker_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedDockerServiceConnectionList"
+    }
+  },
+  "outposts_service_connections_docker_partial_update": {
+    "200": {
+      "array": false,
+      "model": "DockerServiceConnection"
+    }
+  },
+  "outposts_service_connections_docker_retrieve": {
+    "200": {
+      "array": false,
+      "model": "DockerServiceConnection"
+    }
+  },
+  "outposts_service_connections_docker_update": {
+    "200": {
+      "array": false,
+      "model": "DockerServiceConnection"
+    }
+  },
+  "outposts_service_connections_docker_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "outposts_service_connections_kubernetes_create": {
+    "201": {
+      "array": false,
+      "model": "KubernetesServiceConnection"
+    }
+  },
+  "outposts_service_connections_kubernetes_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedKubernetesServiceConnectionList"
+    }
+  },
+  "outposts_service_connections_kubernetes_partial_update": {
+    "200": {
+      "array": false,
+      "model": "KubernetesServiceConnection"
+    }
+  },
+  "outposts_service_connections_kubernetes_retrieve": {
+    "200": {
+      "array": false,
+      "model": "KubernetesServiceConnection"
+    }
+  },
+  "outposts_service_connections_kubernetes_update": {
+    "200": {
+      "array": false,
+      "model": "KubernetesServiceConnection"
+    }
+  },
+  "outposts_service_connections_kubernetes_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "policies_all_cache_info_retrieve": {
+    "200": {
+      "array": false,
+      "model": "Cache"
+    }
+  },
+  "policies_all_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedPolicyList"
+    }
+  },
+  "policies_all_retrieve": {
+    "200": {
+      "array": false,
+      "model": "Policy"
+    }
+  },
+  "policies_all_test_create": {
+    "200": {
+      "array": false,
+      "model": "PolicyTestResult"
+    }
+  },
+  "policies_all_types_list": {
+    "200": {
+      "array": true,
+      "model": "TypeCreate"
+    }
+  },
+  "policies_all_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "policies_bindings_create": {
+    "201": {
+      "array": false,
+      "model": "PolicyBinding"
+    }
+  },
+  "policies_bindings_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedPolicyBindingList"
+    }
+  },
+  "policies_bindings_partial_update": {
+    "200": {
+      "array": false,
+      "model": "PolicyBinding"
+    }
+  },
+  "policies_bindings_retrieve": {
+    "200": {
+      "array": false,
+      "model": "PolicyBinding"
+    }
+  },
+  "policies_bindings_update": {
+    "200": {
+      "array": false,
+      "model": "PolicyBinding"
+    }
+  },
+  "policies_bindings_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "policies_dummy_create": {
+    "201": {
+      "array": false,
+      "model": "DummyPolicy"
+    }
+  },
+  "policies_dummy_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedDummyPolicyList"
+    }
+  },
+  "policies_dummy_partial_update": {
+    "200": {
+      "array": false,
+      "model": "DummyPolicy"
+    }
+  },
+  "policies_dummy_retrieve": {
+    "200": {
+      "array": false,
+      "model": "DummyPolicy"
+    }
+  },
+  "policies_dummy_update": {
+    "200": {
+      "array": false,
+      "model": "DummyPolicy"
+    }
+  },
+  "policies_dummy_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "policies_event_matcher_create": {
+    "201": {
+      "array": false,
+      "model": "EventMatcherPolicy"
+    }
+  },
+  "policies_event_matcher_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedEventMatcherPolicyList"
+    }
+  },
+  "policies_event_matcher_partial_update": {
+    "200": {
+      "array": false,
+      "model": "EventMatcherPolicy"
+    }
+  },
+  "policies_event_matcher_retrieve": {
+    "200": {
+      "array": false,
+      "model": "EventMatcherPolicy"
+    }
+  },
+  "policies_event_matcher_update": {
+    "200": {
+      "array": false,
+      "model": "EventMatcherPolicy"
+    }
+  },
+  "policies_event_matcher_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "policies_expression_create": {
+    "201": {
+      "array": false,
+      "model": "ExpressionPolicy"
+    }
+  },
+  "policies_expression_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedExpressionPolicyList"
+    }
+  },
+  "policies_expression_partial_update": {
+    "200": {
+      "array": false,
+      "model": "ExpressionPolicy"
+    }
+  },
+  "policies_expression_retrieve": {
+    "200": {
+      "array": false,
+      "model": "ExpressionPolicy"
+    }
+  },
+  "policies_expression_update": {
+    "200": {
+      "array": false,
+      "model": "ExpressionPolicy"
+    }
+  },
+  "policies_expression_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "policies_geoip_create": {
+    "201": {
+      "array": false,
+      "model": "GeoIPPolicy"
+    }
+  },
+  "policies_geoip_iso3166_list": {
+    "200": {
+      "array": true,
+      "model": "DetailedCountry"
+    }
+  },
+  "policies_geoip_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedGeoIPPolicyList"
+    }
+  },
+  "policies_geoip_partial_update": {
+    "200": {
+      "array": false,
+      "model": "GeoIPPolicy"
+    }
+  },
+  "policies_geoip_retrieve": {
+    "200": {
+      "array": false,
+      "model": "GeoIPPolicy"
+    }
+  },
+  "policies_geoip_update": {
+    "200": {
+      "array": false,
+      "model": "GeoIPPolicy"
+    }
+  },
+  "policies_geoip_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "policies_password_create": {
+    "201": {
+      "array": false,
+      "model": "PasswordPolicy"
+    }
+  },
+  "policies_password_expiry_create": {
+    "201": {
+      "array": false,
+      "model": "PasswordExpiryPolicy"
+    }
+  },
+  "policies_password_expiry_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedPasswordExpiryPolicyList"
+    }
+  },
+  "policies_password_expiry_partial_update": {
+    "200": {
+      "array": false,
+      "model": "PasswordExpiryPolicy"
+    }
+  },
+  "policies_password_expiry_retrieve": {
+    "200": {
+      "array": false,
+      "model": "PasswordExpiryPolicy"
+    }
+  },
+  "policies_password_expiry_update": {
+    "200": {
+      "array": false,
+      "model": "PasswordExpiryPolicy"
+    }
+  },
+  "policies_password_expiry_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "policies_password_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedPasswordPolicyList"
+    }
+  },
+  "policies_password_partial_update": {
+    "200": {
+      "array": false,
+      "model": "PasswordPolicy"
+    }
+  },
+  "policies_password_retrieve": {
+    "200": {
+      "array": false,
+      "model": "PasswordPolicy"
+    }
+  },
+  "policies_password_update": {
+    "200": {
+      "array": false,
+      "model": "PasswordPolicy"
+    }
+  },
+  "policies_password_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "policies_reputation_create": {
+    "201": {
+      "array": false,
+      "model": "ReputationPolicy"
+    }
+  },
+  "policies_reputation_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedReputationPolicyList"
+    }
+  },
+  "policies_reputation_partial_update": {
+    "200": {
+      "array": false,
+      "model": "ReputationPolicy"
+    }
+  },
+  "policies_reputation_retrieve": {
+    "200": {
+      "array": false,
+      "model": "ReputationPolicy"
+    }
+  },
+  "policies_reputation_scores_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedReputationList"
+    }
+  },
+  "policies_reputation_scores_retrieve": {
+    "200": {
+      "array": false,
+      "model": "Reputation"
+    }
+  },
+  "policies_reputation_scores_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "policies_reputation_update": {
+    "200": {
+      "array": false,
+      "model": "ReputationPolicy"
+    }
+  },
+  "policies_reputation_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "policies_unique_password_create": {
+    "201": {
+      "array": false,
+      "model": "UniquePasswordPolicy"
+    }
+  },
+  "policies_unique_password_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedUniquePasswordPolicyList"
+    }
+  },
+  "policies_unique_password_partial_update": {
+    "200": {
+      "array": false,
+      "model": "UniquePasswordPolicy"
+    }
+  },
+  "policies_unique_password_retrieve": {
+    "200": {
+      "array": false,
+      "model": "UniquePasswordPolicy"
+    }
+  },
+  "policies_unique_password_update": {
+    "200": {
+      "array": false,
+      "model": "UniquePasswordPolicy"
+    }
+  },
+  "policies_unique_password_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "propertymappings_all_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedPropertyMappingList"
+    }
+  },
+  "propertymappings_all_retrieve": {
+    "200": {
+      "array": false,
+      "model": "PropertyMapping"
+    }
+  },
+  "propertymappings_all_test_create": {
+    "200": {
+      "array": false,
+      "model": "PropertyMappingTestResult"
+    }
+  },
+  "propertymappings_all_types_list": {
+    "200": {
+      "array": true,
+      "model": "TypeCreate"
+    }
+  },
+  "propertymappings_all_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "propertymappings_notification_create": {
+    "201": {
+      "array": false,
+      "model": "NotificationWebhookMapping"
+    }
+  },
+  "propertymappings_notification_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedNotificationWebhookMappingList"
+    }
+  },
+  "propertymappings_notification_partial_update": {
+    "200": {
+      "array": false,
+      "model": "NotificationWebhookMapping"
+    }
+  },
+  "propertymappings_notification_retrieve": {
+    "200": {
+      "array": false,
+      "model": "NotificationWebhookMapping"
+    }
+  },
+  "propertymappings_notification_update": {
+    "200": {
+      "array": false,
+      "model": "NotificationWebhookMapping"
+    }
+  },
+  "propertymappings_notification_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "propertymappings_provider_google_workspace_create": {
+    "201": {
+      "array": false,
+      "model": "GoogleWorkspaceProviderMapping"
+    }
+  },
+  "propertymappings_provider_google_workspace_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedGoogleWorkspaceProviderMappingList"
+    }
+  },
+  "propertymappings_provider_google_workspace_partial_update": {
+    "200": {
+      "array": false,
+      "model": "GoogleWorkspaceProviderMapping"
+    }
+  },
+  "propertymappings_provider_google_workspace_retrieve": {
+    "200": {
+      "array": false,
+      "model": "GoogleWorkspaceProviderMapping"
+    }
+  },
+  "propertymappings_provider_google_workspace_update": {
+    "200": {
+      "array": false,
+      "model": "GoogleWorkspaceProviderMapping"
+    }
+  },
+  "propertymappings_provider_google_workspace_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "propertymappings_provider_microsoft_entra_create": {
+    "201": {
+      "array": false,
+      "model": "MicrosoftEntraProviderMapping"
+    }
+  },
+  "propertymappings_provider_microsoft_entra_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedMicrosoftEntraProviderMappingList"
+    }
+  },
+  "propertymappings_provider_microsoft_entra_partial_update": {
+    "200": {
+      "array": false,
+      "model": "MicrosoftEntraProviderMapping"
+    }
+  },
+  "propertymappings_provider_microsoft_entra_retrieve": {
+    "200": {
+      "array": false,
+      "model": "MicrosoftEntraProviderMapping"
+    }
+  },
+  "propertymappings_provider_microsoft_entra_update": {
+    "200": {
+      "array": false,
+      "model": "MicrosoftEntraProviderMapping"
+    }
+  },
+  "propertymappings_provider_microsoft_entra_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "propertymappings_provider_rac_create": {
+    "201": {
+      "array": false,
+      "model": "RACPropertyMapping"
+    }
+  },
+  "propertymappings_provider_rac_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedRACPropertyMappingList"
+    }
+  },
+  "propertymappings_provider_rac_partial_update": {
+    "200": {
+      "array": false,
+      "model": "RACPropertyMapping"
+    }
+  },
+  "propertymappings_provider_rac_retrieve": {
+    "200": {
+      "array": false,
+      "model": "RACPropertyMapping"
+    }
+  },
+  "propertymappings_provider_rac_update": {
+    "200": {
+      "array": false,
+      "model": "RACPropertyMapping"
+    }
+  },
+  "propertymappings_provider_rac_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "propertymappings_provider_radius_create": {
+    "201": {
+      "array": false,
+      "model": "RadiusProviderPropertyMapping"
+    }
+  },
+  "propertymappings_provider_radius_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedRadiusProviderPropertyMappingList"
+    }
+  },
+  "propertymappings_provider_radius_partial_update": {
+    "200": {
+      "array": false,
+      "model": "RadiusProviderPropertyMapping"
+    }
+  },
+  "propertymappings_provider_radius_retrieve": {
+    "200": {
+      "array": false,
+      "model": "RadiusProviderPropertyMapping"
+    }
+  },
+  "propertymappings_provider_radius_update": {
+    "200": {
+      "array": false,
+      "model": "RadiusProviderPropertyMapping"
+    }
+  },
+  "propertymappings_provider_radius_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "propertymappings_provider_saml_create": {
+    "201": {
+      "array": false,
+      "model": "SAMLPropertyMapping"
+    }
+  },
+  "propertymappings_provider_saml_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedSAMLPropertyMappingList"
+    }
+  },
+  "propertymappings_provider_saml_partial_update": {
+    "200": {
+      "array": false,
+      "model": "SAMLPropertyMapping"
+    }
+  },
+  "propertymappings_provider_saml_retrieve": {
+    "200": {
+      "array": false,
+      "model": "SAMLPropertyMapping"
+    }
+  },
+  "propertymappings_provider_saml_update": {
+    "200": {
+      "array": false,
+      "model": "SAMLPropertyMapping"
+    }
+  },
+  "propertymappings_provider_saml_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "propertymappings_provider_scim_create": {
+    "201": {
+      "array": false,
+      "model": "SCIMMapping"
+    }
+  },
+  "propertymappings_provider_scim_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedSCIMMappingList"
+    }
+  },
+  "propertymappings_provider_scim_partial_update": {
+    "200": {
+      "array": false,
+      "model": "SCIMMapping"
+    }
+  },
+  "propertymappings_provider_scim_retrieve": {
+    "200": {
+      "array": false,
+      "model": "SCIMMapping"
+    }
+  },
+  "propertymappings_provider_scim_update": {
+    "200": {
+      "array": false,
+      "model": "SCIMMapping"
+    }
+  },
+  "propertymappings_provider_scim_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "propertymappings_provider_scope_create": {
+    "201": {
+      "array": false,
+      "model": "ScopeMapping"
+    }
+  },
+  "propertymappings_provider_scope_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedScopeMappingList"
+    }
+  },
+  "propertymappings_provider_scope_partial_update": {
+    "200": {
+      "array": false,
+      "model": "ScopeMapping"
+    }
+  },
+  "propertymappings_provider_scope_retrieve": {
+    "200": {
+      "array": false,
+      "model": "ScopeMapping"
+    }
+  },
+  "propertymappings_provider_scope_update": {
+    "200": {
+      "array": false,
+      "model": "ScopeMapping"
+    }
+  },
+  "propertymappings_provider_scope_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "propertymappings_source_kerberos_create": {
+    "201": {
+      "array": false,
+      "model": "KerberosSourcePropertyMapping"
+    }
+  },
+  "propertymappings_source_kerberos_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedKerberosSourcePropertyMappingList"
+    }
+  },
+  "propertymappings_source_kerberos_partial_update": {
+    "200": {
+      "array": false,
+      "model": "KerberosSourcePropertyMapping"
+    }
+  },
+  "propertymappings_source_kerberos_retrieve": {
+    "200": {
+      "array": false,
+      "model": "KerberosSourcePropertyMapping"
+    }
+  },
+  "propertymappings_source_kerberos_update": {
+    "200": {
+      "array": false,
+      "model": "KerberosSourcePropertyMapping"
+    }
+  },
+  "propertymappings_source_kerberos_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "propertymappings_source_ldap_create": {
+    "201": {
+      "array": false,
+      "model": "LDAPSourcePropertyMapping"
+    }
+  },
+  "propertymappings_source_ldap_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedLDAPSourcePropertyMappingList"
+    }
+  },
+  "propertymappings_source_ldap_partial_update": {
+    "200": {
+      "array": false,
+      "model": "LDAPSourcePropertyMapping"
+    }
+  },
+  "propertymappings_source_ldap_retrieve": {
+    "200": {
+      "array": false,
+      "model": "LDAPSourcePropertyMapping"
+    }
+  },
+  "propertymappings_source_ldap_update": {
+    "200": {
+      "array": false,
+      "model": "LDAPSourcePropertyMapping"
+    }
+  },
+  "propertymappings_source_ldap_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "propertymappings_source_oauth_create": {
+    "201": {
+      "array": false,
+      "model": "OAuthSourcePropertyMapping"
+    }
+  },
+  "propertymappings_source_oauth_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedOAuthSourcePropertyMappingList"
+    }
+  },
+  "propertymappings_source_oauth_partial_update": {
+    "200": {
+      "array": false,
+      "model": "OAuthSourcePropertyMapping"
+    }
+  },
+  "propertymappings_source_oauth_retrieve": {
+    "200": {
+      "array": false,
+      "model": "OAuthSourcePropertyMapping"
+    }
+  },
+  "propertymappings_source_oauth_update": {
+    "200": {
+      "array": false,
+      "model": "OAuthSourcePropertyMapping"
+    }
+  },
+  "propertymappings_source_oauth_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "propertymappings_source_plex_create": {
+    "201": {
+      "array": false,
+      "model": "PlexSourcePropertyMapping"
+    }
+  },
+  "propertymappings_source_plex_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedPlexSourcePropertyMappingList"
+    }
+  },
+  "propertymappings_source_plex_partial_update": {
+    "200": {
+      "array": false,
+      "model": "PlexSourcePropertyMapping"
+    }
+  },
+  "propertymappings_source_plex_retrieve": {
+    "200": {
+      "array": false,
+      "model": "PlexSourcePropertyMapping"
+    }
+  },
+  "propertymappings_source_plex_update": {
+    "200": {
+      "array": false,
+      "model": "PlexSourcePropertyMapping"
+    }
+  },
+  "propertymappings_source_plex_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "propertymappings_source_saml_create": {
+    "201": {
+      "array": false,
+      "model": "SAMLSourcePropertyMapping"
+    }
+  },
+  "propertymappings_source_saml_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedSAMLSourcePropertyMappingList"
+    }
+  },
+  "propertymappings_source_saml_partial_update": {
+    "200": {
+      "array": false,
+      "model": "SAMLSourcePropertyMapping"
+    }
+  },
+  "propertymappings_source_saml_retrieve": {
+    "200": {
+      "array": false,
+      "model": "SAMLSourcePropertyMapping"
+    }
+  },
+  "propertymappings_source_saml_update": {
+    "200": {
+      "array": false,
+      "model": "SAMLSourcePropertyMapping"
+    }
+  },
+  "propertymappings_source_saml_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "propertymappings_source_scim_create": {
+    "201": {
+      "array": false,
+      "model": "SCIMSourcePropertyMapping"
+    }
+  },
+  "propertymappings_source_scim_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedSCIMSourcePropertyMappingList"
+    }
+  },
+  "propertymappings_source_scim_partial_update": {
+    "200": {
+      "array": false,
+      "model": "SCIMSourcePropertyMapping"
+    }
+  },
+  "propertymappings_source_scim_retrieve": {
+    "200": {
+      "array": false,
+      "model": "SCIMSourcePropertyMapping"
+    }
+  },
+  "propertymappings_source_scim_update": {
+    "200": {
+      "array": false,
+      "model": "SCIMSourcePropertyMapping"
+    }
+  },
+  "propertymappings_source_scim_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "propertymappings_source_telegram_create": {
+    "201": {
+      "array": false,
+      "model": "TelegramSourcePropertyMapping"
+    }
+  },
+  "propertymappings_source_telegram_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedTelegramSourcePropertyMappingList"
+    }
+  },
+  "propertymappings_source_telegram_partial_update": {
+    "200": {
+      "array": false,
+      "model": "TelegramSourcePropertyMapping"
+    }
+  },
+  "propertymappings_source_telegram_retrieve": {
+    "200": {
+      "array": false,
+      "model": "TelegramSourcePropertyMapping"
+    }
+  },
+  "propertymappings_source_telegram_update": {
+    "200": {
+      "array": false,
+      "model": "TelegramSourcePropertyMapping"
+    }
+  },
+  "propertymappings_source_telegram_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "providers_all_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedProviderList"
+    }
+  },
+  "providers_all_retrieve": {
+    "200": {
+      "array": false,
+      "model": "Provider"
+    }
+  },
+  "providers_all_types_list": {
+    "200": {
+      "array": true,
+      "model": "TypeCreate"
+    }
+  },
+  "providers_all_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "providers_google_workspace_create": {
+    "201": {
+      "array": false,
+      "model": "GoogleWorkspaceProvider"
+    }
+  },
+  "providers_google_workspace_groups_create": {
+    "201": {
+      "array": false,
+      "model": "GoogleWorkspaceProviderGroup"
+    }
+  },
+  "providers_google_workspace_groups_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedGoogleWorkspaceProviderGroupList"
+    }
+  },
+  "providers_google_workspace_groups_retrieve": {
+    "200": {
+      "array": false,
+      "model": "GoogleWorkspaceProviderGroup"
+    }
+  },
+  "providers_google_workspace_groups_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "providers_google_workspace_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedGoogleWorkspaceProviderList"
+    }
+  },
+  "providers_google_workspace_partial_update": {
+    "200": {
+      "array": false,
+      "model": "GoogleWorkspaceProvider"
+    }
+  },
+  "providers_google_workspace_retrieve": {
+    "200": {
+      "array": false,
+      "model": "GoogleWorkspaceProvider"
+    }
+  },
+  "providers_google_workspace_sync_object_create": {
+    "200": {
+      "array": false,
+      "model": "SyncObjectResult"
+    }
+  },
+  "providers_google_workspace_sync_status_retrieve": {
+    "200": {
+      "array": false,
+      "model": "SyncStatus"
+    }
+  },
+  "providers_google_workspace_update": {
+    "200": {
+      "array": false,
+      "model": "GoogleWorkspaceProvider"
+    }
+  },
+  "providers_google_workspace_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "providers_google_workspace_users_create": {
+    "201": {
+      "array": false,
+      "model": "GoogleWorkspaceProviderUser"
+    }
+  },
+  "providers_google_workspace_users_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedGoogleWorkspaceProviderUserList"
+    }
+  },
+  "providers_google_workspace_users_retrieve": {
+    "200": {
+      "array": false,
+      "model": "GoogleWorkspaceProviderUser"
+    }
+  },
+  "providers_google_workspace_users_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "providers_ldap_create": {
+    "201": {
+      "array": false,
+      "model": "LDAPProvider"
+    }
+  },
+  "providers_ldap_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedLDAPProviderList"
+    }
+  },
+  "providers_ldap_partial_update": {
+    "200": {
+      "array": false,
+      "model": "LDAPProvider"
+    }
+  },
+  "providers_ldap_retrieve": {
+    "200": {
+      "array": false,
+      "model": "LDAPProvider"
+    }
+  },
+  "providers_ldap_update": {
+    "200": {
+      "array": false,
+      "model": "LDAPProvider"
+    }
+  },
+  "providers_ldap_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "providers_microsoft_entra_create": {
+    "201": {
+      "array": false,
+      "model": "MicrosoftEntraProvider"
+    }
+  },
+  "providers_microsoft_entra_groups_create": {
+    "201": {
+      "array": false,
+      "model": "MicrosoftEntraProviderGroup"
+    }
+  },
+  "providers_microsoft_entra_groups_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedMicrosoftEntraProviderGroupList"
+    }
+  },
+  "providers_microsoft_entra_groups_retrieve": {
+    "200": {
+      "array": false,
+      "model": "MicrosoftEntraProviderGroup"
+    }
+  },
+  "providers_microsoft_entra_groups_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "providers_microsoft_entra_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedMicrosoftEntraProviderList"
+    }
+  },
+  "providers_microsoft_entra_partial_update": {
+    "200": {
+      "array": false,
+      "model": "MicrosoftEntraProvider"
+    }
+  },
+  "providers_microsoft_entra_retrieve": {
+    "200": {
+      "array": false,
+      "model": "MicrosoftEntraProvider"
+    }
+  },
+  "providers_microsoft_entra_sync_object_create": {
+    "200": {
+      "array": false,
+      "model": "SyncObjectResult"
+    }
+  },
+  "providers_microsoft_entra_sync_status_retrieve": {
+    "200": {
+      "array": false,
+      "model": "SyncStatus"
+    }
+  },
+  "providers_microsoft_entra_update": {
+    "200": {
+      "array": false,
+      "model": "MicrosoftEntraProvider"
+    }
+  },
+  "providers_microsoft_entra_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "providers_microsoft_entra_users_create": {
+    "201": {
+      "array": false,
+      "model": "MicrosoftEntraProviderUser"
+    }
+  },
+  "providers_microsoft_entra_users_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedMicrosoftEntraProviderUserList"
+    }
+  },
+  "providers_microsoft_entra_users_retrieve": {
+    "200": {
+      "array": false,
+      "model": "MicrosoftEntraProviderUser"
+    }
+  },
+  "providers_microsoft_entra_users_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "providers_oauth2_create": {
+    "201": {
+      "array": false,
+      "model": "OAuth2Provider"
+    }
+  },
+  "providers_oauth2_dcr_create": {
+    "201": {
+      "array": false,
+      "model": "OAuth2DynamicClientRegistration"
+    }
+  },
+  "providers_oauth2_dcr_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedOAuth2DynamicClientRegistrationList"
+    }
+  },
+  "providers_oauth2_dcr_partial_update": {
+    "200": {
+      "array": false,
+      "model": "OAuth2DynamicClientRegistration"
+    }
+  },
+  "providers_oauth2_dcr_retrieve": {
+    "200": {
+      "array": false,
+      "model": "OAuth2DynamicClientRegistration"
+    }
+  },
+  "providers_oauth2_dcr_update": {
+    "200": {
+      "array": false,
+      "model": "OAuth2DynamicClientRegistration"
+    }
+  },
+  "providers_oauth2_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedOAuth2ProviderList"
+    }
+  },
+  "providers_oauth2_partial_update": {
+    "200": {
+      "array": false,
+      "model": "OAuth2Provider"
+    }
+  },
+  "providers_oauth2_preview_user_retrieve": {
+    "200": {
+      "array": false,
+      "model": "PropertyMappingPreview"
+    }
+  },
+  "providers_oauth2_retrieve": {
+    "200": {
+      "array": false,
+      "model": "OAuth2Provider"
+    }
+  },
+  "providers_oauth2_setup_urls_retrieve": {
+    "200": {
+      "array": false,
+      "model": "OAuth2ProviderSetupURLs"
+    }
+  },
+  "providers_oauth2_update": {
+    "200": {
+      "array": false,
+      "model": "OAuth2Provider"
+    }
+  },
+  "providers_oauth2_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "providers_proxy_create": {
+    "201": {
+      "array": false,
+      "model": "ProxyProvider"
+    }
+  },
+  "providers_proxy_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedProxyProviderList"
+    }
+  },
+  "providers_proxy_partial_update": {
+    "200": {
+      "array": false,
+      "model": "ProxyProvider"
+    }
+  },
+  "providers_proxy_retrieve": {
+    "200": {
+      "array": false,
+      "model": "ProxyProvider"
+    }
+  },
+  "providers_proxy_update": {
+    "200": {
+      "array": false,
+      "model": "ProxyProvider"
+    }
+  },
+  "providers_proxy_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "providers_rac_create": {
+    "201": {
+      "array": false,
+      "model": "RACProvider"
+    }
+  },
+  "providers_rac_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedRACProviderList"
+    }
+  },
+  "providers_rac_partial_update": {
+    "200": {
+      "array": false,
+      "model": "RACProvider"
+    }
+  },
+  "providers_rac_retrieve": {
+    "200": {
+      "array": false,
+      "model": "RACProvider"
+    }
+  },
+  "providers_rac_update": {
+    "200": {
+      "array": false,
+      "model": "RACProvider"
+    }
+  },
+  "providers_rac_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "providers_radius_create": {
+    "201": {
+      "array": false,
+      "model": "RadiusProvider"
+    }
+  },
+  "providers_radius_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedRadiusProviderList"
+    }
+  },
+  "providers_radius_partial_update": {
+    "200": {
+      "array": false,
+      "model": "RadiusProvider"
+    }
+  },
+  "providers_radius_retrieve": {
+    "200": {
+      "array": false,
+      "model": "RadiusProvider"
+    }
+  },
+  "providers_radius_update": {
+    "200": {
+      "array": false,
+      "model": "RadiusProvider"
+    }
+  },
+  "providers_radius_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "providers_saml_create": {
+    "201": {
+      "array": false,
+      "model": "SAMLProvider"
+    }
+  },
+  "providers_saml_import_metadata_create": {
+    "201": {
+      "array": false,
+      "model": "SAMLProvider"
+    }
+  },
+  "providers_saml_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedSAMLProviderList"
+    }
+  },
+  "providers_saml_metadata_retrieve": {
+    "200": {
+      "array": false,
+      "model": "SAMLMetadata"
+    }
+  },
+  "providers_saml_partial_update": {
+    "200": {
+      "array": false,
+      "model": "SAMLProvider"
+    }
+  },
+  "providers_saml_preview_user_retrieve": {
+    "200": {
+      "array": false,
+      "model": "PropertyMappingPreview"
+    }
+  },
+  "providers_saml_retrieve": {
+    "200": {
+      "array": false,
+      "model": "SAMLProvider"
+    }
+  },
+  "providers_saml_update": {
+    "200": {
+      "array": false,
+      "model": "SAMLProvider"
+    }
+  },
+  "providers_saml_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "providers_scim_create": {
+    "201": {
+      "array": false,
+      "model": "SCIMProvider"
+    }
+  },
+  "providers_scim_groups_create": {
+    "201": {
+      "array": false,
+      "model": "SCIMProviderGroup"
+    }
+  },
+  "providers_scim_groups_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedSCIMProviderGroupList"
+    }
+  },
+  "providers_scim_groups_retrieve": {
+    "200": {
+      "array": false,
+      "model": "SCIMProviderGroup"
+    }
+  },
+  "providers_scim_groups_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "providers_scim_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedSCIMProviderList"
+    }
+  },
+  "providers_scim_partial_update": {
+    "200": {
+      "array": false,
+      "model": "SCIMProvider"
+    }
+  },
+  "providers_scim_retrieve": {
+    "200": {
+      "array": false,
+      "model": "SCIMProvider"
+    }
+  },
+  "providers_scim_sync_object_create": {
+    "200": {
+      "array": false,
+      "model": "SyncObjectResult"
+    }
+  },
+  "providers_scim_sync_status_retrieve": {
+    "200": {
+      "array": false,
+      "model": "SyncStatus"
+    }
+  },
+  "providers_scim_update": {
+    "200": {
+      "array": false,
+      "model": "SCIMProvider"
+    }
+  },
+  "providers_scim_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "providers_scim_users_create": {
+    "201": {
+      "array": false,
+      "model": "SCIMProviderUser"
+    }
+  },
+  "providers_scim_users_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedSCIMProviderUserList"
+    }
+  },
+  "providers_scim_users_retrieve": {
+    "200": {
+      "array": false,
+      "model": "SCIMProviderUser"
+    }
+  },
+  "providers_scim_users_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "providers_ssf_create": {
+    "201": {
+      "array": false,
+      "model": "SSFProvider"
+    }
+  },
+  "providers_ssf_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedSSFProviderList"
+    }
+  },
+  "providers_ssf_partial_update": {
+    "200": {
+      "array": false,
+      "model": "SSFProvider"
+    }
+  },
+  "providers_ssf_retrieve": {
+    "200": {
+      "array": false,
+      "model": "SSFProvider"
+    }
+  },
+  "providers_ssf_update": {
+    "200": {
+      "array": false,
+      "model": "SSFProvider"
+    }
+  },
+  "providers_ssf_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "providers_wsfed_create": {
+    "201": {
+      "array": false,
+      "model": "WSFederationProvider"
+    }
+  },
+  "providers_wsfed_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedWSFederationProviderList"
+    }
+  },
+  "providers_wsfed_metadata_retrieve": {
+    "200": {
+      "array": false,
+      "model": "SAMLMetadata"
+    }
+  },
+  "providers_wsfed_partial_update": {
+    "200": {
+      "array": false,
+      "model": "WSFederationProvider"
+    }
+  },
+  "providers_wsfed_preview_user_retrieve": {
+    "200": {
+      "array": false,
+      "model": "PropertyMappingPreview"
+    }
+  },
+  "providers_wsfed_retrieve": {
+    "200": {
+      "array": false,
+      "model": "WSFederationProvider"
+    }
+  },
+  "providers_wsfed_update": {
+    "200": {
+      "array": false,
+      "model": "WSFederationProvider"
+    }
+  },
+  "providers_wsfed_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "rac_connection_tokens_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedConnectionTokenList"
+    }
+  },
+  "rac_connection_tokens_partial_update": {
+    "200": {
+      "array": false,
+      "model": "ConnectionToken"
+    }
+  },
+  "rac_connection_tokens_retrieve": {
+    "200": {
+      "array": false,
+      "model": "ConnectionToken"
+    }
+  },
+  "rac_connection_tokens_update": {
+    "200": {
+      "array": false,
+      "model": "ConnectionToken"
+    }
+  },
+  "rac_connection_tokens_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "rac_devices_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedRACDeviceList"
+    }
+  },
+  "rbac_custom_permissions_create": {
+    "201": {
+      "array": false,
+      "model": "CustomPermission"
+    }
+  },
+  "rbac_custom_permissions_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedCustomPermissionList"
+    }
+  },
+  "rbac_custom_permissions_partial_update": {
+    "200": {
+      "array": false,
+      "model": "CustomPermission"
+    }
+  },
+  "rbac_custom_permissions_retrieve": {
+    "200": {
+      "array": false,
+      "model": "CustomPermission"
+    }
+  },
+  "rbac_custom_permissions_update": {
+    "200": {
+      "array": false,
+      "model": "CustomPermission"
+    }
+  },
+  "rbac_endpoints_list": {
+    "200": {
+      "array": true,
+      "model": "Endpoint"
+    }
+  },
+  "rbac_initial_permissions_create": {
+    "201": {
+      "array": false,
+      "model": "InitialPermissions"
+    }
+  },
+  "rbac_initial_permissions_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedInitialPermissionsList"
+    }
+  },
+  "rbac_initial_permissions_partial_update": {
+    "200": {
+      "array": false,
+      "model": "InitialPermissions"
+    }
+  },
+  "rbac_initial_permissions_retrieve": {
+    "200": {
+      "array": false,
+      "model": "InitialPermissions"
+    }
+  },
+  "rbac_initial_permissions_update": {
+    "200": {
+      "array": false,
+      "model": "InitialPermissions"
+    }
+  },
+  "rbac_initial_permissions_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "rbac_permission_checks_create": {
+    "201": {
+      "array": false,
+      "model": "PermissionCheck"
+    }
+  },
+  "rbac_permission_checks_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedPermissionCheckList"
+    }
+  },
+  "rbac_permission_checks_partial_update": {
+    "200": {
+      "array": false,
+      "model": "PermissionCheck"
+    }
+  },
+  "rbac_permission_checks_retrieve": {
+    "200": {
+      "array": false,
+      "model": "PermissionCheck"
+    }
+  },
+  "rbac_permission_checks_update": {
+    "200": {
+      "array": false,
+      "model": "PermissionCheck"
+    }
+  },
+  "rbac_permission_checks_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "rbac_permissions_assigned_by_roles_assign": {
+    "200": {
+      "array": true,
+      "model": "PermissionAssignResult"
+    }
+  },
+  "rbac_permissions_assigned_by_roles_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedRoleAssignedObjectPermissionList"
+    }
+  },
+  "rbac_permissions_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedPermissionList"
+    }
+  },
+  "rbac_permissions_retrieve": {
+    "200": {
+      "array": false,
+      "model": "Permission"
+    }
+  },
+  "rbac_permissions_roles_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedExtraRoleObjectPermissionList"
+    }
+  },
+  "rbac_roles_create": {
+    "201": {
+      "array": false,
+      "model": "Role"
+    }
+  },
+  "rbac_roles_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedRoleList"
+    }
+  },
+  "rbac_roles_partial_update": {
+    "200": {
+      "array": false,
+      "model": "Role"
+    }
+  },
+  "rbac_roles_retrieve": {
+    "200": {
+      "array": false,
+      "model": "Role"
+    }
+  },
+  "rbac_roles_update": {
+    "200": {
+      "array": false,
+      "model": "Role"
+    }
+  },
+  "rbac_roles_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "reports_exports_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedDataExportList"
+    }
+  },
+  "reports_exports_retrieve": {
+    "200": {
+      "array": false,
+      "model": "DataExport"
+    }
+  },
+  "requests_grant_requests_agent_create": {
+    "201": {
+      "array": false,
+      "model": "AgentGrantRequestCreated"
+    }
+  },
+  "requests_grant_requests_create": {
+    "200": {
+      "array": false,
+      "model": "Link"
+    }
+  },
+  "requests_grant_requests_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedGrantRequestList"
+    }
+  },
+  "requests_grant_requests_pending_review_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedGrantRequestList"
+    }
+  },
+  "requests_grant_requests_retrieve": {
+    "200": {
+      "array": false,
+      "model": "GrantRequest"
+    }
+  },
+  "requests_rule_bindings_create": {
+    "201": {
+      "array": false,
+      "model": "RequestRuleBinding"
+    }
+  },
+  "requests_rule_bindings_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedRequestRuleBindingList"
+    }
+  },
+  "requests_rule_bindings_partial_update": {
+    "200": {
+      "array": false,
+      "model": "RequestRuleBinding"
+    }
+  },
+  "requests_rule_bindings_retrieve": {
+    "200": {
+      "array": false,
+      "model": "RequestRuleBinding"
+    }
+  },
+  "requests_rule_bindings_update": {
+    "200": {
+      "array": false,
+      "model": "RequestRuleBinding"
+    }
+  },
+  "requests_rule_bindings_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "requests_rule_child_bindings_create": {
+    "201": {
+      "array": false,
+      "model": "RequestRuleChildBinding"
+    }
+  },
+  "requests_rule_child_bindings_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedRequestRuleChildBindingList"
+    }
+  },
+  "requests_rule_child_bindings_partial_update": {
+    "200": {
+      "array": false,
+      "model": "RequestRuleChildBinding"
+    }
+  },
+  "requests_rule_child_bindings_retrieve": {
+    "200": {
+      "array": false,
+      "model": "RequestRuleChildBinding"
+    }
+  },
+  "requests_rule_child_bindings_update": {
+    "200": {
+      "array": false,
+      "model": "RequestRuleChildBinding"
+    }
+  },
+  "requests_rule_child_bindings_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "requests_rules_create": {
+    "201": {
+      "array": false,
+      "model": "RequestRule"
+    }
+  },
+  "requests_rules_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedRequestRuleList"
+    }
+  },
+  "requests_rules_partial_update": {
+    "200": {
+      "array": false,
+      "model": "RequestRule"
+    }
+  },
+  "requests_rules_retrieve": {
+    "200": {
+      "array": false,
+      "model": "RequestRule"
+    }
+  },
+  "requests_rules_update": {
+    "200": {
+      "array": false,
+      "model": "RequestRule"
+    }
+  },
+  "requests_rules_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "root_config_retrieve": {
+    "200": {
+      "array": false,
+      "model": "Config"
+    }
+  },
+  "sources_all_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedSourceList"
+    }
+  },
+  "sources_all_retrieve": {
+    "200": {
+      "array": false,
+      "model": "Source"
+    }
+  },
+  "sources_all_types_list": {
+    "200": {
+      "array": true,
+      "model": "TypeCreate"
+    }
+  },
+  "sources_all_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "sources_all_user_settings_list": {
+    "200": {
+      "array": true,
+      "model": "UserSetting"
+    }
+  },
+  "sources_group_connections_all_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedGroupSourceConnectionList"
+    }
+  },
+  "sources_group_connections_all_partial_update": {
+    "200": {
+      "array": false,
+      "model": "GroupSourceConnection"
+    }
+  },
+  "sources_group_connections_all_retrieve": {
+    "200": {
+      "array": false,
+      "model": "GroupSourceConnection"
+    }
+  },
+  "sources_group_connections_all_update": {
+    "200": {
+      "array": false,
+      "model": "GroupSourceConnection"
+    }
+  },
+  "sources_group_connections_all_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "sources_group_connections_kerberos_create": {
+    "201": {
+      "array": false,
+      "model": "GroupKerberosSourceConnection"
+    }
+  },
+  "sources_group_connections_kerberos_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedGroupKerberosSourceConnectionList"
+    }
+  },
+  "sources_group_connections_kerberos_partial_update": {
+    "200": {
+      "array": false,
+      "model": "GroupKerberosSourceConnection"
+    }
+  },
+  "sources_group_connections_kerberos_retrieve": {
+    "200": {
+      "array": false,
+      "model": "GroupKerberosSourceConnection"
+    }
+  },
+  "sources_group_connections_kerberos_update": {
+    "200": {
+      "array": false,
+      "model": "GroupKerberosSourceConnection"
+    }
+  },
+  "sources_group_connections_kerberos_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "sources_group_connections_ldap_create": {
+    "201": {
+      "array": false,
+      "model": "GroupLDAPSourceConnection"
+    }
+  },
+  "sources_group_connections_ldap_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedGroupLDAPSourceConnectionList"
+    }
+  },
+  "sources_group_connections_ldap_partial_update": {
+    "200": {
+      "array": false,
+      "model": "GroupLDAPSourceConnection"
+    }
+  },
+  "sources_group_connections_ldap_retrieve": {
+    "200": {
+      "array": false,
+      "model": "GroupLDAPSourceConnection"
+    }
+  },
+  "sources_group_connections_ldap_update": {
+    "200": {
+      "array": false,
+      "model": "GroupLDAPSourceConnection"
+    }
+  },
+  "sources_group_connections_ldap_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "sources_group_connections_oauth_create": {
+    "201": {
+      "array": false,
+      "model": "GroupOAuthSourceConnection"
+    }
+  },
+  "sources_group_connections_oauth_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedGroupOAuthSourceConnectionList"
+    }
+  },
+  "sources_group_connections_oauth_partial_update": {
+    "200": {
+      "array": false,
+      "model": "GroupOAuthSourceConnection"
+    }
+  },
+  "sources_group_connections_oauth_retrieve": {
+    "200": {
+      "array": false,
+      "model": "GroupOAuthSourceConnection"
+    }
+  },
+  "sources_group_connections_oauth_update": {
+    "200": {
+      "array": false,
+      "model": "GroupOAuthSourceConnection"
+    }
+  },
+  "sources_group_connections_oauth_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "sources_group_connections_plex_create": {
+    "201": {
+      "array": false,
+      "model": "GroupPlexSourceConnection"
+    }
+  },
+  "sources_group_connections_plex_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedGroupPlexSourceConnectionList"
+    }
+  },
+  "sources_group_connections_plex_partial_update": {
+    "200": {
+      "array": false,
+      "model": "GroupPlexSourceConnection"
+    }
+  },
+  "sources_group_connections_plex_retrieve": {
+    "200": {
+      "array": false,
+      "model": "GroupPlexSourceConnection"
+    }
+  },
+  "sources_group_connections_plex_update": {
+    "200": {
+      "array": false,
+      "model": "GroupPlexSourceConnection"
+    }
+  },
+  "sources_group_connections_plex_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "sources_group_connections_saml_create": {
+    "201": {
+      "array": false,
+      "model": "GroupSAMLSourceConnection"
+    }
+  },
+  "sources_group_connections_saml_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedGroupSAMLSourceConnectionList"
+    }
+  },
+  "sources_group_connections_saml_partial_update": {
+    "200": {
+      "array": false,
+      "model": "GroupSAMLSourceConnection"
+    }
+  },
+  "sources_group_connections_saml_retrieve": {
+    "200": {
+      "array": false,
+      "model": "GroupSAMLSourceConnection"
+    }
+  },
+  "sources_group_connections_saml_update": {
+    "200": {
+      "array": false,
+      "model": "GroupSAMLSourceConnection"
+    }
+  },
+  "sources_group_connections_saml_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "sources_group_connections_telegram_create": {
+    "201": {
+      "array": false,
+      "model": "GroupTelegramSourceConnection"
+    }
+  },
+  "sources_group_connections_telegram_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedGroupTelegramSourceConnectionList"
+    }
+  },
+  "sources_group_connections_telegram_partial_update": {
+    "200": {
+      "array": false,
+      "model": "GroupTelegramSourceConnection"
+    }
+  },
+  "sources_group_connections_telegram_retrieve": {
+    "200": {
+      "array": false,
+      "model": "GroupTelegramSourceConnection"
+    }
+  },
+  "sources_group_connections_telegram_update": {
+    "200": {
+      "array": false,
+      "model": "GroupTelegramSourceConnection"
+    }
+  },
+  "sources_group_connections_telegram_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "sources_kerberos_create": {
+    "201": {
+      "array": false,
+      "model": "KerberosSource"
+    }
+  },
+  "sources_kerberos_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedKerberosSourceList"
+    }
+  },
+  "sources_kerberos_partial_update": {
+    "200": {
+      "array": false,
+      "model": "KerberosSource"
+    }
+  },
+  "sources_kerberos_retrieve": {
+    "200": {
+      "array": false,
+      "model": "KerberosSource"
+    }
+  },
+  "sources_kerberos_sync_status_retrieve": {
+    "200": {
+      "array": false,
+      "model": "SyncStatus"
+    }
+  },
+  "sources_kerberos_update": {
+    "200": {
+      "array": false,
+      "model": "KerberosSource"
+    }
+  },
+  "sources_kerberos_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "sources_ldap_create": {
+    "201": {
+      "array": false,
+      "model": "LDAPSource"
+    }
+  },
+  "sources_ldap_debug_retrieve": {
+    "200": {
+      "array": false,
+      "model": "LDAPDebug"
+    }
+  },
+  "sources_ldap_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedLDAPSourceList"
+    }
+  },
+  "sources_ldap_partial_update": {
+    "200": {
+      "array": false,
+      "model": "LDAPSource"
+    }
+  },
+  "sources_ldap_retrieve": {
+    "200": {
+      "array": false,
+      "model": "LDAPSource"
+    }
+  },
+  "sources_ldap_sync_status_retrieve": {
+    "200": {
+      "array": false,
+      "model": "SyncStatus"
+    }
+  },
+  "sources_ldap_update": {
+    "200": {
+      "array": false,
+      "model": "LDAPSource"
+    }
+  },
+  "sources_ldap_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "sources_oauth_create": {
+    "201": {
+      "array": false,
+      "model": "OAuthSource"
+    }
+  },
+  "sources_oauth_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedOAuthSourceList"
+    }
+  },
+  "sources_oauth_partial_update": {
+    "200": {
+      "array": false,
+      "model": "OAuthSource"
+    }
+  },
+  "sources_oauth_retrieve": {
+    "200": {
+      "array": false,
+      "model": "OAuthSource"
+    }
+  },
+  "sources_oauth_source_types_list": {
+    "200": {
+      "array": true,
+      "model": "SourceType"
+    }
+  },
+  "sources_oauth_update": {
+    "200": {
+      "array": false,
+      "model": "OAuthSource"
+    }
+  },
+  "sources_oauth_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "sources_plex_create": {
+    "201": {
+      "array": false,
+      "model": "PlexSource"
+    }
+  },
+  "sources_plex_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedPlexSourceList"
+    }
+  },
+  "sources_plex_partial_update": {
+    "200": {
+      "array": false,
+      "model": "PlexSource"
+    }
+  },
+  "sources_plex_redeem_token_create": {
+    "200": {
+      "array": false,
+      "model": "RedirectChallenge"
+    }
+  },
+  "sources_plex_retrieve": {
+    "200": {
+      "array": false,
+      "model": "PlexSource"
+    }
+  },
+  "sources_plex_update": {
+    "200": {
+      "array": false,
+      "model": "PlexSource"
+    }
+  },
+  "sources_plex_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "sources_saml_create": {
+    "201": {
+      "array": false,
+      "model": "SAMLSource"
+    }
+  },
+  "sources_saml_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedSAMLSourceList"
+    }
+  },
+  "sources_saml_metadata_retrieve": {
+    "200": {
+      "array": false,
+      "model": "SAMLMetadata"
+    }
+  },
+  "sources_saml_partial_update": {
+    "200": {
+      "array": false,
+      "model": "SAMLSource"
+    }
+  },
+  "sources_saml_retrieve": {
+    "200": {
+      "array": false,
+      "model": "SAMLSource"
+    }
+  },
+  "sources_saml_update": {
+    "200": {
+      "array": false,
+      "model": "SAMLSource"
+    }
+  },
+  "sources_saml_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "sources_scim_create": {
+    "201": {
+      "array": false,
+      "model": "SCIMSource"
+    }
+  },
+  "sources_scim_groups_create": {
+    "201": {
+      "array": false,
+      "model": "SCIMSourceGroup"
+    }
+  },
+  "sources_scim_groups_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedSCIMSourceGroupList"
+    }
+  },
+  "sources_scim_groups_partial_update": {
+    "200": {
+      "array": false,
+      "model": "SCIMSourceGroup"
+    }
+  },
+  "sources_scim_groups_retrieve": {
+    "200": {
+      "array": false,
+      "model": "SCIMSourceGroup"
+    }
+  },
+  "sources_scim_groups_update": {
+    "200": {
+      "array": false,
+      "model": "SCIMSourceGroup"
+    }
+  },
+  "sources_scim_groups_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "sources_scim_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedSCIMSourceList"
+    }
+  },
+  "sources_scim_partial_update": {
+    "200": {
+      "array": false,
+      "model": "SCIMSource"
+    }
+  },
+  "sources_scim_retrieve": {
+    "200": {
+      "array": false,
+      "model": "SCIMSource"
+    }
+  },
+  "sources_scim_update": {
+    "200": {
+      "array": false,
+      "model": "SCIMSource"
+    }
+  },
+  "sources_scim_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "sources_scim_users_create": {
+    "201": {
+      "array": false,
+      "model": "SCIMSourceUser"
+    }
+  },
+  "sources_scim_users_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedSCIMSourceUserList"
+    }
+  },
+  "sources_scim_users_partial_update": {
+    "200": {
+      "array": false,
+      "model": "SCIMSourceUser"
+    }
+  },
+  "sources_scim_users_retrieve": {
+    "200": {
+      "array": false,
+      "model": "SCIMSourceUser"
+    }
+  },
+  "sources_scim_users_update": {
+    "200": {
+      "array": false,
+      "model": "SCIMSourceUser"
+    }
+  },
+  "sources_scim_users_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "sources_telegram_connect_user_create": {
+    "201": {
+      "array": false,
+      "model": "UserTelegramSourceConnection"
+    }
+  },
+  "sources_telegram_create": {
+    "201": {
+      "array": false,
+      "model": "TelegramSource"
+    }
+  },
+  "sources_telegram_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedTelegramSourceList"
+    }
+  },
+  "sources_telegram_partial_update": {
+    "200": {
+      "array": false,
+      "model": "TelegramSource"
+    }
+  },
+  "sources_telegram_retrieve": {
+    "200": {
+      "array": false,
+      "model": "TelegramSource"
+    }
+  },
+  "sources_telegram_update": {
+    "200": {
+      "array": false,
+      "model": "TelegramSource"
+    }
+  },
+  "sources_telegram_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "sources_user_connections_all_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedUserSourceConnectionList"
+    }
+  },
+  "sources_user_connections_all_partial_update": {
+    "200": {
+      "array": false,
+      "model": "UserSourceConnection"
+    }
+  },
+  "sources_user_connections_all_retrieve": {
+    "200": {
+      "array": false,
+      "model": "UserSourceConnection"
+    }
+  },
+  "sources_user_connections_all_update": {
+    "200": {
+      "array": false,
+      "model": "UserSourceConnection"
+    }
+  },
+  "sources_user_connections_all_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "sources_user_connections_kerberos_create": {
+    "201": {
+      "array": false,
+      "model": "UserKerberosSourceConnection"
+    }
+  },
+  "sources_user_connections_kerberos_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedUserKerberosSourceConnectionList"
+    }
+  },
+  "sources_user_connections_kerberos_partial_update": {
+    "200": {
+      "array": false,
+      "model": "UserKerberosSourceConnection"
+    }
+  },
+  "sources_user_connections_kerberos_retrieve": {
+    "200": {
+      "array": false,
+      "model": "UserKerberosSourceConnection"
+    }
+  },
+  "sources_user_connections_kerberos_update": {
+    "200": {
+      "array": false,
+      "model": "UserKerberosSourceConnection"
+    }
+  },
+  "sources_user_connections_kerberos_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "sources_user_connections_ldap_create": {
+    "201": {
+      "array": false,
+      "model": "UserLDAPSourceConnection"
+    }
+  },
+  "sources_user_connections_ldap_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedUserLDAPSourceConnectionList"
+    }
+  },
+  "sources_user_connections_ldap_partial_update": {
+    "200": {
+      "array": false,
+      "model": "UserLDAPSourceConnection"
+    }
+  },
+  "sources_user_connections_ldap_retrieve": {
+    "200": {
+      "array": false,
+      "model": "UserLDAPSourceConnection"
+    }
+  },
+  "sources_user_connections_ldap_update": {
+    "200": {
+      "array": false,
+      "model": "UserLDAPSourceConnection"
+    }
+  },
+  "sources_user_connections_ldap_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "sources_user_connections_oauth_create": {
+    "201": {
+      "array": false,
+      "model": "UserOAuthSourceConnection"
+    }
+  },
+  "sources_user_connections_oauth_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedUserOAuthSourceConnectionList"
+    }
+  },
+  "sources_user_connections_oauth_partial_update": {
+    "200": {
+      "array": false,
+      "model": "UserOAuthSourceConnection"
+    }
+  },
+  "sources_user_connections_oauth_retrieve": {
+    "200": {
+      "array": false,
+      "model": "UserOAuthSourceConnection"
+    }
+  },
+  "sources_user_connections_oauth_update": {
+    "200": {
+      "array": false,
+      "model": "UserOAuthSourceConnection"
+    }
+  },
+  "sources_user_connections_oauth_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "sources_user_connections_plex_create": {
+    "201": {
+      "array": false,
+      "model": "UserPlexSourceConnection"
+    }
+  },
+  "sources_user_connections_plex_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedUserPlexSourceConnectionList"
+    }
+  },
+  "sources_user_connections_plex_partial_update": {
+    "200": {
+      "array": false,
+      "model": "UserPlexSourceConnection"
+    }
+  },
+  "sources_user_connections_plex_retrieve": {
+    "200": {
+      "array": false,
+      "model": "UserPlexSourceConnection"
+    }
+  },
+  "sources_user_connections_plex_update": {
+    "200": {
+      "array": false,
+      "model": "UserPlexSourceConnection"
+    }
+  },
+  "sources_user_connections_plex_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "sources_user_connections_saml_create": {
+    "201": {
+      "array": false,
+      "model": "UserSAMLSourceConnection"
+    }
+  },
+  "sources_user_connections_saml_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedUserSAMLSourceConnectionList"
+    }
+  },
+  "sources_user_connections_saml_partial_update": {
+    "200": {
+      "array": false,
+      "model": "UserSAMLSourceConnection"
+    }
+  },
+  "sources_user_connections_saml_retrieve": {
+    "200": {
+      "array": false,
+      "model": "UserSAMLSourceConnection"
+    }
+  },
+  "sources_user_connections_saml_update": {
+    "200": {
+      "array": false,
+      "model": "UserSAMLSourceConnection"
+    }
+  },
+  "sources_user_connections_saml_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "sources_user_connections_telegram_create": {
+    "201": {
+      "array": false,
+      "model": "UserTelegramSourceConnection"
+    }
+  },
+  "sources_user_connections_telegram_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedUserTelegramSourceConnectionList"
+    }
+  },
+  "sources_user_connections_telegram_partial_update": {
+    "200": {
+      "array": false,
+      "model": "UserTelegramSourceConnection"
+    }
+  },
+  "sources_user_connections_telegram_retrieve": {
+    "200": {
+      "array": false,
+      "model": "UserTelegramSourceConnection"
+    }
+  },
+  "sources_user_connections_telegram_update": {
+    "200": {
+      "array": false,
+      "model": "UserTelegramSourceConnection"
+    }
+  },
+  "sources_user_connections_telegram_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "ssf_streams_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedSSFStreamList"
+    }
+  },
+  "ssf_streams_retrieve": {
+    "200": {
+      "array": false,
+      "model": "SSFStream"
+    }
+  },
+  "stages_account_lockdown_create": {
+    "201": {
+      "array": false,
+      "model": "AccountLockdownStage"
+    }
+  },
+  "stages_account_lockdown_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedAccountLockdownStageList"
+    }
+  },
+  "stages_account_lockdown_partial_update": {
+    "200": {
+      "array": false,
+      "model": "AccountLockdownStage"
+    }
+  },
+  "stages_account_lockdown_retrieve": {
+    "200": {
+      "array": false,
+      "model": "AccountLockdownStage"
+    }
+  },
+  "stages_account_lockdown_update": {
+    "200": {
+      "array": false,
+      "model": "AccountLockdownStage"
+    }
+  },
+  "stages_account_lockdown_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "stages_all_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedStageList"
+    }
+  },
+  "stages_all_retrieve": {
+    "200": {
+      "array": false,
+      "model": "Stage"
+    }
+  },
+  "stages_all_types_list": {
+    "200": {
+      "array": true,
+      "model": "TypeCreate"
+    }
+  },
+  "stages_all_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "stages_all_user_settings_list": {
+    "200": {
+      "array": true,
+      "model": "UserSetting"
+    }
+  },
+  "stages_authenticator_duo_create": {
+    "201": {
+      "array": false,
+      "model": "AuthenticatorDuoStage"
+    }
+  },
+  "stages_authenticator_duo_enrollment_status_create": {
+    "200": {
+      "array": false,
+      "model": "DuoDeviceEnrollmentStatus"
+    }
+  },
+  "stages_authenticator_duo_import_devices_automatic_create": {
+    "200": {
+      "array": false,
+      "model": "AuthenticatorDuoStageDeviceImportResponse"
+    }
+  },
+  "stages_authenticator_duo_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedAuthenticatorDuoStageList"
+    }
+  },
+  "stages_authenticator_duo_partial_update": {
+    "200": {
+      "array": false,
+      "model": "AuthenticatorDuoStage"
+    }
+  },
+  "stages_authenticator_duo_retrieve": {
+    "200": {
+      "array": false,
+      "model": "AuthenticatorDuoStage"
+    }
+  },
+  "stages_authenticator_duo_update": {
+    "200": {
+      "array": false,
+      "model": "AuthenticatorDuoStage"
+    }
+  },
+  "stages_authenticator_duo_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "stages_authenticator_email_create": {
+    "201": {
+      "array": false,
+      "model": "AuthenticatorEmailStage"
+    }
+  },
+  "stages_authenticator_email_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedAuthenticatorEmailStageList"
+    }
+  },
+  "stages_authenticator_email_partial_update": {
+    "200": {
+      "array": false,
+      "model": "AuthenticatorEmailStage"
+    }
+  },
+  "stages_authenticator_email_retrieve": {
+    "200": {
+      "array": false,
+      "model": "AuthenticatorEmailStage"
+    }
+  },
+  "stages_authenticator_email_update": {
+    "200": {
+      "array": false,
+      "model": "AuthenticatorEmailStage"
+    }
+  },
+  "stages_authenticator_email_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "stages_authenticator_endpoint_gdtc_create": {
+    "201": {
+      "array": false,
+      "model": "AuthenticatorEndpointGDTCStage"
+    }
+  },
+  "stages_authenticator_endpoint_gdtc_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedAuthenticatorEndpointGDTCStageList"
+    }
+  },
+  "stages_authenticator_endpoint_gdtc_partial_update": {
+    "200": {
+      "array": false,
+      "model": "AuthenticatorEndpointGDTCStage"
+    }
+  },
+  "stages_authenticator_endpoint_gdtc_retrieve": {
+    "200": {
+      "array": false,
+      "model": "AuthenticatorEndpointGDTCStage"
+    }
+  },
+  "stages_authenticator_endpoint_gdtc_update": {
+    "200": {
+      "array": false,
+      "model": "AuthenticatorEndpointGDTCStage"
+    }
+  },
+  "stages_authenticator_endpoint_gdtc_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "stages_authenticator_sms_create": {
+    "201": {
+      "array": false,
+      "model": "AuthenticatorSMSStage"
+    }
+  },
+  "stages_authenticator_sms_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedAuthenticatorSMSStageList"
+    }
+  },
+  "stages_authenticator_sms_partial_update": {
+    "200": {
+      "array": false,
+      "model": "AuthenticatorSMSStage"
+    }
+  },
+  "stages_authenticator_sms_retrieve": {
+    "200": {
+      "array": false,
+      "model": "AuthenticatorSMSStage"
+    }
+  },
+  "stages_authenticator_sms_update": {
+    "200": {
+      "array": false,
+      "model": "AuthenticatorSMSStage"
+    }
+  },
+  "stages_authenticator_sms_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "stages_authenticator_static_create": {
+    "201": {
+      "array": false,
+      "model": "AuthenticatorStaticStage"
+    }
+  },
+  "stages_authenticator_static_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedAuthenticatorStaticStageList"
+    }
+  },
+  "stages_authenticator_static_partial_update": {
+    "200": {
+      "array": false,
+      "model": "AuthenticatorStaticStage"
+    }
+  },
+  "stages_authenticator_static_retrieve": {
+    "200": {
+      "array": false,
+      "model": "AuthenticatorStaticStage"
+    }
+  },
+  "stages_authenticator_static_update": {
+    "200": {
+      "array": false,
+      "model": "AuthenticatorStaticStage"
+    }
+  },
+  "stages_authenticator_static_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "stages_authenticator_totp_create": {
+    "201": {
+      "array": false,
+      "model": "AuthenticatorTOTPStage"
+    }
+  },
+  "stages_authenticator_totp_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedAuthenticatorTOTPStageList"
+    }
+  },
+  "stages_authenticator_totp_partial_update": {
+    "200": {
+      "array": false,
+      "model": "AuthenticatorTOTPStage"
+    }
+  },
+  "stages_authenticator_totp_retrieve": {
+    "200": {
+      "array": false,
+      "model": "AuthenticatorTOTPStage"
+    }
+  },
+  "stages_authenticator_totp_update": {
+    "200": {
+      "array": false,
+      "model": "AuthenticatorTOTPStage"
+    }
+  },
+  "stages_authenticator_totp_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "stages_authenticator_validate_create": {
+    "201": {
+      "array": false,
+      "model": "AuthenticatorValidateStage"
+    }
+  },
+  "stages_authenticator_validate_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedAuthenticatorValidateStageList"
+    }
+  },
+  "stages_authenticator_validate_partial_update": {
+    "200": {
+      "array": false,
+      "model": "AuthenticatorValidateStage"
+    }
+  },
+  "stages_authenticator_validate_retrieve": {
+    "200": {
+      "array": false,
+      "model": "AuthenticatorValidateStage"
+    }
+  },
+  "stages_authenticator_validate_update": {
+    "200": {
+      "array": false,
+      "model": "AuthenticatorValidateStage"
+    }
+  },
+  "stages_authenticator_validate_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "stages_authenticator_webauthn_create": {
+    "201": {
+      "array": false,
+      "model": "AuthenticatorWebAuthnStage"
+    }
+  },
+  "stages_authenticator_webauthn_device_types_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedWebAuthnDeviceTypeList"
+    }
+  },
+  "stages_authenticator_webauthn_device_types_retrieve": {
+    "200": {
+      "array": false,
+      "model": "WebAuthnDeviceType"
+    }
+  },
+  "stages_authenticator_webauthn_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedAuthenticatorWebAuthnStageList"
+    }
+  },
+  "stages_authenticator_webauthn_partial_update": {
+    "200": {
+      "array": false,
+      "model": "AuthenticatorWebAuthnStage"
+    }
+  },
+  "stages_authenticator_webauthn_retrieve": {
+    "200": {
+      "array": false,
+      "model": "AuthenticatorWebAuthnStage"
+    }
+  },
+  "stages_authenticator_webauthn_update": {
+    "200": {
+      "array": false,
+      "model": "AuthenticatorWebAuthnStage"
+    }
+  },
+  "stages_authenticator_webauthn_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "stages_captcha_create": {
+    "201": {
+      "array": false,
+      "model": "CaptchaStage"
+    }
+  },
+  "stages_captcha_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedCaptchaStageList"
+    }
+  },
+  "stages_captcha_partial_update": {
+    "200": {
+      "array": false,
+      "model": "CaptchaStage"
+    }
+  },
+  "stages_captcha_retrieve": {
+    "200": {
+      "array": false,
+      "model": "CaptchaStage"
+    }
+  },
+  "stages_captcha_update": {
+    "200": {
+      "array": false,
+      "model": "CaptchaStage"
+    }
+  },
+  "stages_captcha_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "stages_consent_create": {
+    "201": {
+      "array": false,
+      "model": "ConsentStage"
+    }
+  },
+  "stages_consent_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedConsentStageList"
+    }
+  },
+  "stages_consent_partial_update": {
+    "200": {
+      "array": false,
+      "model": "ConsentStage"
+    }
+  },
+  "stages_consent_retrieve": {
+    "200": {
+      "array": false,
+      "model": "ConsentStage"
+    }
+  },
+  "stages_consent_update": {
+    "200": {
+      "array": false,
+      "model": "ConsentStage"
+    }
+  },
+  "stages_consent_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "stages_deny_create": {
+    "201": {
+      "array": false,
+      "model": "DenyStage"
+    }
+  },
+  "stages_deny_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedDenyStageList"
+    }
+  },
+  "stages_deny_partial_update": {
+    "200": {
+      "array": false,
+      "model": "DenyStage"
+    }
+  },
+  "stages_deny_retrieve": {
+    "200": {
+      "array": false,
+      "model": "DenyStage"
+    }
+  },
+  "stages_deny_update": {
+    "200": {
+      "array": false,
+      "model": "DenyStage"
+    }
+  },
+  "stages_deny_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "stages_dummy_create": {
+    "201": {
+      "array": false,
+      "model": "DummyStage"
+    }
+  },
+  "stages_dummy_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedDummyStageList"
+    }
+  },
+  "stages_dummy_partial_update": {
+    "200": {
+      "array": false,
+      "model": "DummyStage"
+    }
+  },
+  "stages_dummy_retrieve": {
+    "200": {
+      "array": false,
+      "model": "DummyStage"
+    }
+  },
+  "stages_dummy_update": {
+    "200": {
+      "array": false,
+      "model": "DummyStage"
+    }
+  },
+  "stages_dummy_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "stages_email_create": {
+    "201": {
+      "array": false,
+      "model": "EmailStage"
+    }
+  },
+  "stages_email_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedEmailStageList"
+    }
+  },
+  "stages_email_partial_update": {
+    "200": {
+      "array": false,
+      "model": "EmailStage"
+    }
+  },
+  "stages_email_retrieve": {
+    "200": {
+      "array": false,
+      "model": "EmailStage"
+    }
+  },
+  "stages_email_templates_list": {
+    "200": {
+      "array": true,
+      "model": "TypeCreate"
+    }
+  },
+  "stages_email_update": {
+    "200": {
+      "array": false,
+      "model": "EmailStage"
+    }
+  },
+  "stages_email_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "stages_endpoints_create": {
+    "201": {
+      "array": false,
+      "model": "EndpointStage"
+    }
+  },
+  "stages_endpoints_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedEndpointStageList"
+    }
+  },
+  "stages_endpoints_partial_update": {
+    "200": {
+      "array": false,
+      "model": "EndpointStage"
+    }
+  },
+  "stages_endpoints_retrieve": {
+    "200": {
+      "array": false,
+      "model": "EndpointStage"
+    }
+  },
+  "stages_endpoints_update": {
+    "200": {
+      "array": false,
+      "model": "EndpointStage"
+    }
+  },
+  "stages_endpoints_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "stages_identification_create": {
+    "201": {
+      "array": false,
+      "model": "IdentificationStage"
+    }
+  },
+  "stages_identification_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedIdentificationStageList"
+    }
+  },
+  "stages_identification_partial_update": {
+    "200": {
+      "array": false,
+      "model": "IdentificationStage"
+    }
+  },
+  "stages_identification_retrieve": {
+    "200": {
+      "array": false,
+      "model": "IdentificationStage"
+    }
+  },
+  "stages_identification_update": {
+    "200": {
+      "array": false,
+      "model": "IdentificationStage"
+    }
+  },
+  "stages_identification_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "stages_invitation_invitations_create": {
+    "201": {
+      "array": false,
+      "model": "Invitation"
+    }
+  },
+  "stages_invitation_invitations_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedInvitationList"
+    }
+  },
+  "stages_invitation_invitations_partial_update": {
+    "200": {
+      "array": false,
+      "model": "Invitation"
+    }
+  },
+  "stages_invitation_invitations_retrieve": {
+    "200": {
+      "array": false,
+      "model": "Invitation"
+    }
+  },
+  "stages_invitation_invitations_update": {
+    "200": {
+      "array": false,
+      "model": "Invitation"
+    }
+  },
+  "stages_invitation_invitations_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "stages_invitation_stages_create": {
+    "201": {
+      "array": false,
+      "model": "InvitationStage"
+    }
+  },
+  "stages_invitation_stages_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedInvitationStageList"
+    }
+  },
+  "stages_invitation_stages_partial_update": {
+    "200": {
+      "array": false,
+      "model": "InvitationStage"
+    }
+  },
+  "stages_invitation_stages_retrieve": {
+    "200": {
+      "array": false,
+      "model": "InvitationStage"
+    }
+  },
+  "stages_invitation_stages_update": {
+    "200": {
+      "array": false,
+      "model": "InvitationStage"
+    }
+  },
+  "stages_invitation_stages_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "stages_mtls_create": {
+    "201": {
+      "array": false,
+      "model": "MutualTLSStage"
+    }
+  },
+  "stages_mtls_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedMutualTLSStageList"
+    }
+  },
+  "stages_mtls_partial_update": {
+    "200": {
+      "array": false,
+      "model": "MutualTLSStage"
+    }
+  },
+  "stages_mtls_retrieve": {
+    "200": {
+      "array": false,
+      "model": "MutualTLSStage"
+    }
+  },
+  "stages_mtls_update": {
+    "200": {
+      "array": false,
+      "model": "MutualTLSStage"
+    }
+  },
+  "stages_mtls_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "stages_password_create": {
+    "201": {
+      "array": false,
+      "model": "PasswordStage"
+    }
+  },
+  "stages_password_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedPasswordStageList"
+    }
+  },
+  "stages_password_partial_update": {
+    "200": {
+      "array": false,
+      "model": "PasswordStage"
+    }
+  },
+  "stages_password_retrieve": {
+    "200": {
+      "array": false,
+      "model": "PasswordStage"
+    }
+  },
+  "stages_password_update": {
+    "200": {
+      "array": false,
+      "model": "PasswordStage"
+    }
+  },
+  "stages_password_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "stages_prompt_prompts_create": {
+    "201": {
+      "array": false,
+      "model": "Prompt"
+    }
+  },
+  "stages_prompt_prompts_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedPromptList"
+    }
+  },
+  "stages_prompt_prompts_partial_update": {
+    "200": {
+      "array": false,
+      "model": "Prompt"
+    }
+  },
+  "stages_prompt_prompts_preview_create": {
+    "200": {
+      "array": false,
+      "model": "PromptChallenge"
+    }
+  },
+  "stages_prompt_prompts_retrieve": {
+    "200": {
+      "array": false,
+      "model": "Prompt"
+    }
+  },
+  "stages_prompt_prompts_update": {
+    "200": {
+      "array": false,
+      "model": "Prompt"
+    }
+  },
+  "stages_prompt_prompts_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "stages_prompt_stages_create": {
+    "201": {
+      "array": false,
+      "model": "PromptStage"
+    }
+  },
+  "stages_prompt_stages_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedPromptStageList"
+    }
+  },
+  "stages_prompt_stages_partial_update": {
+    "200": {
+      "array": false,
+      "model": "PromptStage"
+    }
+  },
+  "stages_prompt_stages_retrieve": {
+    "200": {
+      "array": false,
+      "model": "PromptStage"
+    }
+  },
+  "stages_prompt_stages_update": {
+    "200": {
+      "array": false,
+      "model": "PromptStage"
+    }
+  },
+  "stages_prompt_stages_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "stages_redirect_create": {
+    "201": {
+      "array": false,
+      "model": "RedirectStage"
+    }
+  },
+  "stages_redirect_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedRedirectStageList"
+    }
+  },
+  "stages_redirect_partial_update": {
+    "200": {
+      "array": false,
+      "model": "RedirectStage"
+    }
+  },
+  "stages_redirect_retrieve": {
+    "200": {
+      "array": false,
+      "model": "RedirectStage"
+    }
+  },
+  "stages_redirect_update": {
+    "200": {
+      "array": false,
+      "model": "RedirectStage"
+    }
+  },
+  "stages_redirect_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "stages_source_create": {
+    "201": {
+      "array": false,
+      "model": "SourceStage"
+    }
+  },
+  "stages_source_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedSourceStageList"
+    }
+  },
+  "stages_source_partial_update": {
+    "200": {
+      "array": false,
+      "model": "SourceStage"
+    }
+  },
+  "stages_source_retrieve": {
+    "200": {
+      "array": false,
+      "model": "SourceStage"
+    }
+  },
+  "stages_source_update": {
+    "200": {
+      "array": false,
+      "model": "SourceStage"
+    }
+  },
+  "stages_source_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "stages_user_delete_create": {
+    "201": {
+      "array": false,
+      "model": "UserDeleteStage"
+    }
+  },
+  "stages_user_delete_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedUserDeleteStageList"
+    }
+  },
+  "stages_user_delete_partial_update": {
+    "200": {
+      "array": false,
+      "model": "UserDeleteStage"
+    }
+  },
+  "stages_user_delete_retrieve": {
+    "200": {
+      "array": false,
+      "model": "UserDeleteStage"
+    }
+  },
+  "stages_user_delete_update": {
+    "200": {
+      "array": false,
+      "model": "UserDeleteStage"
+    }
+  },
+  "stages_user_delete_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "stages_user_login_create": {
+    "201": {
+      "array": false,
+      "model": "UserLoginStage"
+    }
+  },
+  "stages_user_login_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedUserLoginStageList"
+    }
+  },
+  "stages_user_login_partial_update": {
+    "200": {
+      "array": false,
+      "model": "UserLoginStage"
+    }
+  },
+  "stages_user_login_retrieve": {
+    "200": {
+      "array": false,
+      "model": "UserLoginStage"
+    }
+  },
+  "stages_user_login_update": {
+    "200": {
+      "array": false,
+      "model": "UserLoginStage"
+    }
+  },
+  "stages_user_login_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "stages_user_logout_create": {
+    "201": {
+      "array": false,
+      "model": "UserLogoutStage"
+    }
+  },
+  "stages_user_logout_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedUserLogoutStageList"
+    }
+  },
+  "stages_user_logout_partial_update": {
+    "200": {
+      "array": false,
+      "model": "UserLogoutStage"
+    }
+  },
+  "stages_user_logout_retrieve": {
+    "200": {
+      "array": false,
+      "model": "UserLogoutStage"
+    }
+  },
+  "stages_user_logout_update": {
+    "200": {
+      "array": false,
+      "model": "UserLogoutStage"
+    }
+  },
+  "stages_user_logout_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "stages_user_write_create": {
+    "201": {
+      "array": false,
+      "model": "UserWriteStage"
+    }
+  },
+  "stages_user_write_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedUserWriteStageList"
+    }
+  },
+  "stages_user_write_partial_update": {
+    "200": {
+      "array": false,
+      "model": "UserWriteStage"
+    }
+  },
+  "stages_user_write_retrieve": {
+    "200": {
+      "array": false,
+      "model": "UserWriteStage"
+    }
+  },
+  "stages_user_write_update": {
+    "200": {
+      "array": false,
+      "model": "UserWriteStage"
+    }
+  },
+  "stages_user_write_used_by_list": {
+    "200": {
+      "array": true,
+      "model": "UsedBy"
+    }
+  },
+  "tasks_schedules_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedScheduleList"
+    }
+  },
+  "tasks_schedules_partial_update": {
+    "200": {
+      "array": false,
+      "model": "Schedule"
+    }
+  },
+  "tasks_schedules_retrieve": {
+    "200": {
+      "array": false,
+      "model": "Schedule"
+    }
+  },
+  "tasks_schedules_update": {
+    "200": {
+      "array": false,
+      "model": "Schedule"
+    }
+  },
+  "tasks_tasks_list": {
+    "200": {
+      "array": false,
+      "model": "PaginatedTaskList"
+    }
+  },
+  "tasks_tasks_retrieve": {
+    "200": {
+      "array": false,
+      "model": "Task"
+    }
+  },
+  "tasks_tasks_status_retrieve": {
+    "200": {
+      "array": false,
+      "model": "GlobalTaskStatus"
+    }
+  },
+  "tasks_workers_list": {
+    "200": {
+      "array": true,
+      "model": "Worker"
+    }
+  }
+}

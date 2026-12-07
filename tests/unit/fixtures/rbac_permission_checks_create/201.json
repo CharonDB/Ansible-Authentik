@@ -1,0 +1,12 @@
+{
+  "pk": "00000000-0000-4000-8000-000000000001",
+  "name": "Test Resource",
+  "expression": "test_expression",
+  "endpoints": [
+    "test_endpoints"
+  ],
+  "unknown_endpoints": [
+    "test_unknown_endpoints"
+  ],
+  "unknown_fields": {}
+}

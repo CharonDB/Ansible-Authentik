@@ -1,0 +1,36 @@
+{
+  "matched_domain": "test_matched_domain",
+  "branding_title": "test_branding_title",
+  "branding_logo": "test_branding_logo",
+  "branding_logo_themed_urls": {
+    "light": "test_light",
+    "dark": "test_dark"
+  },
+  "branding_favicon": "test_branding_favicon",
+  "branding_favicon_themed_urls": {
+    "light": "test_light",
+    "dark": "test_dark"
+  },
+  "branding_custom_css": "test_branding_custom_css",
+  "branding_map_tiles": "test_branding_map_tiles",
+  "ui_footer_links": [
+    {
+      "href": "test_href",
+      "name": "Test Resource"
+    }
+  ],
+  "ui_theme": "automatic",
+  "flow_authentication": "test_flow_authentication",
+  "flow_user_switch": "test_flow_user_switch",
+  "flow_invalidation": "test_flow_invalidation",
+  "flow_recovery": "test_flow_recovery",
+  "flow_unenrollment": "test_flow_unenrollment",
+  "flow_user_settings": "test_flow_user_settings",
+  "flow_device_code": "test_flow_device_code",
+  "flow_lockdown": "test_flow_lockdown",
+  "flow_request": "test_flow_request",
+  "default_locale": "test_default_locale",
+  "flags": {
+    "flows_continuous_login": false
+  }
+}

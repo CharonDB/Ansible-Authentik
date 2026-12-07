@@ -1,0 +1,16 @@
+[
+  {
+    "verbose_name": "test_verbose_name",
+    "verbose_name_plural": "test_verbose_name_plural",
+    "meta_model_name": "test_meta_model_name",
+    "pk": "test_pk",
+    "name": "Test Resource",
+    "type": "test_type",
+    "confirmed": false,
+    "created": "2026-01-01T00:00:00Z",
+    "last_updated": "2026-01-01T00:00:00Z",
+    "last_used": "2026-01-01T00:00:00Z",
+    "extra_description": "test_extra_description",
+    "external_id": "test_external_id"
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "path": "test_path",
+    "last_m": "2026-01-01T00:00:00Z",
+    "hash": "test_hash",
+    "meta": {
+      "name": "Test Resource",
+      "labels": {}
+    }
+  }
+]

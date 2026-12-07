@@ -1,0 +1,10 @@
+{
+  "issuer": "test_issuer",
+  "authorize": "test_authorize",
+  "token": "test_token",
+  "user_info": "test_user_info",
+  "provider_info": "test_provider_info",
+  "logout": "test_logout",
+  "jwks": "test_jwks",
+  "dcr_registration": "test_dcr_registration"
+}

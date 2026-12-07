@@ -1,0 +1,8 @@
+{
+  "license_uuid": "00000000-0000-4000-8000-000000000001",
+  "name": "Test Resource",
+  "key": "test_key",
+  "expiry": "2026-01-01T00:00:00Z",
+  "internal_users": 1,
+  "external_users": 1
+}

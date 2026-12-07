@@ -1,0 +1,28 @@
+{
+  "http_headers": {},
+  "http_host": "test_http_host",
+  "http_is_secure": false,
+  "runtime": {
+    "python_version": "test_python_version",
+    "environment": "test_environment",
+    "architecture": "test_architecture",
+    "platform": "test_platform",
+    "uname": "test_uname",
+    "openssl_version": "test_openssl_version",
+    "openssl_fips_enabled": false,
+    "authentik_version": "test_authentik_version"
+  },
+  "brand": "test_brand",
+  "server_time": "2026-01-01T00:00:00Z",
+  "embedded_outpost_disabled": false,
+  "embedded_outpost_host": "test_embedded_outpost_host",
+  "base_url": "test_base_url",
+  "postgresql": {
+    "version": "test_version",
+    "jit": "test_jit",
+    "jit_source": "test_jit_source",
+    "ssl": false,
+    "ssl_version": "test_ssl_version",
+    "ssl_cipher": "test_ssl_cipher"
+  }
+}

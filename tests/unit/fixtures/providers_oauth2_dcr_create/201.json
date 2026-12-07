@@ -1,0 +1,16 @@
+{
+  "pbm_uuid": "00000000-0000-4000-8000-000000000001",
+  "provider": 1,
+  "default_application_group": "test_default_application_group",
+  "override_authorization_flow": "00000000-0000-4000-8000-000000000001",
+  "override_invalidation_flow": "00000000-0000-4000-8000-000000000001",
+  "override_property_mappings": [
+    "00000000-0000-4000-8000-000000000001"
+  ],
+  "access_token_validity": "test_access_token_validity",
+  "refresh_token_validity": "test_refresh_token_validity",
+  "allowed_grant_types": [
+    "authorization_code"
+  ],
+  "policy_engine_mode": "all"
+}

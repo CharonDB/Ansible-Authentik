@@ -1,0 +1,9 @@
+{
+  "client_id": "test_client_id",
+  "issuer": "test_issuer",
+  "token_endpoint": "test_token_endpoint",
+  "jwks_endpoint": "test_jwks_endpoint",
+  "audience": "test_audience",
+  "nonce_endpoint": "test_nonce_endpoint",
+  "authorization_endpoint": "test_authorization_endpoint"
+}

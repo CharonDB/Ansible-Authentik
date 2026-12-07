@@ -1,0 +1,39 @@
+{
+  "pk": "00000000-0000-4000-8000-000000000001",
+  "name": "Test Resource",
+  "slug": "test-resource",
+  "enabled": false,
+  "user_property_mappings": [
+    "00000000-0000-4000-8000-000000000001"
+  ],
+  "group_property_mappings": [
+    "00000000-0000-4000-8000-000000000001"
+  ],
+  "component": "test_component",
+  "verbose_name": "test_verbose_name",
+  "verbose_name_plural": "test_verbose_name_plural",
+  "meta_model_name": "test_meta_model_name",
+  "managed": "test_managed",
+  "user_path_template": "test_user_path_template",
+  "root_url": "test_root_url",
+  "token_obj": {
+    "pk": "00000000-0000-4000-8000-000000000001",
+    "managed": "test_managed",
+    "identifier": "test_identifier",
+    "intent": "verification",
+    "user": 1,
+    "user_obj": {
+      "pk": 1,
+      "username": "test-user",
+      "name": "Test Resource",
+      "is_active": true,
+      "last_login": "2026-01-01T00:00:00Z",
+      "email": "test@example.com",
+      "attributes": {},
+      "uid": "test_uid"
+    },
+    "description": "Generated test fixture",
+    "expires": "2026-01-01T00:00:00Z",
+    "expiring": false
+  }
+}

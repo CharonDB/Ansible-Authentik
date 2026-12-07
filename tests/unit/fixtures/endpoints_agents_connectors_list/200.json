@@ -1,0 +1,36 @@
+{
+  "pagination": {
+    "next": 1.0,
+    "previous": 1.0,
+    "count": 1.0,
+    "current": 1.0,
+    "total_pages": 1.0,
+    "start_index": 1.0,
+    "end_index": 1.0
+  },
+  "results": [
+    {
+      "connector_uuid": "00000000-0000-4000-8000-000000000001",
+      "name": "Test Resource",
+      "enabled": false,
+      "component": "test_component",
+      "verbose_name": "test_verbose_name",
+      "verbose_name_plural": "test_verbose_name_plural",
+      "meta_model_name": "test_meta_model_name",
+      "snapshot_expiry": "test_snapshot_expiry",
+      "auth_session_duration": "test_auth_session_duration",
+      "auth_terminate_session_on_expiry": false,
+      "refresh_interval": "test_refresh_interval",
+      "authorization_flow": "00000000-0000-4000-8000-000000000001",
+      "nss_uid_offset": 1,
+      "nss_gid_offset": 1,
+      "challenge_key": "00000000-0000-4000-8000-000000000001",
+      "challenge_idle_timeout": "test_challenge_idle_timeout",
+      "challenge_trigger_check_in": false,
+      "jwt_federation_providers": [
+        1
+      ]
+    }
+  ],
+  "autocomplete": {}
+}

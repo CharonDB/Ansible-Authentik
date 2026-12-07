@@ -1,0 +1,19 @@
+{
+  "pk": 1,
+  "name": "Test Resource",
+  "role": "00000000-0000-4000-8000-000000000001",
+  "permissions": [
+    1
+  ],
+  "permissions_obj": [
+    {
+      "id": 1,
+      "name": "Test Resource",
+      "codename": "test_codename",
+      "model": "test_model",
+      "app_label": "test_app_label",
+      "app_label_verbose": "test_app_label_verbose",
+      "model_verbose": "test_model_verbose"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "pk": 1,
+  "username": "test-user",
+  "name": "Test Resource",
+  "is_active": true,
+  "last_login": "2026-01-01T00:00:00Z",
+  "date_joined": "2026-01-01T00:00:00Z",
+  "is_superuser": false,
+  "groups": [
+    "00000000-0000-4000-8000-000000000001"
+  ],
+  "groups_obj": [
+    {
+      "pk": "00000000-0000-4000-8000-000000000001",
+      "num_pk": 1,
+      "name": "Test Resource",
+      "is_superuser": false,
+      "attributes": {}
+    }
+  ],
+  "roles": [
+    "00000000-0000-4000-8000-000000000001"
+  ],
+  "roles_obj": [
+    {
+      "pk": "00000000-0000-4000-8000-000000000001",
+      "name": "Test Resource"
+    }
+  ],
+  "email": "test@example.com",
+  "avatar": "test_avatar",
+  "attributes": {},
+  "uid": "test_uid",
+  "path": "test_path",
+  "type": "internal",
+  "uuid": "00000000-0000-4000-8000-000000000001",
+  "password_change_date": "2026-01-01T00:00:00Z",
+  "password_locked": false,
+  "password_device": 1,
+  "last_updated": "2026-01-01T00:00:00Z"
+}

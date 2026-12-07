@@ -1,0 +1,18 @@
+---
+- name: Look up an Authentik user
+  hosts: localhost
+  gather_facts: false
+
+  vars:
+    authentik_server_url: "{{ lookup('ansible.builtin.env', 'AUTHENTIK_SERVER_URL') }}"
+    authentik_api_token: "{{ lookup('ansible.builtin.env', 'AUTHENTIK_API_TOKEN') }}"
+    authentik_username: akadmin
+
+  tasks:
+    - name: Show matching users
+      ansible.builtin.debug:
+        msg: >-
+          {{ lookup('charondb.authentik.users',
+                    server_url=authentik_server_url,
+                    api_token=authentik_api_token,
+                    username=authentik_username) }}

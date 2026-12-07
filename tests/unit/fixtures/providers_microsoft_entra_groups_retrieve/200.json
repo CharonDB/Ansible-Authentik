@@ -1,0 +1,14 @@
+{
+  "id": "00000000-0000-4000-8000-000000000001",
+  "microsoft_id": "test_microsoft_id",
+  "group": "00000000-0000-4000-8000-000000000001",
+  "group_obj": {
+    "pk": "00000000-0000-4000-8000-000000000001",
+    "num_pk": 1,
+    "name": "Test Resource",
+    "is_superuser": false,
+    "attributes": {}
+  },
+  "provider": 1,
+  "attributes": {}
+}

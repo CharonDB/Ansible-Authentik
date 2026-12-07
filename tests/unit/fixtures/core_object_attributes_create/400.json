@@ -1,0 +1,6 @@
+{
+  "non_field_errors": [
+    "An example validation error"
+  ],
+  "code": "validation_error"
+}

@@ -1,0 +1,11 @@
+[
+  {
+    "name": "Test Resource",
+    "mime_type": "test_mime_type",
+    "url": "test_url",
+    "themed_urls": {
+      "light": "test_light",
+      "dark": "test_dark"
+    }
+  }
+]

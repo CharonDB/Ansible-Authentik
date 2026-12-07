@@ -1,0 +1,9 @@
+{
+  "pk": "00000000-0000-4000-8000-000000000001",
+  "identifier": "test_identifier",
+  "ip": "test_ip",
+  "ip_geo_data": {},
+  "ip_asn_data": {},
+  "score": 1,
+  "updated": "2026-01-01T00:00:00Z"
+}

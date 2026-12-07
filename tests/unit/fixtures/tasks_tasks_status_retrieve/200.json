@@ -1,0 +1,12 @@
+{
+  "queued": 1,
+  "consumed": 1,
+  "preprocess": 1,
+  "running": 1,
+  "postprocess": 1,
+  "rejected": 1,
+  "done": 1,
+  "info": 1,
+  "warning": 1,
+  "error": 1
+}

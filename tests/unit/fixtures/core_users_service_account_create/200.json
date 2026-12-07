@@ -1,0 +1,7 @@
+{
+  "username": "test-user",
+  "token": "test_token",
+  "user_uid": "test_user_uid",
+  "user_pk": 1,
+  "group_pk": "test_group_pk"
+}

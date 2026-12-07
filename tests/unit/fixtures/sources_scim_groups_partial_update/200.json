@@ -1,0 +1,14 @@
+{
+  "id": "test_id",
+  "external_id": "test_external_id",
+  "group": "00000000-0000-4000-8000-000000000001",
+  "group_obj": {
+    "pk": "00000000-0000-4000-8000-000000000001",
+    "num_pk": 1,
+    "name": "Test Resource",
+    "is_superuser": false,
+    "attributes": {}
+  },
+  "source": "00000000-0000-4000-8000-000000000001",
+  "attributes": {}
+}

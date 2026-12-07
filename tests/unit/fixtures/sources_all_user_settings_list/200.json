@@ -1,0 +1,13 @@
+[
+  {
+    "object_uid": "test_object_uid",
+    "component": "test_component",
+    "title": "test_title",
+    "configure_url": "test_configure_url",
+    "icon_url": "test_icon_url",
+    "icon_themed_urls": {
+      "light": "test_light",
+      "dark": "test_dark"
+    }
+  }
+]

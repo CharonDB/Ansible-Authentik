@@ -1,0 +1,88 @@
+{
+  "user": {
+    "pk": 1,
+    "username": "test-user",
+    "name": "Test Resource",
+    "is_active": true,
+    "is_superuser": false,
+    "is_current": false,
+    "groups": [
+      {
+        "name": "Test Resource",
+        "pk": "test_pk"
+      }
+    ],
+    "roles": [
+      {
+        "name": "Test Resource",
+        "pk": "test_pk"
+      }
+    ],
+    "email": "test@example.com",
+    "avatar": "test_avatar",
+    "uid": "test_uid",
+    "settings": {},
+    "type": "internal",
+    "system_permissions": [
+      "test_system_permissions"
+    ]
+  },
+  "original": {
+    "pk": 1,
+    "username": "test-user",
+    "name": "Test Resource",
+    "is_active": true,
+    "is_superuser": false,
+    "is_current": false,
+    "groups": [
+      {
+        "name": "Test Resource",
+        "pk": "test_pk"
+      }
+    ],
+    "roles": [
+      {
+        "name": "Test Resource",
+        "pk": "test_pk"
+      }
+    ],
+    "email": "test@example.com",
+    "avatar": "test_avatar",
+    "uid": "test_uid",
+    "settings": {},
+    "type": "internal",
+    "system_permissions": [
+      "test_system_permissions"
+    ]
+  },
+  "users": [
+    {
+      "pk": 1,
+      "username": "test-user",
+      "name": "Test Resource",
+      "is_active": true,
+      "is_superuser": false,
+      "is_current": false,
+      "groups": [
+        {
+          "name": "Test Resource",
+          "pk": "test_pk"
+        }
+      ],
+      "roles": [
+        {
+          "name": "Test Resource",
+          "pk": "test_pk"
+        }
+      ],
+      "email": "test@example.com",
+      "avatar": "test_avatar",
+      "uid": "test_uid",
+      "settings": {},
+      "type": "internal",
+      "system_permissions": [
+        "test_system_permissions"
+      ]
+    }
+  ]
+}

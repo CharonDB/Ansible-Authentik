@@ -1,0 +1,11 @@
+{
+  "messages": [
+    {
+      "timestamp": "2026-01-01T00:00:00Z",
+      "log_level": "critical",
+      "logger": "test_logger",
+      "event": "test_event",
+      "attributes": {}
+    }
+  ]
+}

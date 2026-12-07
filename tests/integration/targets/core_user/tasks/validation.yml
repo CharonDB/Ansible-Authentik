@@ -1,0 +1,94 @@
+---
+- name: Test that created users have required fields
+  block:
+    - name: Create a user with all fields
+      charondb.authentik.core.user:
+        username: validation_user
+        name: Validation User
+        email: validation@example.com
+        is_active: true
+        attributes:
+          test_attr: test_value
+        state: present
+      register: validation_user
+
+    - name: Verify user has pk field
+      ansible.builtin.assert:
+        that:
+          - validation_user.user.pk is defined
+          - validation_user.user.pk | int > 0
+        fail_msg: "User should have a pk field"
+
+    - name: Verify user has username
+      ansible.builtin.assert:
+        that:
+          - validation_user.user.username == 'validation_user'
+        fail_msg: "User should have correct username"
+
+    - name: Verify user has name
+      ansible.builtin.assert:
+        that:
+          - validation_user.user.name == 'Validation User'
+        fail_msg: "User should have correct name"
+
+    - name: Verify user has email
+      ansible.builtin.assert:
+        that:
+          - validation_user.user.email == 'validation@example.com'
+        fail_msg: "User should have correct email"
+
+    - name: Verify user is_active status
+      ansible.builtin.assert:
+        that:
+          - validation_user.user.is_active == true
+        fail_msg: "User should be active"
+
+    - name: Verify user has attributes
+      ansible.builtin.assert:
+        that:
+          - validation_user.user.attributes is defined
+          - validation_user.user.attributes.test_attr == 'test_value'
+        fail_msg: "User should have attributes"
+
+- name: Test consistency between create and retrieve
+  block:
+    - name: Create test user
+      charondb.authentik.core.user:
+        username: consistency_test
+        name: Consistency Test
+        email: consistency@example.com
+        state: present
+      register: created_user
+
+    - name: Retrieve the same user
+      charondb.authentik.core.user:
+        username: consistency_test
+        state: present
+      register: retrieved_user
+
+    - name: Verify created and retrieved user match
+      ansible.builtin.assert:
+        that:
+          - created_user.user.pk == retrieved_user.user.pk
+          - created_user.user.username == retrieved_user.user.username
+          - created_user.user.name == retrieved_user.user.name
+          - created_user.user.email == retrieved_user.user.email
+        fail_msg: "Created and retrieved user data should match"
+
+- name: Test return value structure
+  block:
+    - name: Create user and check return structure
+      charondb.authentik.core.user:
+        username: return_test
+        name: Return Test
+        state: present
+      register: return_test
+
+    - name: Verify return has required keys
+      ansible.builtin.assert:
+        that:
+          - return_test.user is defined
+          - return_test.changed is defined
+          - return_test.user.pk is defined
+          - return_test.user.username is defined
+        fail_msg: "Return should have user and changed keys"

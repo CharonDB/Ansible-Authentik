@@ -1,0 +1,23 @@
+---
+- name: Cleanup test users
+  block:
+    - name: List of users to cleanup
+      ansible.builtin.set_fact:
+        cleanup_users:
+          - testuser_basic
+          - testuser_attrs
+          - testuser_inactive
+          - testuser_minimal
+          - testuser_check_create
+          - testuser_check_update
+          - validation_user
+          - consistency_test
+          - return_test
+
+    - name: Delete each test user
+      charondb.authentik.core.user:
+        username: "{{ item }}"
+        state: absent
+      loop: "{{ cleanup_users }}"
+      ignore_errors: true
+  when: cleanup_users is defined

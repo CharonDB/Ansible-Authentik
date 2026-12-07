@@ -1,0 +1,26 @@
+{
+  "pk": 1,
+  "name": "Test Resource",
+  "authentication_flow": "00000000-0000-4000-8000-000000000001",
+  "authorization_flow": "00000000-0000-4000-8000-000000000001",
+  "property_mappings": [
+    "00000000-0000-4000-8000-000000000001"
+  ],
+  "component": "test_component",
+  "assigned_application_slug": "test_assigned_application_slug",
+  "assigned_application_name": "test_assigned_application_name",
+  "assigned_backchannel_application_slug": "test_assigned_backchannel_application_slug",
+  "assigned_backchannel_application_name": "test_assigned_backchannel_application_name",
+  "verbose_name": "test_verbose_name",
+  "verbose_name_plural": "test_verbose_name_plural",
+  "meta_model_name": "test_meta_model_name",
+  "settings": {},
+  "outpost_set": [
+    "test_outpost_set"
+  ],
+  "access_group": "00000000-0000-4000-8000-000000000001",
+  "maximum_connections": 1,
+  "auth_mode": "static",
+  "connection_expiry": "test_connection_expiry",
+  "delete_token_on_disconnect": false
+}

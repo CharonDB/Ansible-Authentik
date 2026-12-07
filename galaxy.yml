@@ -1,0 +1,19 @@
+---
+namespace: charondb
+name: authentik
+version: 2026.2.3
+readme: README.md
+authors:
+  - Charon De Beukelaer (@charondb)
+description: >- 
+  Ansible collection that automates the configuration and operational tasks for Authentik
+  using the Authentik Python 3 client.
+license: 
+  - GPLv3
+license_file: LICENSE
+tags:
+  - authentik
+  - identity management
+  - access management
+  - automation
+  - ansible

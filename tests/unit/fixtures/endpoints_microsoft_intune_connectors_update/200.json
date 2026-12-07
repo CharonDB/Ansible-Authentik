@@ -1,0 +1,14 @@
+{
+  "connector_uuid": "00000000-0000-4000-8000-000000000001",
+  "name": "Test Resource",
+  "enabled": false,
+  "component": "test_component",
+  "verbose_name": "test_verbose_name",
+  "verbose_name_plural": "test_verbose_name_plural",
+  "meta_model_name": "test_meta_model_name",
+  "client_id": "test_client_id",
+  "tenant_id": "test_tenant_id",
+  "certificate_authorities": [
+    "00000000-0000-4000-8000-000000000001"
+  ]
+}

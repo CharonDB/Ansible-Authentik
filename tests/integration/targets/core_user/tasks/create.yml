@@ -1,0 +1,120 @@
+---
+- name: Setup - Clean up any existing test users
+  block:
+    - name: List of users to cleanup before testing
+      ansible.builtin.set_fact:
+        test_users_to_cleanup:
+          - testuser_basic
+          - testuser_attrs
+          - testuser_inactive
+          - testuser_minimal
+          - testuser_check_create
+          - testuser_check_update
+          - validation_user
+          - consistency_test
+          - return_test
+
+    - name: Delete existing test users
+      charondb.authentik.core.user:
+        username: "{{ item }}"
+        state: absent
+      loop: "{{ test_users_to_cleanup }}"
+      ignore_errors: true
+
+- name: Test creating a basic user
+  block:
+    - name: Create a basic user
+      charondb.authentik.core.user:
+        username: testuser_basic
+        name: Test User Basic
+        email: testuser_basic@example.com
+        is_active: true
+        state: present
+      register: basic_user_result
+
+    - name: Assert user was created
+      ansible.builtin.assert:
+        that:
+          - basic_user_result.changed
+          - basic_user_result.user is defined
+          - basic_user_result.user.username == 'testuser_basic'
+          - basic_user_result.user.name == 'Test User Basic'
+          - basic_user_result.user.email == 'testuser_basic@example.com'
+          - basic_user_result.user.is_active == true
+        fail_msg: "Failed to create basic user"
+
+- name: Test creating a user with attributes
+  block:
+    - name: Create a user with custom attributes
+      charondb.authentik.core.user:
+        username: testuser_attrs
+        name: Test User Attributes
+        email: testuser_attrs@example.com
+        attributes:
+          department: Engineering
+          location: Remote
+        state: present
+      register: user_with_attrs
+
+    - name: Assert user with attributes was created
+      ansible.builtin.assert:
+        that:
+          - user_with_attrs.changed
+          - user_with_attrs.user is defined
+          - user_with_attrs.user.username == 'testuser_attrs'
+          - user_with_attrs.user.attributes is defined
+          - user_with_attrs.user.attributes.department == 'Engineering'
+          - user_with_attrs.user.attributes.location == 'Remote'
+        fail_msg: "Failed to create user with attributes"
+
+- name: Test creating an inactive user
+  block:
+    - name: Create an inactive user
+      charondb.authentik.core.user:
+        username: testuser_inactive
+        name: Test User Inactive
+        email: testuser_inactive@example.com
+        is_active: false
+        state: present
+      register: inactive_user
+
+    - name: Assert inactive user was created
+      ansible.builtin.assert:
+        that:
+          - inactive_user.changed
+          - inactive_user.user is defined
+          - inactive_user.user.is_active == false
+        fail_msg: "Failed to create inactive user"
+
+- name: Test creating user with minimal parameters
+  block:
+    - name: Create a user with only required parameters
+      charondb.authentik.core.user:
+        username: testuser_minimal
+        state: present
+      register: minimal_user
+
+    - name: Assert minimal user was created
+      ansible.builtin.assert:
+        that:
+          - minimal_user.changed
+          - minimal_user.user is defined
+          - minimal_user.user.username == 'testuser_minimal'
+        fail_msg: "Failed to create minimal user"
+
+- name: Test idempotence - creating same user again
+  block:
+    - name: Create the same basic user again
+      charondb.authentik.core.user:
+        username: testuser_basic
+        name: Test User Basic
+        email: testuser_basic@example.com
+        is_active: true
+        state: present
+      register: basic_user_idempotent
+
+    - name: Assert user was not created (idempotent)
+      ansible.builtin.assert:
+        that:
+          - basic_user_idempotent.changed == false
+        fail_msg: "Create should be idempotent"

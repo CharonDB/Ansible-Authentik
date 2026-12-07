@@ -1,0 +1,42 @@
+{
+  "uuid": "00000000-0000-4000-8000-000000000001",
+  "current": false,
+  "user_agent": {
+    "device": {
+      "brand": "test_brand",
+      "family": "test_family",
+      "model": "test_model"
+    },
+    "os": {
+      "family": "test_family",
+      "major": "test_major",
+      "minor": "test_minor",
+      "patch": "test_patch",
+      "patch_minor": "test_patch_minor"
+    },
+    "user_agent": {
+      "family": "test_family",
+      "major": "test_major",
+      "minor": "test_minor",
+      "patch": "test_patch"
+    },
+    "string": "test_string"
+  },
+  "geo_ip": {
+    "continent": "test_continent",
+    "country": "test_country",
+    "lat": 1.0,
+    "long": 1.0,
+    "city": "test_city"
+  },
+  "asn": {
+    "asn": 1,
+    "as_org": "test_as_org",
+    "network": "test_network"
+  },
+  "user": 1,
+  "last_ip": "test_last_ip",
+  "last_user_agent": "test_last_user_agent",
+  "last_used": "2026-01-01T00:00:00Z",
+  "expires": "2026-01-01T00:00:00Z"
+}

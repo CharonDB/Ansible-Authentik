@@ -1,0 +1,37 @@
+{
+  "id": "00000000-0000-4000-8000-000000000001",
+  "user": 1,
+  "user_obj": {
+    "pk": 1,
+    "username": "test-user",
+    "name": "Test Resource",
+    "is_active": true,
+    "last_login": "2026-01-01T00:00:00Z",
+    "email": "test@example.com",
+    "attributes": {},
+    "uid": "test_uid"
+  },
+  "scheduled_at": "2026-01-01T00:00:00Z",
+  "action": "deactivate",
+  "revoke_sessions": false,
+  "revoke_tokens": false,
+  "status": "pending",
+  "created_by_obj": {
+    "pk": 1,
+    "username": "test-user",
+    "name": "Test Resource",
+    "is_active": true,
+    "last_login": "2026-01-01T00:00:00Z",
+    "email": "test@example.com",
+    "attributes": {},
+    "uid": "test_uid"
+  },
+  "created_at": "2026-01-01T00:00:00Z",
+  "executed_at": "2026-01-01T00:00:00Z",
+  "rule": "00000000-0000-4000-8000-000000000001",
+  "rule_obj": {
+    "pk": "00000000-0000-4000-8000-000000000001",
+    "name": "Test Resource"
+  },
+  "generated": false
+}

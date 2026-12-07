@@ -1,0 +1,10 @@
+{
+  "pk": "00000000-0000-4000-8000-000000000001",
+  "managed": "test_managed",
+  "name": "Test Resource",
+  "expression": "test_expression",
+  "component": "test_component",
+  "verbose_name": "test_verbose_name",
+  "verbose_name_plural": "test_verbose_name_plural",
+  "meta_model_name": "test_meta_model_name"
+}

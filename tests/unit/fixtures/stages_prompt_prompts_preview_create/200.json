@@ -1,0 +1,39 @@
+{
+  "flow_info": {
+    "title": "test_title",
+    "background": "test_background",
+    "background_themed_urls": {
+      "light": "test_light",
+      "dark": "test_dark"
+    },
+    "cancel_url": "test_cancel_url",
+    "layout": "stacked",
+    "messages": [
+      {
+        "level": "debug",
+        "message": "test_message"
+      }
+    ],
+    "continuous_login_hold": false
+  },
+  "component": "ak-stage-prompt",
+  "response_errors": {},
+  "fields": [
+    {
+      "field_key": "test_field_key",
+      "label": "test_label",
+      "type": "text",
+      "required": false,
+      "placeholder": "test_placeholder",
+      "initial_value": "test_initial_value",
+      "order": 1,
+      "sub_text": "test_sub_text",
+      "choices": [
+        {
+          "value": "test_value",
+          "label": "test_label"
+        }
+      ]
+    }
+  ]
+}

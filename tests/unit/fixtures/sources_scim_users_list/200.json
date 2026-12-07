@@ -1,0 +1,31 @@
+{
+  "pagination": {
+    "next": 1.0,
+    "previous": 1.0,
+    "count": 1.0,
+    "current": 1.0,
+    "total_pages": 1.0,
+    "start_index": 1.0,
+    "end_index": 1.0
+  },
+  "results": [
+    {
+      "id": "test_id",
+      "external_id": "test_external_id",
+      "user": 1,
+      "user_obj": {
+        "pk": 1,
+        "username": "test-user",
+        "name": "Test Resource",
+        "is_active": true,
+        "last_login": "2026-01-01T00:00:00Z",
+        "email": "test@example.com",
+        "attributes": {},
+        "uid": "test_uid"
+      },
+      "source": "00000000-0000-4000-8000-000000000001",
+      "attributes": {}
+    }
+  ],
+  "autocomplete": {}
+}

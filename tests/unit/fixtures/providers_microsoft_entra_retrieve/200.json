@@ -1,0 +1,28 @@
+{
+  "pk": 1,
+  "name": "Test Resource",
+  "property_mappings": [
+    "00000000-0000-4000-8000-000000000001"
+  ],
+  "property_mappings_group": [
+    "00000000-0000-4000-8000-000000000001"
+  ],
+  "component": "test_component",
+  "assigned_backchannel_application_slug": "test_assigned_backchannel_application_slug",
+  "assigned_backchannel_application_name": "test_assigned_backchannel_application_name",
+  "verbose_name": "test_verbose_name",
+  "verbose_name_plural": "test_verbose_name_plural",
+  "meta_model_name": "test_meta_model_name",
+  "client_id": "test_client_id",
+  "tenant_id": "test_tenant_id",
+  "exclude_users_service_account": false,
+  "group_filters": [
+    "00000000-0000-4000-8000-000000000001"
+  ],
+  "user_delete_action": "do_nothing",
+  "group_delete_action": "do_nothing",
+  "sync_page_size": 1,
+  "discovery_enabled": false,
+  "sync_page_timeout": "test_sync_page_timeout",
+  "dry_run": false
+}

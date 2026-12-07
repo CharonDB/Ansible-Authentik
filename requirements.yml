@@ -1,0 +1,6 @@
+---
+# Ansible Galaxy dependencies.
+# Referenced by execution-environment.yml (dependencies.galaxy) and usable with
+# `ansible-galaxy collection install -r requirements.yml`.
+# This collection currently depends only on ansible.builtin.
+collections: []

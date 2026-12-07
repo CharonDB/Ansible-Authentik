@@ -1,0 +1,9 @@
+{
+  "internal_users": 1,
+  "external_users": 1,
+  "status": "unlicensed",
+  "latest_valid": "2026-01-01T00:00:00Z",
+  "license_flags": [
+    "trial"
+  ]
+}

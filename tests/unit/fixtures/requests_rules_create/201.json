@@ -1,0 +1,16 @@
+{
+  "uuid": "00000000-0000-4000-8000-000000000001",
+  "pbm_uuid": "00000000-0000-4000-8000-000000000001",
+  "policy_engine_mode": "all",
+  "name": "Test Resource",
+  "targets": [
+    "00000000-0000-4000-8000-000000000001"
+  ],
+  "notification_transports": [
+    "00000000-0000-4000-8000-000000000001"
+  ],
+  "notification_mode": "all",
+  "min_reviewers": 1,
+  "min_reviewers_is_per_group": false,
+  "request_flow": "00000000-0000-4000-8000-000000000001"
+}

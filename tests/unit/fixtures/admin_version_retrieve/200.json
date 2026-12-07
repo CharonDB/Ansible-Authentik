@@ -1,0 +1,13 @@
+{
+  "version_current": "test_version_current",
+  "version_latest": {
+    "version": "test_version",
+    "changelog": "test_changelog",
+    "changelog_url": "https://example.com",
+    "reason": "bugfix",
+    "valid": true
+  },
+  "build_hash": "test_build_hash",
+  "outdated": false,
+  "outpost_outdated": false
+}

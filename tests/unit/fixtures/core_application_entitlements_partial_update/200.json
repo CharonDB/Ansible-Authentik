@@ -1,0 +1,8 @@
+{
+  "pbm_uuid": "00000000-0000-4000-8000-000000000001",
+  "name": "Test Resource",
+  "app": "00000000-0000-4000-8000-000000000001",
+  "app_name": "test_app_name",
+  "app_slug": "test_app_slug",
+  "attributes": {}
+}

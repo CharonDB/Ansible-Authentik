@@ -1,0 +1,13 @@
+{
+  "active_internal_users": 1,
+  "active_external_users": 1,
+  "ranges": [
+    {
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-01T00:00:00Z",
+      "interval": "test_interval",
+      "internal_users_added": 1,
+      "external_users_added": 1
+    }
+  ]
+}

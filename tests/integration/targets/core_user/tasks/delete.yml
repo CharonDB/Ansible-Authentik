@@ -1,0 +1,56 @@
+---
+- name: Test delete existing user
+  block:
+    - name: Delete user
+      charondb.authentik.core.user:
+        username: testuser_minimal
+        state: absent
+      register: delete_result
+
+    - name: Assert user was deleted
+      ansible.builtin.assert:
+        that:
+          - delete_result.changed
+        fail_msg: "Failed to delete user"
+
+- name: Test delete non-existing user is idempotent
+  block:
+    - name: Try to delete user that doesn't exist
+      charondb.authentik.core.user:
+        username: testuser_nonexistent
+        state: absent
+      register: delete_nonexistent_result
+
+    - name: Assert deletion of non-existent user is idempotent
+      ansible.builtin.assert:
+        that:
+          - delete_nonexistent_result.changed == false
+        fail_msg: "Delete non-existent should be idempotent"
+
+- name: Test deleting inactive user
+  block:
+    - name: Delete inactive user
+      charondb.authentik.core.user:
+        username: testuser_inactive
+        state: absent
+      register: delete_inactive_result
+
+    - name: Assert inactive user was deleted
+      ansible.builtin.assert:
+        that:
+          - delete_inactive_result.changed
+        fail_msg: "Failed to delete inactive user"
+
+- name: Test deleting user with attributes
+  block:
+    - name: Delete user with attributes
+      charondb.authentik.core.user:
+        username: testuser_attrs
+        state: absent
+      register: delete_attrs_result
+
+    - name: Assert user with attributes was deleted
+      ansible.builtin.assert:
+        that:
+          - delete_attrs_result.changed
+        fail_msg: "Failed to delete user with attributes"

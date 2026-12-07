@@ -1,0 +1,3 @@
+[submodule "authentik"]
+	path = vendor/authentik
+	url = https://github.com/goauthentik/authentik
