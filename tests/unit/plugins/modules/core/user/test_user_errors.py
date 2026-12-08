@@ -1,4 +1,4 @@
-from unittest.mock import call
+from unittest.mock import call, Mock
 
 import pytest
 from authentik_client import PatchedUserRequest, UserRequest
@@ -149,16 +149,11 @@ def test_authentik_client_error(run_user, monkeypatch):
     ## Mock the client to raise AuthentikClientError
     error = AuthentikClientError("Failed to initialize client")
 
-    try:
-        from ansible_collections.charondb.authentik.plugins.module_utils import (
-            authentik_client,
-        )
-    except ImportError:
-        import sys
+    # We need to patch it at the location where it's used (in authentik_base_module)
+    from plugins.module_utils import authentik_base_module
 
-        authentik_client = sys.modules.get("plugins.module_utils.authentik_client")
-
-    monkeypatch.setattr(authentik_client, "AuthentikClient", side_effect=error)
+    mock_client_class = Mock(side_effect=error)
+    monkeypatch.setattr(authentik_base_module, "AuthentikClient", mock_client_class)
 
     ## Run the module with the prepared arguments and capture the result
     result = run_user(expected_code=1)
