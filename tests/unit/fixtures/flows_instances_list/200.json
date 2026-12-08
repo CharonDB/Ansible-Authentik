@@ -11,13 +11,20 @@
   "results": [
     {
       "pk": "00000000-0000-4000-8000-000000000001",
+      "policybindingmodel_ptr_id": "00000000-0000-4000-8000-000000000001",
       "slug": "default-authorization-flow",
       "name": "Default Authorization Flow",
       "title": "Default Authorization Flow",
       "designation": "authorization",
       "policy_engine_mode": "any",
       "compatibility_mode": false,
-      "created": "2026-01-01T00:00:00Z"
+      "created": "2026-01-01T00:00:00Z",
+      "background_url": "https://example.com/bg.jpg",
+      "stages": [],
+      "policies": [],
+      "cache_count": 0,
+      "export_url": "https://example.com/export"
     }
-  ]
+  ],
+  "autocomplete": {}
 }

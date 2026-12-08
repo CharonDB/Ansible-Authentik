@@ -3,6 +3,12 @@ from uuid import UUID
 
 import pytest
 
+try:
+    from authentik_client.models import RedirectURI, MatchingModeEnum
+except ImportError:
+    RedirectURI = None
+    MatchingModeEnum = None
+
 
 PROVIDER_NAME = "test-oauth2"
 SERVER_URL = "https://authentik.example.invalid/api/v3"
@@ -13,9 +19,9 @@ INVALIDATION_FLOW_UUID = "00000000-0000-4000-8000-000000000003"
 class TestOAuth2Validation:
     """Test parameter validation."""
 
-    def test_client_type_validation(run_oauth2, providers_sdk, mock_response):
+    def test_client_type_validation(self, run_oauth2, providers_sdk, mock_response):
         """Rejects invalid client_type values."""
-        api, _ = providers_sdk
+        api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list", variant="empty")
 
         result = run_oauth2(
@@ -25,9 +31,9 @@ class TestOAuth2Validation:
 
         assert result["failed"] is True
 
-    def test_logout_method_validation(run_oauth2, providers_sdk, mock_response):
+    def test_logout_method_validation(self, run_oauth2, providers_sdk, mock_response):
         """Rejects invalid logout_method values."""
-        api, _ = providers_sdk
+        api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list", variant="empty")
 
         result = run_oauth2(
@@ -37,9 +43,9 @@ class TestOAuth2Validation:
 
         assert result["failed"] is True
 
-    def test_sub_mode_validation(run_oauth2, providers_sdk, oauth2_providers, mock_response):
+    def test_sub_mode_validation(self, run_oauth2, providers_sdk, oauth2_providers, mock_response):
         """Rejects invalid sub_mode values."""
-        api, _ = providers_sdk
+        api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list")
 
         result = run_oauth2(
@@ -49,9 +55,9 @@ class TestOAuth2Validation:
 
         assert result["failed"] is True
 
-    def test_issuer_mode_validation(run_oauth2, providers_sdk, oauth2_providers, mock_response):
+    def test_issuer_mode_validation(self, run_oauth2, providers_sdk, oauth2_providers, mock_response):
         """Rejects invalid issuer_mode values."""
-        api, _ = providers_sdk
+        api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list")
 
         result = run_oauth2(
@@ -61,9 +67,9 @@ class TestOAuth2Validation:
 
         assert result["failed"] is True
 
-    def test_state_validation(run_oauth2, providers_sdk, mock_response):
+    def test_state_validation(self, run_oauth2, providers_sdk, mock_response):
         """Rejects invalid state values."""
-        api, _ = providers_sdk
+        api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list", variant="empty")
 
         result = run_oauth2(
@@ -77,19 +83,19 @@ class TestOAuth2Validation:
 class TestOAuth2RedirectURIHandling:
     """Test redirect URI processing."""
 
-    def test_empty_redirect_uris_list(run_oauth2, providers_sdk, mock_response):
+    def test_empty_redirect_uris_list(self, run_oauth2, providers_sdk, mock_response):
         """Handle empty redirect URIs list."""
-        api, _ = providers_sdk
+        api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list", variant="empty")
         
         # Mock flow lookups
         for _ in range(2):
-            flow = mock_response(api, "flows_instances_list")
+            flow = mock_response(flows_api, "flows_instances_list")
             flow.results[0].pk = UUID(AUTHORIZATION_FLOW_UUID)
         
         created = mock_response(api, "providers_oauth2_create", status=201)
         created.name = PROVIDER_NAME
-        created.pk = UUID("00000000-0000-4000-8000-000000000099")
+        created.pk = 100
         created.authorization_flow = UUID(AUTHORIZATION_FLOW_UUID)
         created.invalidation_flow = UUID(INVALIDATION_FLOW_UUID)
         created.redirect_uris = []
@@ -100,24 +106,24 @@ class TestOAuth2RedirectURIHandling:
 
         assert result["changed"] is True
 
-    def test_redirect_uri_with_strict_matching_mode(run_oauth2, providers_sdk, mock_response):
+    def test_redirect_uri_with_strict_matching_mode(self, run_oauth2, providers_sdk, mock_response):
         """Redirect URIs are created with STRICT matching mode by default."""
-        api, _ = providers_sdk
+        api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list", variant="empty")
         
         # Mock flow lookups
         for _ in range(2):
-            flow = mock_response(api, "flows_instances_list")
+            flow = mock_response(flows_api, "flows_instances_list")
             flow.results[0].pk = UUID(AUTHORIZATION_FLOW_UUID)
         
         created = mock_response(api, "providers_oauth2_create", status=201)
         created.name = PROVIDER_NAME
-        created.pk = UUID("00000000-0000-4000-8000-000000000099")
+        created.pk = 100
         created.authorization_flow = UUID(AUTHORIZATION_FLOW_UUID)
         created.invalidation_flow = UUID(INVALIDATION_FLOW_UUID)
         redirect_uris = ["https://example.com/callback"]
         created.redirect_uris = [
-            type("RedirectURI", (), {"url": uri, "matching_mode": "STRICT"})()
+            RedirectURI(url=uri, matching_mode=MatchingModeEnum.STRICT)
             for uri in redirect_uris
         ]
 
@@ -131,24 +137,24 @@ class TestOAuth2RedirectURIHandling:
 class TestOAuth2FlowResolution:
     """Test flow slug/UUID resolution."""
 
-    def test_resolve_authorization_flow_by_slug(run_oauth2, providers_sdk, mock_response):
+    def test_resolve_authorization_flow_by_slug(self, run_oauth2, providers_sdk, mock_response):
         """Resolve authorization flow by slug instead of UUID."""
-        api, _ = providers_sdk
+        api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list", variant="empty")
         
         # Mock flow lookups - first for authorization flow
-        auth_flow = mock_response(api, "flows_instances_list")
+        auth_flow = mock_response(flows_api, "flows_instances_list")
         auth_flow.results[0].slug = "default-authorization-flow"
         auth_flow.results[0].pk = UUID(AUTHORIZATION_FLOW_UUID)
         
         # Second for invalidation flow
-        invalid_flow = mock_response(api, "flows_instances_list")
+        invalid_flow = mock_response(flows_api, "flows_instances_list")
         invalid_flow.results[0].slug = "default-invalidation-flow"
         invalid_flow.results[0].pk = UUID(INVALIDATION_FLOW_UUID)
         
         created = mock_response(api, "providers_oauth2_create", status=201)
         created.name = PROVIDER_NAME
-        created.pk = UUID("00000000-0000-4000-8000-000000000099")
+        created.pk = 100
         created.authorization_flow = UUID(AUTHORIZATION_FLOW_UUID)
         created.invalidation_flow = UUID(INVALIDATION_FLOW_UUID)
         created.redirect_uris = []
@@ -160,20 +166,20 @@ class TestOAuth2FlowResolution:
 
         assert result["changed"] is True
 
-    def test_resolve_all_three_flows(run_oauth2, providers_sdk, mock_response):
+    def test_resolve_all_three_flows(self, run_oauth2, providers_sdk, mock_response):
         """Resolve all three flows: authorization, authentication, and invalidation."""
-        api, _ = providers_sdk
+        api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list", variant="empty")
         
         # Mock all three flow lookups
         for slug in ["default-authorization-flow", "default-authentication-flow", "default-invalidation-flow"]:
-            flow = mock_response(api, "flows_instances_list")
+            flow = mock_response(flows_api, "flows_instances_list")
             flow.results[0].slug = slug
             flow.results[0].pk = UUID(AUTHORIZATION_FLOW_UUID)
         
         created = mock_response(api, "providers_oauth2_create", status=201)
         created.name = PROVIDER_NAME
-        created.pk = UUID("00000000-0000-4000-8000-000000000099")
+        created.pk = 100
         created.authorization_flow = UUID(AUTHORIZATION_FLOW_UUID)
         created.authentication_flow = UUID(AUTHORIZATION_FLOW_UUID)
         created.invalidation_flow = UUID(AUTHORIZATION_FLOW_UUID)
@@ -191,9 +197,9 @@ class TestOAuth2FlowResolution:
 class TestOAuth2TokenValidity:
     """Test token validity duration handling."""
 
-    def test_set_access_code_validity(run_oauth2, providers_sdk, oauth2_providers, mock_response):
+    def test_set_access_code_validity(self, run_oauth2, providers_sdk, oauth2_providers, mock_response):
         """Set access code validity duration."""
-        api, _ = providers_sdk
+        api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list")
         current = oauth2_providers.results[0]
         
@@ -211,9 +217,9 @@ class TestOAuth2TokenValidity:
 
         assert result["changed"] is True
 
-    def test_set_all_token_validity_durations(run_oauth2, providers_sdk, oauth2_providers, mock_response):
+    def test_set_all_token_validity_durations(self, run_oauth2, providers_sdk, oauth2_providers, mock_response):
         """Set all token validity durations at once."""
-        api, _ = providers_sdk
+        api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list")
         current = oauth2_providers.results[0]
         
@@ -241,9 +247,9 @@ class TestOAuth2TokenValidity:
 class TestOAuth2SubjectsAndIssuers:
     """Test subject identifier and issuer mode handling."""
 
-    def test_set_subject_mode_hashed_user_id(run_oauth2, providers_sdk, oauth2_providers, mock_response):
+    def test_set_subject_mode_hashed_user_id(self, run_oauth2, providers_sdk, oauth2_providers, mock_response):
         """Set subject mode to hashed_user_id."""
-        api, _ = providers_sdk
+        api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list")
         current = oauth2_providers.results[0]
         
@@ -261,9 +267,9 @@ class TestOAuth2SubjectsAndIssuers:
 
         assert result["changed"] is True
 
-    def test_set_subject_mode_user_email(run_oauth2, providers_sdk, oauth2_providers, mock_response):
+    def test_set_subject_mode_user_email(self, run_oauth2, providers_sdk, oauth2_providers, mock_response):
         """Set subject mode to user_email."""
-        api, _ = providers_sdk
+        api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list")
         current = oauth2_providers.results[0]
         
@@ -281,9 +287,9 @@ class TestOAuth2SubjectsAndIssuers:
 
         assert result["changed"] is True
 
-    def test_set_issuer_mode_global(run_oauth2, providers_sdk, oauth2_providers, mock_response):
+    def test_set_issuer_mode_global(self, run_oauth2, providers_sdk, oauth2_providers, mock_response):
         """Set issuer mode to global."""
-        api, _ = providers_sdk
+        api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list")
         current = oauth2_providers.results[0]
         

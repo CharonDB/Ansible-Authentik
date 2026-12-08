@@ -37,7 +37,7 @@ MODULE_ARGS = {
     "logout_uri": {"type": "str", "required": False},
     "logout_method": {
         "type": "str",
-        "choices": ["get", "post"],
+        "choices": ["backchannel", "frontchannel"],
         "required": False,
     },
     "sub_mode": {
@@ -98,7 +98,7 @@ class AuthentikOAuth2ProviderModule(AuthentikBaseModule):
             "name": self.params["name"],
             "authorization_flow": self._resolve_flow_slug(self.params["authorization_flow"]),
             "invalidation_flow": self._resolve_flow_slug(self.params["invalidation_flow"]),
-            "redirect_uris": self._build_redirect_uris(),
+            "redirect_uris": self._build_redirect_uris() or [],
         }
         
         # Only add optional parameters if they have values
@@ -167,6 +167,9 @@ class AuthentikOAuth2ProviderModule(AuthentikBaseModule):
                 return [str(v) if hasattr(v, '__str__') else v for v in val]
             return str(val) if hasattr(val, '__str__') else val
         
+        # Extract just the URLs from redirect_uris for comparison
+        redirect_uris_list = self.params["redirect_uris"] or []
+        
         return {
             "name": self.params["name"],
             "client_id": self.params["client_id"],
@@ -175,7 +178,7 @@ class AuthentikOAuth2ProviderModule(AuthentikBaseModule):
             "authorization_flow": convert_to_string(self._resolve_flow_slug(self.params["authorization_flow"])),
             "authentication_flow": convert_to_string(self._resolve_flow_slug(self.params["authentication_flow"])),
             "invalidation_flow": convert_to_string(self._resolve_flow_slug(self.params["invalidation_flow"])),
-            "redirect_uris": [uri.to_dict() if hasattr(uri, 'to_dict') else uri for uri in self._build_redirect_uris()] if self._build_redirect_uris() else None,
+            "redirect_uris": redirect_uris_list if redirect_uris_list else None,
             "logout_uri": self.params["logout_uri"],
             "logout_method": self.params["logout_method"],
             "sub_mode": self.params["sub_mode"],
@@ -203,8 +206,17 @@ class AuthentikOAuth2ProviderModule(AuthentikBaseModule):
                 continue
 
             current_value = current_dict.get(key)
-
-            if current_value != value:
+            
+            # Special handling for redirect_uris: compare URLs only
+            if key == "redirect_uris":
+                current_urls = []
+                if current_value:
+                    # Extract URLs from dicts returned by API
+                    current_urls = [uri.get("url") if isinstance(uri, dict) else uri for uri in current_value]
+                
+                if current_urls != value:
+                    changes[key] = value
+            elif current_value != value:
                 changes[key] = value
 
         return changes
