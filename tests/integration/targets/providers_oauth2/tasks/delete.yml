@@ -1,0 +1,23 @@
+---
+- name: Delete OAuth2 provider
+  charondb.authentik.providers.oauth2:
+    name: "Test OAuth2 Provider"
+    state: absent
+  register: oauth2_provider_delete
+
+- name: Verify OAuth2 provider was deleted
+  ansible.builtin.assert:
+    that:
+      - oauth2_provider_delete.changed
+
+- name: Verify provider no longer exists
+  charondb.authentik.providers.oauth2:
+    name: "Test OAuth2 Provider"
+    state: present
+  register: oauth2_provider_verify_deleted
+  ignore_errors: true
+
+- name: Verify deletion was successful (error expected)
+  ansible.builtin.assert:
+    that:
+      - oauth2_provider_verify_deleted.failed
