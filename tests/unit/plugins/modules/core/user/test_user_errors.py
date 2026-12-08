@@ -4,6 +4,13 @@ import pytest
 from authentik_client import PatchedUserRequest, UserRequest
 from urllib3.exceptions import NewConnectionError, ReadTimeoutError
 
+try:
+    from ansible_collections.charondb.authentik.plugins.module_utils.authentik_client import (
+        AuthentikClientError,
+    )
+except ImportError:
+    from plugins.module_utils.authentik_client import AuthentikClientError
+
 USERNAME = "alice"
 
 
@@ -135,4 +142,27 @@ def test_lookup_404_treated_as_not_found(run_user, sdk, mock_response, mock_erro
 
     ## Verify the authentik client call
     client_class.return_value.close.assert_called_once_with()
+
+
+def test_authentik_client_error(run_user, monkeypatch):
+    """Report AuthentikClientError from client initialization."""
+    ## Mock the client to raise AuthentikClientError
+    error = AuthentikClientError("Failed to initialize client")
+
+    try:
+        from ansible_collections.charondb.authentik.plugins.module_utils import (
+            authentik_client,
+        )
+    except ImportError:
+        import sys
+        authentik_client = sys.modules.get("plugins.module_utils.authentik_client")
+
+    monkeypatch.setattr(authentik_client, "AuthentikClient", side_effect=error)
+
+    ## Run the module with the prepared arguments and capture the result
+    result = run_user(expected_code=1)
+
+    ## Verify the result returned by Ansible
+    assert result["msg"] == str(error)
+    assert "user" not in result
 
