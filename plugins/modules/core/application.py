@@ -97,6 +97,47 @@ class AuthentikApplicationModule(AuthentikBaseModule):
             "group": self.params["group"],
         }
 
+    def _resolve_provider_name(self, provider_name):
+        """Resolve a provider name to its ID. Returns None if provider_name is None."""
+        import uuid as uuid_module
+        
+        if provider_name is None:
+            return None
+        
+        # Try to parse as integer first
+        try:
+            return int(provider_name)
+        except (ValueError, TypeError):
+            pass
+        
+        # Try to parse as UUID
+        if isinstance(provider_name, uuid_module.UUID):
+            return provider_name
+        
+        if isinstance(provider_name, str):
+            try:
+                return uuid_module.UUID(provider_name)
+            except ValueError:
+                pass
+        
+        # Look up by name
+        response = self.client.providers.providers_oauth2_list(name=provider_name)
+        
+        if len(response.results) == 0:
+            self.fail(f"OAuth2 provider with name '{provider_name}' not found")
+        
+        if len(response.results) > 1:
+            self.fail(f"Multiple OAuth2 providers found with name '{provider_name}'")
+        
+        return response.results[0].pk
+
+    def _resolve_provider_names(self, provider_names):
+        """Resolve a list of provider names to their IDs."""
+        if not provider_names:
+            return None
+        
+        return [self._resolve_provider_name(name) for name in provider_names]
+
 
 def main():
     AuthentikApplicationModule()
