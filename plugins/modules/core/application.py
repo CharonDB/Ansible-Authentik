@@ -56,19 +56,39 @@ class AuthentikApplicationModule(AuthentikBaseModule):
         return response
 
     def create_resource(self):
-        request = ApplicationRequest(
-            slug=self.params["slug"],
-            name=self.params["name"],
-            provider=self.params["provider"],
-            backchannel_providers=self.params["backchannel_providers"],
-            open_in_new_tab=self.params["open_in_new_tab"],
-            meta_launch_url=self.params["meta_launch_url"],
-            meta_icon=self.params["meta_icon"],
-            meta_description=self.params["meta_description"],
-            meta_publisher=self.params["meta_publisher"],
-            policy_engine_mode=self.params["policy_engine_mode"],
-            group=self.params["group"],
-        )
+        kwargs = {
+            "slug": self.params["slug"],
+            "name": self.params["name"],
+        }
+        
+        if self.params["provider"]:
+            kwargs["provider"] = self._resolve_provider_name(self.params["provider"])
+        
+        if self.params["backchannel_providers"]:
+            kwargs["backchannel_providers"] = self._resolve_provider_names(self.params["backchannel_providers"])
+        
+        if self.params["open_in_new_tab"] is not None:
+            kwargs["open_in_new_tab"] = self.params["open_in_new_tab"]
+        
+        if self.params["meta_launch_url"]:
+            kwargs["meta_launch_url"] = self.params["meta_launch_url"]
+        
+        if self.params["meta_icon"]:
+            kwargs["meta_icon"] = self.params["meta_icon"]
+        
+        if self.params["meta_description"]:
+            kwargs["meta_description"] = self.params["meta_description"]
+        
+        if self.params["meta_publisher"]:
+            kwargs["meta_publisher"] = self.params["meta_publisher"]
+        
+        if self.params["policy_engine_mode"]:
+            kwargs["policy_engine_mode"] = self.params["policy_engine_mode"]
+        
+        if self.params["group"]:
+            kwargs["group"] = self.params["group"]
+        
+        request = ApplicationRequest(**kwargs)
         return self.client.core.core_applications_create(application_request=request)
 
     def update_resource(self, current, changes):
