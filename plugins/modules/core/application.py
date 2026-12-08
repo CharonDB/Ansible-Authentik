@@ -40,17 +40,14 @@ class AuthentikApplicationModule(AuthentikBaseModule):
         )
 
     def get_resource(self):
-        response = self.client.core.core_applications_list(
+        response = self.client.core.core_applications_retrieve(
             slug=self.params["slug"]
         )
 
-        if len(response.results) == 0:
+        if response is None:
             return None
 
-        if len(response.results) > 1:
-            self.fail(f"Multiple applications found with slug '{self.params['slug']}'")
-        
-        return response.results[0]
+        return response
 
     def create_resource(self):
         request = ApplicationRequest(
