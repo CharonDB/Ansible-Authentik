@@ -1,4 +1,5 @@
 #!/usr/bin/python
+# See application.yml for full module documentation
 
 try:
     from ansible_collections.charondb.authentik.plugins.module_utils.authentik_base_module import (

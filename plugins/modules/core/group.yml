@@ -20,7 +20,7 @@ DOCUMENTATION:
       type: str
       required: true
     is_superuser:
-      description: Whether members of this group should be treated as superusers.
+      description: Whether this group has superuser privileges.
       type: bool
       default: false
     parents:
@@ -29,7 +29,7 @@ DOCUMENTATION:
       elements: str
       required: false
     users:
-      description: List of user IDs (integer primary keys, not usernames) that should be members of this group.
+      description: List of user IDs to add to this group.
       type: list
       elements: int
       required: false
@@ -38,7 +38,7 @@ DOCUMENTATION:
       type: dict
       required: false
     roles:
-      description: List of role UUIDs assigned to this group.
+      description: List of roles to assign to this group - each entry can be a role name or the role's UUID.
       type: list
       elements: str
       required: false
@@ -52,13 +52,20 @@ EXAMPLES: |
 
   - name: Ensure a group is present
     charondb.authentik.core.group:
-      name: engineering
+      name: developers
       is_superuser: false
+      state: present
+
+  - name: Ensure a group with parents is present
+    charondb.authentik.core.group:
+      name: backend-developers
+      parents:
+        - developers
       state: present
 
   - name: Ensure a group is absent
     charondb.authentik.core.group:
-      name: engineering
+      name: developers
       state: absent
 
 RETURN:

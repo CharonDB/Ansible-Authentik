@@ -1,4 +1,5 @@
 #!/usr/bin/python
+# See oauth2.yml for full module documentation
 
 try:
     from ansible_collections.charondb.authentik.plugins.module_utils.authentik_base_module import (
@@ -23,6 +24,7 @@ try:
 except ImportError:
     OAuth2ProviderRequest = None
     PatchedOAuth2ProviderRequest = None
+
 
 
 MODULE_ARGS = {

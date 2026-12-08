@@ -1,4 +1,5 @@
 #!/usr/bin/python
+# See group.yml for full module documentation
 
 
 try:
@@ -11,6 +12,7 @@ try:
 except ImportError:
     from plugins.module_utils.authentik_base_module import AuthentikBaseModule
     from plugins.module_utils.authentik_group_utils import resolve_group_references
+
 
 try:
     from authentik_client import GroupRequest, PatchedGroupRequest
