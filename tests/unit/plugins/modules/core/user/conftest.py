@@ -12,8 +12,6 @@ USERNAME = "alice"
 SERVER_URL = "https://authentik.example.invalid/api/v3"
 
 
-
-
 @pytest.fixture
 def run_user(monkeypatch, capsys, sdk):
     # sdk replaces the Authentik client; isolate arguments from the environment.

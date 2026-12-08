@@ -22,7 +22,7 @@ GROUP_ID = "00000000-0000-4000-8000-000000000002"
 )
 def test_argument_validation_stops_before_sdk(run_user, sdk, options, message_parts):
     """Reject invalid or missing arguments before constructing the SDK client."""
-    ## Create mock SDK and responses    
+    ## Create mock SDK and responses
     api, client_class = sdk
 
     ## Run the module with the prepared arguments and capture the result
@@ -37,7 +37,7 @@ def test_argument_validation_stops_before_sdk(run_user, sdk, options, message_pa
 
 def test_ambiguous_username_stops_without_mutation(run_user, sdk, users):
     """Reject duplicate username matches without modifying users."""
-    ## Create mock SDK and responses    
+    ## Create mock SDK and responses
     api, client_class = sdk
     users.results.append(users.results[0].model_copy(update={"pk": 43}))
 
@@ -58,7 +58,7 @@ def test_unresolvable_group_stops_without_mutation(
     run_user, sdk, users, mock_response, matches, exists
 ):
     """Reject missing or ambiguous groups before creating or updating a user."""
-    ## Create mock SDK and responses       
+    ## Create mock SDK and responses
     api, client_class = sdk
     if not exists:
         mock_response(api, "core_users_list", variant="empty")
@@ -86,7 +86,7 @@ def test_unresolvable_group_stops_without_mutation(
 
 def test_client_configuration_error(run_user, sdk):
     """Report client configuration errors without making API calls."""
-    ## Create mock SDK and responses       
+    ## Create mock SDK and responses
     api, client_class = sdk
     client_class.side_effect = base.AuthentikClientError("Authentik token must be provided.")
 

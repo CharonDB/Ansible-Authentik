@@ -221,6 +221,7 @@ def test_delete_check_mode_makes_no_api_call():
 
 def test_exception_in_get_resource_fails_cleanly(monkeypatch):
     """Return a failure containing an unexpected lookup exception."""
+
     def boom(self):
         raise RuntimeError("kaboom")
 
@@ -235,6 +236,7 @@ def test_exception_in_get_resource_fails_cleanly(monkeypatch):
 
 def test_authentik_client_error_fails_cleanly(monkeypatch):
     """Return the client configuration error as an Ansible failure."""
+
     def raise_error(*args, **kwargs):
         raise AuthentikClientError("bad config")
 
@@ -249,6 +251,7 @@ def test_authentik_client_error_fails_cleanly(monkeypatch):
 
 def test_group_reference_error_fails_cleanly(monkeypatch):
     """Return a group reference error as an Ansible failure."""
+
     def raise_error(self):
         raise GroupReferenceError("group not found")
 

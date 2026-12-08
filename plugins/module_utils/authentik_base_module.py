@@ -25,6 +25,11 @@ except ImportError:
         AuthentikClientError,
     )
 
+try:
+    from authentik_client.rest import ApiException
+except ImportError:
+    ApiException = None
+
 AUTHENTIK_COMMON_ARGS = {
     "server_url": {
         "type": "str",
@@ -120,7 +125,14 @@ class AuthentikBaseModule:
         self.module.exit_json(**result)
 
     def exec_module(self, **kwargs):
-        current = self.get_resource()
+        try:
+            current = self.get_resource()
+        except ApiException as e:
+            match e.status:
+                case 404:
+                    current = None
+                case _:
+                    raise
 
         if self.params["state"] == "absent":
             return self.ensure_absent(current)
