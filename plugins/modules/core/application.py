@@ -4,8 +4,14 @@ try:
     from ansible_collections.charondb.authentik.plugins.module_utils.authentik_base_module import (
         AuthentikBaseModule,
     )
+    from ansible_collections.charondb.authentik.plugins.module_utils.uuid_utils import (
+        ensure_uuid_list,
+    )
 except ImportError:
     from plugins.module_utils.authentik_base_module import AuthentikBaseModule
+    from plugins.module_utils.uuid_utils import (
+        ensure_uuid_list,
+    )
 
 try:
     from authentik_client import ApplicationRequest, PatchedApplicationRequest
@@ -17,8 +23,8 @@ except ImportError:
 MODULE_ARGS = {
     "slug": {"type": "str", "required": True},
     "name": {"type": "str", "required": False},
-    "provider": {"type": "int", "required": False},
-    "backchannel_providers": {"type": "list", "elements": "int", "required": False},
+    "provider": {"type": "str", "required": False},
+    "backchannel_providers": {"type": "list", "elements": "str", "required": False},
     "open_in_new_tab": {"type": "bool", "required": False},
     "meta_launch_url": {"type": "str", "required": False},
     "meta_icon": {"type": "str", "required": False},
