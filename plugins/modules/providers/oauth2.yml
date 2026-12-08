@@ -3,8 +3,11 @@ DOCUMENTATION:
   short_description: Manage Authentik OAuth2 providers
   description:
     - Create, update, and delete OAuth2/OIDC providers in Authentik.
+  version_added: "2026.2.3"
   author:
     - CharonDB
+  requirements:
+    - authentik-client >= 2024.1
   options:
     name:
       description:
@@ -146,14 +149,12 @@ DOCUMENTATION:
         - absent
       default: present
 
-  extends_documentation_fragment:
-    - charondb.authentik.authentik
-
   notes:
     - The I(authorization_flow) and I(invalidation_flow) are required when creating a new provider.
     - When updating an OAuth2 provider, only fields explicitly specified will be updated.
     - The module uses the provider name as a unique identifier.
     - For sensitive fields like C(client_secret), use Ansible vault or environment variables.
+    - Check mode is supported.
 
   requirements:
     - authentik-client >= 2024.1
