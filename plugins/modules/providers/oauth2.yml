@@ -1,170 +1,166 @@
----
-module: oauth2
-short_description: Manage Authentik OAuth2 providers
-description:
-  - Create, update, and delete OAuth2/OIDC providers in Authentik.
-author:
-  - CharonDB
-options:
-  name:
-    description:
-      - Name of the OAuth2 provider.
-    type: str
-    required: true
-  client_id:
-    description:
-      - Client ID for the OAuth2 provider.
-      - If not provided, one will be auto-generated.
-    type: str
-  client_secret:
-    description:
-      - Client secret for the OAuth2 provider.
-      - If not provided, one will be auto-generated.
-    type: str
-    no_log: true
-  client_type:
-    description:
-      - Type of OAuth2 client.
-    type: str
-    choices:
-      - confidential
-      - public
-  authorization_flow:
-    description:
-      - UUID or name of the authorization flow to use.
-    type: str
-    required: true
-  authentication_flow:
-    description:
-      - UUID or name of the authentication flow to use.
-      - Optional, may default to provider default.
-    type: str
-  invalidation_flow:
-    description:
-      - UUID or name of the invalidation flow to use.
-    type: str
-    required: true
-  redirect_uris:
-    description:
-      - List of redirect URIs for the OAuth2 provider.
-    type: list
-    elements: str
-  logout_uri:
-    description:
-      - Logout URI for the OAuth2 provider.
-    type: str
-  logout_method:
-    description:
-      - Method to use for logout.
-    type: str
-    choices:
-      - get
-      - post
-  sub_mode:
-    description:
-      - Configure what data should be used as unique User Identifier.
-    type: str
-    choices:
-      - hashed_user_id
-      - user_username
-      - user_email
-      - user_upn
-  issuer_mode:
-    description:
-      - Configure how the issuer field of the ID Token should be filled.
-    type: str
-    choices:
-      - per_provider
-      - global
-  access_code_validity:
-    description:
-      - Validity period for access codes.
-      - Format is a timedelta string (e.g., "minutes=10").
-    type: str
-  access_token_validity:
-    description:
-      - Validity period for access tokens.
-      - Format is a timedelta string (e.g., "hours=1").
-    type: str
-  refresh_token_validity:
-    description:
-      - Validity period for refresh tokens.
-      - Format is a timedelta string (e.g., "days=30").
-    type: str
-  refresh_token_threshold:
-    description:
-      - Threshold for refresh token rotation.
-      - Format is a timedelta string.
-    type: str
-  include_claims_in_id_token:
-    description:
-      - Include claims in the ID token.
-    type: bool
-  signing_key:
-    description:
-      - UUID of the signing key to use.
-    type: str
-  encryption_key:
-    description:
-      - UUID of the encryption key to use.
-    type: str
-  property_mappings:
-    description:
-      - List of property mapping UUIDs or names.
-    type: list
-    elements: str
-  jwt_federation_sources:
-    description:
-      - List of JWT federation source UUIDs or names.
-    type: list
-    elements: str
-  jwt_federation_providers:
-    description:
-      - List of JWT federation provider IDs.
-    type: list
-    elements: int
-  server_url:
-    description:
-      - URL of the Authentik server.
-    type: str
-    required: true
-    env:
-      - name: AUTHENTIK_SERVER_URL
-  api_token:
-    description:
-      - API token for authenticating to Authentik.
-    type: str
-    env:
-      - name: AUTHENTIK_API_TOKEN
-  verify_ssl:
-    description:
-      - Verify SSL certificates when connecting to Authentik.
-    type: bool
-    default: true
-  state:
-    description:
-      - Desired state of the OAuth2 provider.
-    type: str
-    choices:
-      - present
-      - absent
-    default: present
+DOCUMENTATION:
+  module: oauth2
+  short_description: Manage Authentik OAuth2 providers
+  description:
+    - Create, update, and delete OAuth2/OIDC providers in Authentik.
+  author:
+    - CharonDB
+  options:
+    name:
+      description:
+        - Name of the OAuth2 provider.
+      type: str
+      required: true
+    client_id:
+      description:
+        - Client ID for the OAuth2 provider.
+        - If not provided, one will be auto-generated.
+      type: str
+    client_secret:
+      description:
+        - Client secret for the OAuth2 provider.
+        - If not provided, one will be auto-generated.
+      type: str
+      no_log: true
+    client_type:
+      description:
+        - Type of OAuth2 client.
+      type: str
+      choices:
+        - confidential
+        - public
+    authorization_flow:
+      description:
+        - UUID or name of the authorization flow to use.
+      type: str
+      required: true
+    authentication_flow:
+      description:
+        - UUID or name of the authentication flow to use.
+        - Optional, may default to provider default.
+      type: str
+    invalidation_flow:
+      description:
+        - UUID or name of the invalidation flow to use.
+      type: str
+      required: true
+    redirect_uris:
+      description:
+        - List of redirect URIs for the OAuth2 provider.
+      type: list
+      elements: str
+    logout_uri:
+      description:
+        - Logout URI for the OAuth2 provider.
+      type: str
+    logout_method:
+      description:
+        - Method to use for logout.
+      type: str
+      choices:
+        - get
+        - post
+    sub_mode:
+      description:
+        - Configure what data should be used as unique User Identifier.
+      type: str
+      choices:
+        - hashed_user_id
+        - user_username
+        - user_email
+        - user_upn
+    issuer_mode:
+      description:
+        - Configure how the issuer field of the ID Token should be filled.
+      type: str
+      choices:
+        - per_provider
+        - global
+    access_code_validity:
+      description:
+        - Validity period for access codes.
+        - Format is a timedelta string (e.g., "minutes=10").
+      type: str
+    access_token_validity:
+      description:
+        - Validity period for access tokens.
+        - Format is a timedelta string (e.g., "hours=1").
+      type: str
+    refresh_token_validity:
+      description:
+        - Validity period for refresh tokens.
+        - Format is a timedelta string (e.g., "days=30").
+      type: str
+    refresh_token_threshold:
+      description:
+        - Threshold for refresh token rotation.
+        - Format is a timedelta string.
+      type: str
+    include_claims_in_id_token:
+      description:
+        - Include claims in the ID token.
+      type: bool
+    signing_key:
+      description:
+        - UUID of the signing key to use.
+      type: str
+    encryption_key:
+      description:
+        - UUID of the encryption key to use.
+      type: str
+    property_mappings:
+      description:
+        - List of property mapping UUIDs or names.
+      type: list
+      elements: str
+    jwt_federation_sources:
+      description:
+        - List of JWT federation source UUIDs or names.
+      type: list
+      elements: str
+    jwt_federation_providers:
+      description:
+        - List of JWT federation provider IDs.
+      type: list
+      elements: int
+    server_url:
+      description:
+        - URL of the Authentik server.
+      type: str
+      required: true
+    api_token:
+      description:
+        - API token for authenticating to Authentik.
+      type: str
+    verify_ssl:
+      description:
+        - Verify SSL certificates when connecting to Authentik.
+      type: bool
+      default: true
+    state:
+      description:
+        - Desired state of the OAuth2 provider.
+      type: str
+      choices:
+        - present
+        - absent
+      default: present
 
-extends_documentation_fragment:
-  - charondb.authentik.authentik
+  extends_documentation_fragment:
+    - charondb.authentik.authentik
 
-notes:
-  - The I(authorization_flow) and I(invalidation_flow) are required when creating a new provider.
-  - When updating an OAuth2 provider, only fields explicitly specified will be updated.
-  - The module uses the provider name as a unique identifier.
-  - For sensitive fields like C(client_secret), use Ansible vault or environment variables.
+  notes:
+    - The I(authorization_flow) and I(invalidation_flow) are required when creating a new provider.
+    - When updating an OAuth2 provider, only fields explicitly specified will be updated.
+    - The module uses the provider name as a unique identifier.
+    - For sensitive fields like C(client_secret), use Ansible vault or environment variables.
 
-requirements:
-  - authentik-client >= 2024.1
+  requirements:
+    - authentik-client >= 2024.1
 
-examples:
+EXAMPLES: |
   - name: Create a confidential OAuth2 provider
-    charondb.authentik.oauth2:
+    charondb.authentik.providers.oauth2:
       name: My OAuth2 Provider
       client_type: confidential
       authorization_flow: "{{ auth_flow_uuid }}"
@@ -179,7 +175,7 @@ examples:
       state: present
 
   - name: Update OAuth2 provider configuration
-    charondb.authentik.oauth2:
+    charondb.authentik.providers.oauth2:
       name: My OAuth2 Provider
       logout_uri: https://example.com/logout
       logout_method: post
@@ -188,8 +184,18 @@ examples:
       state: present
 
   - name: Delete an OAuth2 provider
-    charondb.authentik.oauth2:
+    charondb.authentik.providers.oauth2:
       name: My OAuth2 Provider
       server_url: "{{ authentik_url }}"
       api_token: "{{ authentik_api_token }}"
       state: absent
+
+RETURN:
+  provider:
+    description: The OAuth2 provider object, as returned by the Authentik API.
+    type: dict
+    returned: when state is present
+  changed:
+    description: Whether any change was made.
+    type: bool
+    returned: always
