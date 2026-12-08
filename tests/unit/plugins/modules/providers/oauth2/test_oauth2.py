@@ -1,4 +1,5 @@
 """Integration tests for the OAuth2 provider module."""
+
 from unittest.mock import call
 from uuid import UUID
 
@@ -25,11 +26,11 @@ class TestOAuth2Create:
         auth_flow = mock_response(flows_api, "flows_instances_list")
         auth_flow.results[0].slug = "default-authorization-flow"
         auth_flow.results[0].pk = UUID(AUTHORIZATION_FLOW_UUID)
-        
+
         invalid_flow = mock_response(flows_api, "flows_instances_list")
         invalid_flow.results[0].slug = "default-invalidation-flow"
         invalid_flow.results[0].pk = UUID(INVALIDATION_FLOW_UUID)
-        
+
         # Mock create response
         created = mock_response(api, "providers_oauth2_create", status=201)
         created.name = PROVIDER_NAME
@@ -55,12 +56,12 @@ class TestOAuth2Create:
         """Create an OAuth2 provider with all optional fields."""
         api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list", variant="empty")
-        
+
         # Mock flow lookups
         for _ in range(3):  # auth, authn, and invalidation flows
             flow = mock_response(flows_api, "flows_instances_list")
             flow.results[0].pk = UUID(AUTHORIZATION_FLOW_UUID)
-        
+
         created = mock_response(api, "providers_oauth2_create", status=201)
         created.name = PROVIDER_NAME
         created.pk = 99
@@ -102,15 +103,14 @@ class TestOAuth2Create:
         assert result["provider"]["client_type"] == "public"
         assert result["provider"]["logout_method"] == "backchannel"
 
-    def test_create_fails_without_authorization_flow(self, run_oauth2, providers_sdk, mock_response):
+    def test_create_fails_without_authorization_flow(
+        self, run_oauth2, providers_sdk, mock_response
+    ):
         """Creation fails when authorization_flow is not provided."""
         api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list", variant="empty")
 
-        result = run_oauth2(
-            authorization_flow=None,
-            expected_code=1
-        )
+        result = run_oauth2(authorization_flow=None, expected_code=1)
 
         assert result["failed"] is True
         assert "authorization_flow is required" in result["msg"]
@@ -120,10 +120,7 @@ class TestOAuth2Create:
         api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list", variant="empty")
 
-        result = run_oauth2(
-            invalidation_flow=None,
-            expected_code=1
-        )
+        result = run_oauth2(invalidation_flow=None, expected_code=1)
 
         assert result["failed"] is True
         assert "invalidation_flow is required" in result["msg"]
@@ -132,12 +129,12 @@ class TestOAuth2Create:
         """Create OAuth2 provider with multiple redirect URIs."""
         api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list", variant="empty")
-        
+
         # Mock flow lookups
         for _ in range(2):
             flow = mock_response(flows_api, "flows_instances_list")
             flow.results[0].pk = UUID(AUTHORIZATION_FLOW_UUID)
-        
+
         created = mock_response(api, "providers_oauth2_create", status=201)
         created.name = PROVIDER_NAME
         created.pk = 99
@@ -155,7 +152,9 @@ class TestOAuth2Create:
 class TestOAuth2Update:
     """Test cases for updating OAuth2 providers."""
 
-    def test_update_with_no_changes(self, run_oauth2, providers_sdk, oauth2_providers, mock_response):
+    def test_update_with_no_changes(
+        self, run_oauth2, providers_sdk, oauth2_providers, mock_response
+    ):
         """Update provider when desired state matches current state (no-op)."""
         api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list")
@@ -170,7 +169,7 @@ class TestOAuth2Update:
         api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list")
         current = oauth2_providers.results[0]
-        
+
         # Mock the patch response
         updated = mock_response(api, "providers_oauth2_partial_update")
         updated.name = current.name
@@ -185,12 +184,14 @@ class TestOAuth2Update:
         assert result["changed"] is True
         assert result["provider"]["client_type"] == "public"
 
-    def test_update_logout_settings(self, run_oauth2, providers_sdk, oauth2_providers, mock_response):
+    def test_update_logout_settings(
+        self, run_oauth2, providers_sdk, oauth2_providers, mock_response
+    ):
         """Update logout_uri and logout_method."""
         api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list")
         current = oauth2_providers.results[0]
-        
+
         updated = mock_response(api, "providers_oauth2_partial_update")
         updated.name = current.name
         updated.pk = current.pk
@@ -209,12 +210,14 @@ class TestOAuth2Update:
         assert result["provider"]["logout_uri"] == "https://example.com/logout"
         assert result["provider"]["logout_method"] == "frontchannel"
 
-    def test_update_multiple_fields(self, run_oauth2, providers_sdk, oauth2_providers, mock_response):
+    def test_update_multiple_fields(
+        self, run_oauth2, providers_sdk, oauth2_providers, mock_response
+    ):
         """Update multiple fields at once."""
         api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list")
         current = oauth2_providers.results[0]
-        
+
         updated = mock_response(api, "providers_oauth2_partial_update")
         updated.name = current.name
         updated.pk = current.pk
@@ -237,12 +240,14 @@ class TestOAuth2Update:
 class TestOAuth2Delete:
     """Test cases for deleting OAuth2 providers."""
 
-    def test_delete_existing_provider(self, run_oauth2, providers_sdk, oauth2_providers, mock_response):
+    def test_delete_existing_provider(
+        self, run_oauth2, providers_sdk, oauth2_providers, mock_response
+    ):
         """Delete an existing OAuth2 provider."""
         api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list")
         current = oauth2_providers.results[0]
-        
+
         # Mock the delete response (typically returns None or 204)
         api.providers_oauth2_destroy = lambda id: None
 
@@ -273,7 +278,9 @@ class TestOAuth2Idempotency:
 
         assert result["changed"] is False
 
-    def test_update_is_idempotent_with_same_values(self, run_oauth2, providers_sdk, oauth2_providers, mock_response):
+    def test_update_is_idempotent_with_same_values(
+        self, run_oauth2, providers_sdk, oauth2_providers, mock_response
+    ):
         """Updating with the same values is idempotent."""
         api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list")
@@ -296,15 +303,14 @@ class TestOAuth2ErrorHandling:
         # Mock flow lookup to return empty results
         mock_response(flows_api, "flows_instances_list", variant="empty")
 
-        result = run_oauth2(
-            authorization_flow="nonexistent-flow",
-            expected_code=1
-        )
+        result = run_oauth2(authorization_flow="nonexistent-flow", expected_code=1)
 
         assert result["failed"] is True
         assert "not found" in result["msg"].lower()
 
-    def test_fails_when_multiple_providers_with_same_name(self, run_oauth2, providers_sdk, mock_response):
+    def test_fails_when_multiple_providers_with_same_name(
+        self, run_oauth2, providers_sdk, mock_response
+    ):
         """Fails gracefully when multiple providers have the same name."""
         api, flows_api, _ = providers_sdk
         # Mock list to return multiple providers
@@ -325,7 +331,7 @@ class TestOAuth2CheckMode:
         """In check mode, creation is simulated without making changes."""
         api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list", variant="empty")
-        
+
         # Mock flow lookups
         for _ in range(2):
             flow = mock_response(flows_api, "flows_instances_list")
@@ -341,7 +347,9 @@ class TestOAuth2CheckMode:
         # and we should report what would change
         assert result.get("check_mode") is True or result["changed"] is True
 
-    def test_check_mode_update_does_not_modify(self, run_oauth2, providers_sdk, oauth2_providers, mock_response):
+    def test_check_mode_update_does_not_modify(
+        self, run_oauth2, providers_sdk, oauth2_providers, mock_response
+    ):
         """In check mode, updates are simulated without making changes."""
         api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list")

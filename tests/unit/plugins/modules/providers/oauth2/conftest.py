@@ -52,7 +52,7 @@ def run_oauth2(monkeypatch, capsys, providers_sdk):
             basic, "_ANSIBLE_ARGS", json.dumps({"ANSIBLE_MODULE_ARGS": args}).encode()
         )
         monkeypatch.setattr(basic, "_ANSIBLE_PROFILE", "legacy")
-        
+
         # Ansible exits after writing JSON; check the exit code and parse its result.
         with pytest.raises(SystemExit) as termination:
             oauth2.main()
@@ -85,17 +85,17 @@ def flows(providers_sdk, mock_response):
     auth_flow = mock_response(flows_api, "flows_instances_list")
     auth_flow.results[0].slug = "default-authorization-flow"
     auth_flow.results[0].pk = UUID(AUTHORIZATION_FLOW_UUID)
-    
+
     # Mock authentication flow
     authn_flow = mock_response(flows_api, "flows_instances_list")
     authn_flow.results[0].slug = "default-authentication-flow"
     authn_flow.results[0].pk = UUID(AUTHENTICATION_FLOW_UUID)
-    
+
     # Mock invalidation flow
     invalid_flow = mock_response(flows_api, "flows_instances_list")
     invalid_flow.results[0].slug = "default-invalidation-flow"
     invalid_flow.results[0].pk = UUID(INVALIDATION_FLOW_UUID)
-    
+
     return {
         "authorization": auth_flow,
         "authentication": authn_flow,

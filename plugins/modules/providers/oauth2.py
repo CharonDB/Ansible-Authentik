@@ -86,21 +86,20 @@ class AuthentikOAuth2ProviderModule(AuthentikBaseModule):
 
         return response.results[0]
 
-
     def create_resource(self):
         # Validate required fields for creation
         if not self.params["authorization_flow"]:
             self.fail("authorization_flow is required when creating an OAuth2 provider")
         if not self.params["invalidation_flow"]:
             self.fail("invalidation_flow is required when creating an OAuth2 provider")
-        
+
         kwargs = {
             "name": self.params["name"],
             "authorization_flow": self._resolve_flow_slug(self.params["authorization_flow"]),
             "invalidation_flow": self._resolve_flow_slug(self.params["invalidation_flow"]),
             "redirect_uris": self._build_redirect_uris() or [],
         }
-        
+
         # Only add optional parameters if they have values
         optional_params = {
             "client_id": self.params["client_id"],
@@ -122,17 +121,15 @@ class AuthentikOAuth2ProviderModule(AuthentikBaseModule):
             "jwt_federation_sources": self._ensure_uuid_list(self.params["jwt_federation_sources"]),
             "jwt_federation_providers": self.params["jwt_federation_providers"],
         }
-        
+
         # Filter out None values
         for key, value in optional_params.items():
             if value is not None:
                 kwargs[key] = value
-        
+
         request = OAuth2ProviderRequest(**kwargs)
 
-        return self.client.providers.providers_oauth2_create(
-            o_auth2_provider_request=request
-        )
+        return self.client.providers.providers_oauth2_create(o_auth2_provider_request=request)
 
     def update_resource(self, current, changes):
         # Process changes to resolve flow slugs and build redirect URIs
@@ -144,10 +141,10 @@ class AuthentikOAuth2ProviderModule(AuthentikBaseModule):
                 processed_changes[key] = self._build_redirect_uris_from_params(value)
             else:
                 processed_changes[key] = value
-        
+
         # Filter out None values
         processed_changes = {k: v for k, v in processed_changes.items() if v is not None}
-        
+
         request = PatchedOAuth2ProviderRequest(**processed_changes)
 
         return self.client.providers.providers_oauth2_partial_update(
@@ -164,20 +161,26 @@ class AuthentikOAuth2ProviderModule(AuthentikBaseModule):
             if val is None:
                 return None
             if isinstance(val, (list, tuple)):
-                return [str(v) if hasattr(v, '__str__') else v for v in val]
-            return str(val) if hasattr(val, '__str__') else val
-        
+                return [str(v) if hasattr(v, "__str__") else v for v in val]
+            return str(val) if hasattr(val, "__str__") else val
+
         # Extract just the URLs from redirect_uris for comparison
         redirect_uris_list = self.params["redirect_uris"] or []
-        
+
         return {
             "name": self.params["name"],
             "client_id": self.params["client_id"],
             "client_secret": self.params["client_secret"],
             "client_type": self.params["client_type"],
-            "authorization_flow": convert_to_string(self._resolve_flow_slug(self.params["authorization_flow"])),
-            "authentication_flow": convert_to_string(self._resolve_flow_slug(self.params["authentication_flow"])),
-            "invalidation_flow": convert_to_string(self._resolve_flow_slug(self.params["invalidation_flow"])),
+            "authorization_flow": convert_to_string(
+                self._resolve_flow_slug(self.params["authorization_flow"])
+            ),
+            "authentication_flow": convert_to_string(
+                self._resolve_flow_slug(self.params["authentication_flow"])
+            ),
+            "invalidation_flow": convert_to_string(
+                self._resolve_flow_slug(self.params["invalidation_flow"])
+            ),
             "redirect_uris": redirect_uris_list if redirect_uris_list else None,
             "logout_uri": self.params["logout_uri"],
             "logout_method": self.params["logout_method"],
@@ -190,8 +193,16 @@ class AuthentikOAuth2ProviderModule(AuthentikBaseModule):
             "include_claims_in_id_token": self.params["include_claims_in_id_token"],
             "signing_key": convert_to_string(self._ensure_uuid(self.params["signing_key"])),
             "encryption_key": convert_to_string(self._ensure_uuid(self.params["encryption_key"])),
-            "property_mappings": [str(v) for v in self._ensure_uuid_list(self.params["property_mappings"])] if self._ensure_uuid_list(self.params["property_mappings"]) else None,
-            "jwt_federation_sources": [str(v) for v in self._ensure_uuid_list(self.params["jwt_federation_sources"])] if self._ensure_uuid_list(self.params["jwt_federation_sources"]) else None,
+            "property_mappings": [
+                str(v) for v in self._ensure_uuid_list(self.params["property_mappings"])
+            ]
+            if self._ensure_uuid_list(self.params["property_mappings"])
+            else None,
+            "jwt_federation_sources": [
+                str(v) for v in self._ensure_uuid_list(self.params["jwt_federation_sources"])
+            ]
+            if self._ensure_uuid_list(self.params["jwt_federation_sources"])
+            else None,
             "jwt_federation_providers": self.params["jwt_federation_providers"],
         }
 
@@ -206,22 +217,22 @@ class AuthentikOAuth2ProviderModule(AuthentikBaseModule):
                 continue
 
             current_value = current_dict.get(key)
-            
+
             # Special handling for redirect_uris: compare URLs only
             if key == "redirect_uris":
                 current_urls = []
                 if current_value:
                     # Extract URLs from dicts returned by API
-                    current_urls = [uri.get("url") if isinstance(uri, dict) else uri for uri in current_value]
-                
+                    current_urls = [
+                        uri.get("url") if isinstance(uri, dict) else uri for uri in current_value
+                    ]
+
                 if current_urls != value:
                     changes[key] = value
             elif current_value != value:
                 changes[key] = value
 
         return changes
-
-
 
     def _build_redirect_uris(self):
         """Build RedirectURIRequest objects from string URIs."""
@@ -234,21 +245,21 @@ class AuthentikOAuth2ProviderModule(AuthentikBaseModule):
 
         if not uris:
             return None
-        
+
         return [RedirectURIRequest(url=uri, matching_mode=MatchingModeEnum.STRICT) for uri in uris]
 
     def _resolve_flow_slug(self, slug):
-        """Resolve a flow slug to its UUID. Returns None if slug is None. 
+        """Resolve a flow slug to its UUID. Returns None if slug is None.
         If slug is already a UUID, return it as-is."""
         import uuid as uuid_module
-        
+
         if slug is None:
             return None
-        
+
         # If it's already a UUID, return it as-is
         if isinstance(slug, uuid_module.UUID):
             return slug
-        
+
         # If it's a UUID string, convert and return it
         if isinstance(slug, str):
             try:
@@ -257,20 +268,21 @@ class AuthentikOAuth2ProviderModule(AuthentikBaseModule):
             except ValueError:
                 # If it's not a UUID, treat it as a slug and look it up
                 pass
-        
+
         # Look up by slug
         try:
             response = self.client.flows.flows_instances_list(slug=slug)
         except Exception as e:
             self.fail(f"Error looking up flow with slug '{slug}': {str(e)}")
-        
+
         if len(response.results) == 0:
-            self.fail(f"Flow with slug '{slug}' not found. Please verify the flow exists in your Authentik instance.")
-        
+            self.fail(
+                f"Flow with slug '{slug}' not found. Please verify the flow exists in your Authentik instance."
+            )
+
         if len(response.results) > 1:
             self.fail(f"Multiple flows found with slug '{slug}'")
-        
-        
+
         return response.results[0].pk
 
     def _ensure_uuid(self, value):
@@ -288,4 +300,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

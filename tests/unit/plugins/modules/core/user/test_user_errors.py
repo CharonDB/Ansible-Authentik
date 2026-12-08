@@ -25,7 +25,7 @@ USERNAME = "alice"
 )
 def test_lookup_api_errors(run_user, sdk, mock_error, status, reason):
     """Report lookup API errors and close the client.
-    
+
     Note: 404 is handled specially by the base module as "resource not found"
     rather than an error, so it's not included in this test.
     """
@@ -120,7 +120,7 @@ def test_transport_errors(run_user, sdk, error):
 
 def test_lookup_404_treated_as_not_found(run_user, sdk, mock_response, mock_error):
     """404 on lookup is treated as "resource not found", not an error.
-    
+
     Since state=present by default, the module proceeds to create the user.
     """
     ## Create mock SDK and responses
@@ -155,6 +155,7 @@ def test_authentik_client_error(run_user, monkeypatch):
         )
     except ImportError:
         import sys
+
         authentik_client = sys.modules.get("plugins.module_utils.authentik_client")
 
     monkeypatch.setattr(authentik_client, "AuthentikClient", side_effect=error)
@@ -165,4 +166,3 @@ def test_authentik_client_error(run_user, monkeypatch):
     ## Verify the result returned by Ansible
     assert result["msg"] == str(error)
     assert "user" not in result
-

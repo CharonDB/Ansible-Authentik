@@ -1,4 +1,5 @@
 """Tests for OAuth2 provider module with signing and encryption keys."""
+
 from uuid import UUID
 
 import pytest
@@ -15,12 +16,14 @@ ENCRYPTION_KEY_UUID = "00000000-0000-4000-8000-000000000011"
 class TestOAuth2SigningAndEncryption:
     """Test signing key and encryption key handling."""
 
-    def test_set_signing_key_by_uuid(self, run_oauth2, providers_sdk, oauth2_providers, mock_response):
+    def test_set_signing_key_by_uuid(
+        self, run_oauth2, providers_sdk, oauth2_providers, mock_response
+    ):
         """Set signing key using UUID."""
         api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list")
         current = oauth2_providers.results[0]
-        
+
         updated = mock_response(api, "providers_oauth2_partial_update")
         updated.name = current.name
         updated.pk = current.pk
@@ -35,12 +38,14 @@ class TestOAuth2SigningAndEncryption:
 
         assert result["changed"] is True
 
-    def test_set_encryption_key_by_uuid(self, run_oauth2, providers_sdk, oauth2_providers, mock_response):
+    def test_set_encryption_key_by_uuid(
+        self, run_oauth2, providers_sdk, oauth2_providers, mock_response
+    ):
         """Set encryption key using UUID."""
         api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list")
         current = oauth2_providers.results[0]
-        
+
         updated = mock_response(api, "providers_oauth2_partial_update")
         updated.name = current.name
         updated.pk = current.pk
@@ -55,12 +60,14 @@ class TestOAuth2SigningAndEncryption:
 
         assert result["changed"] is True
 
-    def test_set_both_signing_and_encryption_keys(self, run_oauth2, providers_sdk, oauth2_providers, mock_response):
+    def test_set_both_signing_and_encryption_keys(
+        self, run_oauth2, providers_sdk, oauth2_providers, mock_response
+    ):
         """Set both signing and encryption keys."""
         api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list")
         current = oauth2_providers.results[0]
-        
+
         updated = mock_response(api, "providers_oauth2_partial_update")
         updated.name = current.name
         updated.pk = current.pk
@@ -81,12 +88,14 @@ class TestOAuth2SigningAndEncryption:
 class TestOAuth2PropertyMappings:
     """Test property mappings handling."""
 
-    def test_set_single_property_mapping(self, run_oauth2, providers_sdk, oauth2_providers, mock_response):
+    def test_set_single_property_mapping(
+        self, run_oauth2, providers_sdk, oauth2_providers, mock_response
+    ):
         """Set a single property mapping by UUID."""
         api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list")
         current = oauth2_providers.results[0]
-        
+
         mapping_uuid = "00000000-0000-4000-8000-000000000020"
         updated = mock_response(api, "providers_oauth2_partial_update")
         updated.name = current.name
@@ -102,12 +111,14 @@ class TestOAuth2PropertyMappings:
 
         assert result["changed"] is True
 
-    def test_set_multiple_property_mappings(self, run_oauth2, providers_sdk, oauth2_providers, mock_response):
+    def test_set_multiple_property_mappings(
+        self, run_oauth2, providers_sdk, oauth2_providers, mock_response
+    ):
         """Set multiple property mappings."""
         api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list")
         current = oauth2_providers.results[0]
-        
+
         mapping_uuids = [
             "00000000-0000-4000-8000-000000000020",
             "00000000-0000-4000-8000-000000000021",
@@ -127,12 +138,14 @@ class TestOAuth2PropertyMappings:
 
         assert result["changed"] is True
 
-    def test_clear_property_mappings(self, run_oauth2, providers_sdk, oauth2_providers, mock_response):
+    def test_clear_property_mappings(
+        self, run_oauth2, providers_sdk, oauth2_providers, mock_response
+    ):
         """Clear property mappings by passing empty list - no-op if already empty."""
         api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list")
         # Note: The fixture already has property_mappings=[], so passing [] is a no-op
-        
+
         result = run_oauth2(
             property_mappings=[],
         )
@@ -144,12 +157,14 @@ class TestOAuth2PropertyMappings:
 class TestOAuth2JWTFederation:
     """Test JWT federation settings."""
 
-    def test_set_jwt_federation_sources(self, run_oauth2, providers_sdk, oauth2_providers, mock_response):
+    def test_set_jwt_federation_sources(
+        self, run_oauth2, providers_sdk, oauth2_providers, mock_response
+    ):
         """Set JWT federation sources."""
         api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list")
         current = oauth2_providers.results[0]
-        
+
         source_uuids = [
             "00000000-0000-4000-8000-000000000030",
             "00000000-0000-4000-8000-000000000031",
@@ -168,12 +183,14 @@ class TestOAuth2JWTFederation:
 
         assert result["changed"] is True
 
-    def test_set_jwt_federation_providers(self, run_oauth2, providers_sdk, oauth2_providers, mock_response):
+    def test_set_jwt_federation_providers(
+        self, run_oauth2, providers_sdk, oauth2_providers, mock_response
+    ):
         """Set JWT federation providers by ID."""
         api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list")
         current = oauth2_providers.results[0]
-        
+
         provider_ids = [1, 2, 3]
         updated = mock_response(api, "providers_oauth2_partial_update")
         updated.name = current.name
@@ -189,18 +206,20 @@ class TestOAuth2JWTFederation:
 
         assert result["changed"] is True
 
-    def test_set_both_jwt_federation_sources_and_providers(self, run_oauth2, providers_sdk, oauth2_providers, mock_response):
+    def test_set_both_jwt_federation_sources_and_providers(
+        self, run_oauth2, providers_sdk, oauth2_providers, mock_response
+    ):
         """Set both JWT federation sources and providers."""
         api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list")
         current = oauth2_providers.results[0]
-        
+
         source_uuids = [
             "00000000-0000-4000-8000-000000000030",
             "00000000-0000-4000-8000-000000000031",
         ]
         provider_ids = [1, 2]
-        
+
         updated = mock_response(api, "providers_oauth2_partial_update")
         updated.name = current.name
         updated.pk = current.pk
@@ -221,12 +240,14 @@ class TestOAuth2JWTFederation:
 class TestOAuth2IDTokenClaims:
     """Test ID token claims configuration."""
 
-    def test_include_claims_in_id_token_true(self, run_oauth2, providers_sdk, oauth2_providers, mock_response):
+    def test_include_claims_in_id_token_true(
+        self, run_oauth2, providers_sdk, oauth2_providers, mock_response
+    ):
         """Enable including claims in ID token."""
         api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list")
         current = oauth2_providers.results[0]
-        
+
         updated = mock_response(api, "providers_oauth2_partial_update")
         updated.name = current.name
         updated.pk = current.pk
@@ -241,12 +262,14 @@ class TestOAuth2IDTokenClaims:
 
         assert result["changed"] is True
 
-    def test_include_claims_in_id_token_false(self, run_oauth2, providers_sdk, oauth2_providers, mock_response):
+    def test_include_claims_in_id_token_false(
+        self, run_oauth2, providers_sdk, oauth2_providers, mock_response
+    ):
         """Disable including claims in ID token."""
         api, flows_api, _ = providers_sdk
         mock_response(api, "providers_oauth2_list")
         # Note: The fixture already has include_claims_in_id_token=False, so passing False is a no-op
-        
+
         result = run_oauth2(
             include_claims_in_id_token=False,
         )

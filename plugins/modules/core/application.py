@@ -40,15 +40,10 @@ class AuthentikApplicationModule(AuthentikBaseModule):
     RESOURCE_NAME = "application"
 
     def __init__(self):
-        super().__init__(
-            argument_spec=MODULE_ARGS,
-            supports_check_mode=True
-        )
+        super().__init__(argument_spec=MODULE_ARGS, supports_check_mode=True)
 
     def get_resource(self):
-        response = self.client.core.core_applications_retrieve(
-            slug=self.params["slug"]
-        )
+        response = self.client.core.core_applications_retrieve(slug=self.params["slug"])
 
         if response is None:
             return None
@@ -60,34 +55,36 @@ class AuthentikApplicationModule(AuthentikBaseModule):
             "slug": self.params["slug"],
             "name": self.params["name"],
         }
-        
+
         if self.params["provider"]:
             kwargs["provider"] = self._resolve_provider_name(self.params["provider"])
-        
+
         if self.params["backchannel_providers"]:
-            kwargs["backchannel_providers"] = self._resolve_provider_names(self.params["backchannel_providers"])
-        
+            kwargs["backchannel_providers"] = self._resolve_provider_names(
+                self.params["backchannel_providers"]
+            )
+
         if self.params["open_in_new_tab"] is not None:
             kwargs["open_in_new_tab"] = self.params["open_in_new_tab"]
-        
+
         if self.params["meta_launch_url"]:
             kwargs["meta_launch_url"] = self.params["meta_launch_url"]
-        
+
         if self.params["meta_icon"]:
             kwargs["meta_icon"] = self.params["meta_icon"]
-        
+
         if self.params["meta_description"]:
             kwargs["meta_description"] = self.params["meta_description"]
-        
+
         if self.params["meta_publisher"]:
             kwargs["meta_publisher"] = self.params["meta_publisher"]
-        
+
         if self.params["policy_engine_mode"]:
             kwargs["policy_engine_mode"] = self.params["policy_engine_mode"]
-        
+
         if self.params["group"]:
             kwargs["group"] = self.params["group"]
-        
+
         request = ApplicationRequest(**kwargs)
         return self.client.core.core_applications_create(application_request=request)
 
@@ -101,7 +98,7 @@ class AuthentikApplicationModule(AuthentikBaseModule):
                 processed_changes[key] = self._resolve_provider_names(value)
             elif value is not None:
                 processed_changes[key] = value
-        
+
         request = PatchedApplicationRequest(**processed_changes)
 
         return self.client.core.core_applications_partial_update(
@@ -116,8 +113,14 @@ class AuthentikApplicationModule(AuthentikBaseModule):
         return {
             "slug": self.params["slug"],
             "name": self.params["name"],
-            "provider": self._resolve_provider_name(self.params["provider"]) if self.params["provider"] else None,
-            "backchannel_providers": [str(p) for p in self._resolve_provider_names(self.params["backchannel_providers"])] if self.params["backchannel_providers"] else None,
+            "provider": self._resolve_provider_name(self.params["provider"])
+            if self.params["provider"]
+            else None,
+            "backchannel_providers": [
+                str(p) for p in self._resolve_provider_names(self.params["backchannel_providers"])
+            ]
+            if self.params["backchannel_providers"]
+            else None,
             "open_in_new_tab": self.params["open_in_new_tab"],
             "meta_launch_url": self.params["meta_launch_url"],
             "meta_icon": self.params["meta_icon"],
@@ -130,42 +133,42 @@ class AuthentikApplicationModule(AuthentikBaseModule):
     def _resolve_provider_name(self, provider_name):
         """Resolve a provider name to its ID. Returns None if provider_name is None."""
         import uuid as uuid_module
-        
+
         if provider_name is None:
             return None
-        
+
         # Try to parse as integer first
         try:
             return int(provider_name)
         except (ValueError, TypeError):
             pass
-        
+
         # Try to parse as UUID
         if isinstance(provider_name, uuid_module.UUID):
             return provider_name
-        
+
         if isinstance(provider_name, str):
             try:
                 return uuid_module.UUID(provider_name)
             except ValueError:
                 pass
-        
+
         # Look up by name
         response = self.client.providers.providers_oauth2_list(name=provider_name)
-        
+
         if len(response.results) == 0:
             self.fail(f"OAuth2 provider with name '{provider_name}' not found")
-        
+
         if len(response.results) > 1:
             self.fail(f"Multiple OAuth2 providers found with name '{provider_name}'")
-        
+
         return response.results[0].pk
 
     def _resolve_provider_names(self, provider_names):
         """Resolve a list of provider names to their IDs."""
         if not provider_names:
             return None
-        
+
         return [self._resolve_provider_name(name) for name in provider_names]
 
     def diff(self, current):
