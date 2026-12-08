@@ -92,7 +92,17 @@ class AuthentikApplicationModule(AuthentikBaseModule):
         return self.client.core.core_applications_create(application_request=request)
 
     def update_resource(self, current, changes):
-        request = PatchedApplicationRequest(**changes)
+        # Process changes to resolve provider names
+        processed_changes = {}
+        for key, value in changes.items():
+            if key == "provider" and value:
+                processed_changes[key] = self._resolve_provider_name(value)
+            elif key == "backchannel_providers" and value:
+                processed_changes[key] = self._resolve_provider_names(value)
+            elif value is not None:
+                processed_changes[key] = value
+        
+        request = PatchedApplicationRequest(**processed_changes)
 
         return self.client.core.core_applications_partial_update(
             slug=current.slug,
