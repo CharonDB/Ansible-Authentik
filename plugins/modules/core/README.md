@@ -6,9 +6,9 @@ Manage core Authentik resources including users, groups, and applications.
 
 | Module | Description | Status |
 |--------|-------------|--------|
-| `user` | Manage Authentik user objects | ✅ Production Ready |
-| `group` | Manage Authentik group objects | 🔄 WIP |
-| `application` | Manage Authentik application objects | 🧪 Unit Tested |
+| `user` | Manage Authentik user objects | 🧪 Unit tested |
+| `group` | Manage Authentik group objects | 🔗 Integration Tested |
+| `application` | Manage Authentik application objects | 🔗 Integration Tested |
 
 ## Module Status Legend
 
