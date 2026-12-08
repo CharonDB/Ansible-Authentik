@@ -1,0 +1,81 @@
+DOCUMENTATION:
+  module: application
+  short_description: Manage applications in Authentik
+  description:
+    - Create, update and delete Authentik applications identified by slug.
+  version_added: "2026.2.3"
+  author:
+    - Charon De Beukelaer (@charondb)
+  requirements:
+    - authentik_client
+  notes:
+    - Check mode is supported.
+    - Omitted optional fields are left unchanged on existing applications.
+    - Null values do not clear fields, including the provider.
+  extends_documentation_fragment:
+    - charondb.authentik.base.PROVIDER
+  options:
+    slug:
+      description: Unique application slug used for lookup and API operations.
+      type: str
+      required: true
+    name:
+      description: Display name. Required when creating an application.
+      type: str
+    provider:
+      description: Provider integer ID.
+      type: int
+    backchannel_providers:
+      description: Backchannel provider integer IDs.
+      type: list
+      elements: int
+    open_in_new_tab:
+      description: Whether to open the launch URL in a new tab.
+      type: bool
+    meta_launch_url:
+      description: Application launch URL.
+      type: str
+    meta_icon:
+      description: Application icon.
+      type: str
+    meta_description:
+      description: Application description.
+      type: str
+    meta_publisher:
+      description: Application publisher.
+      type: str
+    policy_engine_mode:
+      description: How application policies are evaluated.
+      type: str
+      choices: [any, all]
+    group:
+      description: Display group for the application.
+      type: str
+    state:
+      description: Whether the application should exist.
+      type: str
+      choices: [present, absent]
+      default: present
+
+EXAMPLES: |
+  - name: Ensure an application is present
+    charondb.authentik.core.application:
+      slug: example
+      name: Example application
+      provider: 1
+      state: present
+
+  - name: Ensure an application is absent
+    charondb.authentik.core.application:
+      slug: example
+      state: absent
+
+RETURN:
+  application:
+    description: The application object returned by the Authentik API.
+    type: dict
+    returned: when state is present and the application already exists or was created
+  changed:
+    description: Whether any change was made.
+    type: bool
+    returned: always
