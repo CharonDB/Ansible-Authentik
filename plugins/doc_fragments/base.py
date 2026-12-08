@@ -17,7 +17,7 @@ class ModuleDocFragment:
                 - API token used to authenticate against the Authentik API.
                 - Falls back to the E(AUTHENTIK_API_TOKEN) environment variable.
             type: str
-            required: false
+            required: true
         verify_ssl:
             description:
                 - Whether to verify the Authentik server's SSL certificate.
