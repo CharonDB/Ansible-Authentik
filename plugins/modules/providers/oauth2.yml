@@ -156,9 +156,6 @@ DOCUMENTATION:
     - For sensitive fields like C(client_secret), use Ansible vault or environment variables.
     - Check mode is supported.
 
-  requirements:
-    - authentik-client >= 2024.1
-
 EXAMPLES: |
   - name: Create a confidential OAuth2 provider
     charondb.authentik.providers.oauth2:
