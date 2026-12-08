@@ -12,13 +12,16 @@ USERNAME = "alice"
     [
         (401, "Unauthorized"),
         (403, "Forbidden"),
-        (404, "Not Found"),
         (429, "Too Many Requests"),
         (500, "Internal Server Error"),
     ],
 )
 def test_lookup_api_errors(run_user, sdk, mock_error, status, reason):
-    """Report lookup API errors and close the client."""
+    """Report lookup API errors and close the client.
+    
+    Note: 404 is handled specially by the base module as "resource not found"
+    rather than an error, so it's not included in this test.
+    """
     ## Create mock SDK and responses
     api, client_class = sdk
     error = mock_error(api, "core_users_list", status=status, reason=reason)
@@ -106,3 +109,30 @@ def test_transport_errors(run_user, sdk, error):
     assert result["msg"] == f"Unexpected error: {error}"
     assert api.mock_calls == [call.core_users_list(username=USERNAME)]
     client_class.return_value.close.assert_called_once_with()
+
+
+def test_lookup_404_treated_as_not_found(run_user, sdk, mock_response, mock_error):
+    """404 on lookup is treated as "resource not found", not an error.
+    
+    Since state=present by default, the module proceeds to create the user.
+    """
+    ## Create mock SDK and responses
+    api, client_class = sdk
+    # Simulate 404 from lookup
+    error = mock_error(api, "core_users_list", status=404, reason="Not Found")
+    # Mock the create response since lookup returned 404
+    mock_response(api, "core_users_create")
+
+    ## Run the module with the prepared arguments and capture the result
+    result = run_user(expected_code=0)
+
+    ## Verify the result indicates creation
+    assert result["changed"] is True
+    assert "user" in result
+    assert api.mock_calls[0] == call.core_users_list(username=USERNAME)
+    # Second call should be create, not an error
+    assert any(call_obj[0] == "core_users_create" for call_obj in api.mock_calls)
+
+    ## Verify the authentik client call
+    client_class.return_value.close.assert_called_once_with()
+
