@@ -81,7 +81,7 @@ def test_mutation_api_errors(
     assert "user" not in result
     assert api.mock_calls == [call.core_users_list(username=USERNAME), mutation]
 
-    ## Verify the authentik client call    
+    ## Verify the authentik client call
     client_class.return_value.close.assert_called_once_with()
 
 
@@ -95,7 +95,7 @@ def test_mutation_api_errors(
 )
 def test_transport_errors(run_user, sdk, error):
     """Report connection and timeout errors and close the client."""
-    ## Create mock SDK and responses    
+    ## Create mock SDK and responses
     api, client_class = sdk
     api.core_users_list.side_effect = error
 

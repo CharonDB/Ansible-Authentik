@@ -111,6 +111,7 @@ def test_run_closes_client_and_sanitizes_error_traceback(monkeypatch):
 
 def test_client_construction_error_traceback_does_not_include_token(monkeypatch):
     """Exclude the API token from client construction error tracebacks."""
+
     def failing_client(**kwargs):
         raise RuntimeError(f"cannot connect with {kwargs['token']}")
 
