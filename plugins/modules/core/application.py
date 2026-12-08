@@ -168,6 +168,27 @@ class AuthentikApplicationModule(AuthentikBaseModule):
         
         return [self._resolve_provider_name(name) for name in provider_names]
 
+    def diff(self, current):
+        """Return only the desired fields that differ from the current resource."""
+        desired = self.desired_state()
+        current_dict = self.serialize(current) or {}
+
+        changes = {}
+        for key, value in desired.items():
+            if value is None:
+                continue
+
+            current_value = current_dict.get(key)
+
+            if current_value != value:
+                changes[key] = value
+
+        return changes
+
+    def _ensure_uuid_list(self, values):
+        """Wrapper for UUID list conversion from module_utils."""
+        return ensure_uuid_list(values)
+
 
 def main():
     AuthentikApplicationModule()
