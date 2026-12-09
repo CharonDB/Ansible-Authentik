@@ -1,0 +1,93 @@
+---
+- name: Test Authentik tenant settings
+  vars:
+    admin_settings_url: "{{ lookup('ansible.builtin.env', 'AUTHENTIK_SERVER_URL', default=authentik_server_url) }}"
+    admin_settings_token: "{{ lookup('ansible.builtin.env', 'AUTHENTIK_API_TOKEN', default=authentik_api_token) }}"
+    admin_settings_api_url: "{{ (admin_settings_url | trim | regex_replace('/+$', '') | regex_replace('/api/v3$', '')) ~ '/api/v3/admin/settings/' }}"
+  module_defaults:
+    charondb.authentik.admin.settings:
+      server_url: "{{ admin_settings_url }}"
+      api_token: "{{ admin_settings_token }}"
+  block:
+    - name: Read original settings
+      charondb.authentik.admin.settings:
+      register: admin_settings_original
+
+    - name: Verify that reading settings reports no change
+      ansible.builtin.assert:
+        that:
+          - not admin_settings_original.changed
+          - admin_settings_original.settings.reputation_upper_limit is integer
+          - admin_settings_original.settings.flags is mapping
+
+    - name: Exercise partial settings updates
+      vars:
+        admin_settings_new_limit: "{{ (admin_settings_original.settings.reputation_upper_limit == 0) | ternary(1, 0) }}"
+        admin_settings_new_flag: "{{ not (admin_settings_original.settings.flags.flows_refresh_others | default(false)) }}"
+        admin_settings_expected_flags: "{{ admin_settings_original.settings.flags | combine({'flows_refresh_others': admin_settings_new_flag | bool}) }}"
+      block:
+        - name: Preview settings update
+          charondb.authentik.admin.settings:
+            reputation_upper_limit: "{{ admin_settings_new_limit }}"
+            flags:
+              flows_refresh_others: "{{ admin_settings_new_flag }}"
+          check_mode: true
+          register: admin_settings_preview
+
+        - name: Read settings after preview
+          charondb.authentik.admin.settings:
+          register: admin_settings_after_preview
+
+        - name: Verify the preview reports a change without applying it
+          ansible.builtin.assert:
+            that:
+              - admin_settings_preview.changed
+              - admin_settings_preview.settings == admin_settings_original.settings
+              - admin_settings_after_preview.settings == admin_settings_original.settings
+
+        - name: Apply a scalar setting and one feature flag
+          charondb.authentik.admin.settings:
+            reputation_upper_limit: "{{ admin_settings_new_limit }}"
+            flags:
+              flows_refresh_others: "{{ admin_settings_new_flag }}"
+          register: admin_settings_updated
+
+        - name: Apply the same settings a second time
+          charondb.authentik.admin.settings:
+            reputation_upper_limit: "{{ admin_settings_new_limit }}"
+            flags:
+              flows_refresh_others: "{{ admin_settings_new_flag }}"
+          register: admin_settings_repeated
+
+        - name: Verify the desired settings persisted and other settings were preserved
+          ansible.builtin.assert:
+            that:
+              - admin_settings_updated.changed
+              - not admin_settings_repeated.changed
+              - admin_settings_repeated.settings == admin_settings_updated.settings
+              - >-
+                admin_settings_repeated.settings == (admin_settings_original.settings |
+                combine({'reputation_upper_limit': admin_settings_new_limit | int, 'flags': admin_settings_expected_flags}))
+
+      always:
+        - name: Restore original settings
+          ansible.builtin.uri:
+            url: "{{ admin_settings_api_url }}"
+            method: PATCH
+            headers:
+              Authorization: "Bearer {{ admin_settings_token }}"
+            body_format: json
+            body:
+              reputation_upper_limit: "{{ admin_settings_original.settings.reputation_upper_limit }}"
+              flags: "{{ admin_settings_original.settings.flags }}"
+          no_log: true
+          when: admin_settings_updated is defined
+
+        - name: Read restored settings
+          charondb.authentik.admin.settings:
+          register: admin_settings_restored
+
+        - name: Verify original settings were restored
+          ansible.builtin.assert:
+            that:
+              - admin_settings_restored.settings == admin_settings_original.settings
