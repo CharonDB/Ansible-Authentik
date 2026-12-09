@@ -1,0 +1,56 @@
+DOCUMENTATION:
+  module: file
+  short_description: Manage files in Authentik media storage
+  description:
+    - Upload missing files and remove existing files in Authentik media storage.
+    - File presence is matched by exact storage name. An existing file is kept regardless of the contents of O(src).
+  version_added: "2026.2.3"
+  author:
+    - Charon De Beukelaer (@charondb)
+  requirements:
+    - authentik_client
+  notes:
+    - Check mode is supported.
+    - Listing requires the view media files permission. Uploading and deleting require the manage media files permission.
+    - Deleting a file leaves references to it in place.
+  extends_documentation_fragment:
+    - charondb.authentik.base.PROVIDER
+  options:
+    name:
+      description: Exact storage name, including any relative directory and the file extension.
+      type: str
+      required: true
+    src:
+      description: Path to the file on the host executing this module. Required when uploading a missing file.
+      type: path
+    usage:
+      description: Storage usage for the file.
+      type: str
+      choices: [media]
+      default: media
+    state:
+      description: Whether the file should be present or absent.
+      type: str
+      choices: [present, absent]
+      default: present
+
+EXAMPLES: |
+
+  - name: Upload a logo from the controller
+    charondb.authentik.admin.file:
+      server_url: https://authentik.example.com
+      name: branding/company-logo.svg
+      src: "{{ playbook_dir }}/files/company-logo.svg"
+    delegate_to: localhost
+
+  - name: Remove an old logo
+    charondb.authentik.admin.file:
+      server_url: https://authentik.example.com
+      name: branding/old-logo.svg
+      state: absent
+
+RETURN:
+  file:
+    description: Metadata returned by Authentik, including the storage name, MIME type and URL.
+    type: dict
+    returned: when the file is present and Authentik returns metadata for it

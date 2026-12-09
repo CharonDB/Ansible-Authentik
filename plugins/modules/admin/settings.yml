@@ -1,0 +1,93 @@
+DOCUMENTATION:
+  module: settings
+  short_description: Manage Authentik system settings
+  description:
+    - Read and update the system settings for the Authentik tenant addressed by the server URL.
+    - Only settings supplied to the module are managed.
+  version_added: "2026.2.3"
+  author:
+    - Charon De Beukelaer (@charondb)
+  requirements:
+    - authentik_client
+  notes:
+    - Check mode is supported.
+    - Reading requires the view system settings permission. Updating requires the edit system settings permission.
+  extends_documentation_fragment:
+    - charondb.authentik.base.PROVIDER
+  options:
+    avatars:
+      description: Controls how Authentik displays user avatars.
+      type: str
+    default_user_change_name:
+      description: Allows users to change their name.
+      type: bool
+    default_user_change_email:
+      description: Allows users to change their email address.
+      type: bool
+    default_user_change_username:
+      description: Allows users to change their username.
+      type: bool
+    event_retention:
+      description: Duration to retain events, for example C(days=30).
+      type: str
+    reputation_lower_limit:
+      description: Minimum reputation score, which must be zero or negative.
+      type: int
+    reputation_upper_limit:
+      description: Maximum reputation score, which must be zero or positive.
+      type: int
+    footer_links:
+      description: Footer link definitions. Supply an empty list to clear them.
+      type: list
+      elements: dict
+    gdpr_compliance:
+      description: Deletes events caused by a user when that user is deleted.
+      type: bool
+    impersonation:
+      description: Enables user impersonation.
+      type: bool
+    impersonation_require_reason:
+      description: Requires administrators to give a reason when impersonating a user.
+      type: bool
+    default_token_duration:
+      description: Default token lifetime, for example C(hours=2).
+      type: str
+    default_token_length:
+      description: Default token length.
+      type: int
+    pagination_default_page_size:
+      description: Default page size for API requests that omit a page size.
+      type: int
+    pagination_max_page_size:
+      description: Maximum page size for API requests.
+      type: int
+    flags:
+      description: Feature flags to manage.
+      type: dict
+      suboptions:
+        enterprise_audit_include_expanded_diff:
+          description: Includes expanded diffs in enterprise audit logs.
+          type: bool
+        policies_buffered_access_view:
+          description: Enables buffered policy access tracking.
+          type: bool
+        flows_continuous_login:
+          description: Restarts authentication in other open tabs after a successful login.
+          type: bool
+        flows_refresh_others:
+          description: Refreshes other open tabs after a successful login.
+          type: bool
+
+EXAMPLES: |
+
+  - name: Configure event retention and impersonation
+    charondb.authentik.admin.settings:
+      server_url: https://authentik.example.com
+      event_retention: days=30
+      impersonation_require_reason: true
+
+RETURN:
+  settings:
+    description: Settings returned by Authentik. In check mode this is the current configuration.
+    type: dict
+    returned: success
