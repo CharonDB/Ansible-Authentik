@@ -7,7 +7,7 @@ Ansible collection for automating the configuration and operational tasks of [Au
 >
 > Contributions are welcome, especially tests that expand coverage for existing modules.
 
-## Project motivation
+ ## Project motivation
 
 I originally started this collection to make it easier to provision lab environments. After setting up single sign-on (SSO) for my self-hosted services at home, I also wanted a way to rebuild my Authentik configuration as part of disaster recovery. Since I use Ansible to manage service configuration, Authentik was one of the services I wanted to provision the same way.
 
