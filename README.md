@@ -2,6 +2,11 @@
 
 Ansible collection for automating the configuration and operational tasks of [Authentik](https://goauthentik.io) using the Authentik Python client.
 
+> [!WARNING]
+> **This collection is not yet ready for production use.** Unit tests are still under active development. Treat the collection as pre-production until every module has adequate unit test coverage, including modules that already pass integration tests.
+>
+> Contributions are welcome, especially tests that expand coverage for existing modules.
+
 ## Requirements
 
 - Python 3.10+
