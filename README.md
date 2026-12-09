@@ -64,6 +64,7 @@ Modules are organized by domain. See the domain-specific README for detailed mod
 
 | Domain | Description | Modules |
 |--------|-------------|---------|
+| **[Admin](plugins/modules/admin/README.md)** | Tenant settings and media files | `settings`, `file` |
 | **[Core](plugins/modules/core/README.md)** | Users, groups, applications | `user`, `group`, `application` |
 | **[Providers](plugins/modules/providers/README.md)** | OAuth2 and other auth providers | `oauth2` |
 | **[Flows](plugins/modules/flows/README.md)** | Flow management | (None yet) |
