@@ -26,7 +26,6 @@ except ImportError:
     PatchedOAuth2ProviderRequest = None
 
 
-
 MODULE_ARGS = {
     "name": {"type": "str", "required": True},
     "client_id": {"type": "str", "required": False},
