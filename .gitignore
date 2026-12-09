@@ -3,6 +3,7 @@
 .github/skills/*
 .agents
 .env
+.ansible
 
 # Local dev stack runtime data (compose bind mounts)
 /dev/
