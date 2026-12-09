@@ -17,3 +17,31 @@ tags:
   - access management
   - automation
   - ansible
+
+# Excluded from the built collection artifact (ansible-galaxy collection build).
+# Local state, secrets and caches must never ship; tests and internal docs
+# belong to the source tree, not to an installed collection.
+build_ignore:
+  - .env            # local dev-stack credentials
+  - .env.example
+  - .venv           # local virtualenv (~164 MB)
+  - .agents         # agent tooling state
+  - .ansible        # local ansible runtime state
+  - .pytest_cache
+  - .ruff_cache
+  - .vscode
+  - .github         # CI config; also holds gitignored local skills
+  - dev             # local dev-stack runtime data (certs, bind mounts)
+  - vendor          # authentik submodule checkout
+  - docs            # internal project docs (workflow, contracts, roadmap)
+  - tests           # unit/integration suites run from the source tree
+  - compose.yml                # dev-stack compose definition
+  - conftest.py                # pytest root config (tests/ already excluded)
+  - requirements-dev.txt       # dev/test dependency pins
+  - .gitmodules                # dangling submodule ref (vendor/ already excluded)
+  - .gitignore                 # repo plumbing
+  - Makefile                   # dev task runner
+  - pyproject.toml             # ruff/pytest/coverage config
+  - execution-environment.yml  # EE build recipe (consumers don't need it)
+  - requirements.yml           # empty galaxy-deps file (EE-only)
+  - "*AGENTS.md"               # internal agent docs, any depth (root + plugins/*)
