@@ -1,0 +1,47 @@
+{
+  "pagination": {
+    "next": 2.0,
+    "previous": 0.0,
+    "count": 1.0,
+    "current": 1.0,
+    "total_pages": 1.0,
+    "start_index": 1.0,
+    "end_index": 1.0
+  },
+  "results": [
+    {
+      "pk": 99,
+      "name": "test-oauth2",
+      "authorization_flow": "00000000-0000-4000-8000-000000000001",
+      "authentication_flow": null,
+      "invalidation_flow": "00000000-0000-4000-8000-000000000003",
+      "client_id": "test-client-id",
+      "client_secret": "test-secret",
+      "client_type": "confidential",
+      "access_code_validity": "minutes=10",
+      "access_token_validity": "hours=1",
+      "refresh_token_validity": "days=1",
+      "refresh_token_threshold": "minutes=5",
+      "sub_mode": "user_username",
+      "issuer_mode": "per_provider",
+      "redirect_uris": [],
+      "logout_uri": null,
+      "logout_method": "backchannel",
+      "include_claims_in_id_token": false,
+      "signing_key": null,
+      "encryption_key": null,
+      "property_mappings": [],
+      "jwt_federation_sources": [],
+      "jwt_federation_providers": [],
+      "component": "ak-provider-oauth2",
+      "assigned_application_slug": null,
+      "assigned_application_name": null,
+      "assigned_backchannel_application_slug": null,
+      "assigned_backchannel_application_name": null,
+      "verbose_name": "OAuth2 Provider",
+      "verbose_name_plural": "OAuth2 Providers",
+      "meta_model_name": "oauth2provider"
+    }
+  ],
+  "autocomplete": {}
+}

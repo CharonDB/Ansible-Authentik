@@ -1,0 +1,9 @@
+---
+- name: Cleanup any test OAuth2 providers
+  charondb.authentik.providers.oauth2:
+    name: "{{ item }}"
+    state: absent
+  loop:
+    - "Test OAuth2 Provider"
+    - "OAuth2 Provider with URIs"
+  ignore_errors: true

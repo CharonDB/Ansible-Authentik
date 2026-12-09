@@ -1,8 +1,15 @@
-from unittest.mock import call
+from unittest.mock import call, Mock
 
 import pytest
 from authentik_client import PatchedUserRequest, UserRequest
 from urllib3.exceptions import NewConnectionError, ReadTimeoutError
+
+try:
+    from ansible_collections.charondb.authentik.plugins.module_utils.authentik_client import (
+        AuthentikClientError,
+    )
+except ImportError:
+    from plugins.module_utils.authentik_client import AuthentikClientError
 
 USERNAME = "alice"
 
@@ -12,13 +19,16 @@ USERNAME = "alice"
     [
         (401, "Unauthorized"),
         (403, "Forbidden"),
-        (404, "Not Found"),
         (429, "Too Many Requests"),
         (500, "Internal Server Error"),
     ],
 )
 def test_lookup_api_errors(run_user, sdk, mock_error, status, reason):
-    """Report lookup API errors and close the client."""
+    """Report lookup API errors and close the client.
+
+    Note: 404 is handled specially by the base module as "resource not found"
+    rather than an error, so it's not included in this test.
+    """
     ## Create mock SDK and responses
     api, client_class = sdk
     error = mock_error(api, "core_users_list", status=status, reason=reason)
@@ -106,3 +116,48 @@ def test_transport_errors(run_user, sdk, error):
     assert result["msg"] == f"Unexpected error: {error}"
     assert api.mock_calls == [call.core_users_list(username=USERNAME)]
     client_class.return_value.close.assert_called_once_with()
+
+
+def test_lookup_404_treated_as_not_found(run_user, sdk, mock_response, mock_error):
+    """404 on lookup is treated as "resource not found", not an error.
+
+    Since state=present by default, the module proceeds to create the user.
+    """
+    ## Create mock SDK and responses
+    api, client_class = sdk
+    # Simulate 404 from lookup
+    error = mock_error(api, "core_users_list", status=404, reason="Not Found")
+    # Mock the create response since lookup returned 404
+    mock_response(api, "core_users_create")
+
+    ## Run the module with the prepared arguments and capture the result
+    result = run_user(expected_code=0)
+
+    ## Verify the result indicates creation
+    assert result["changed"] is True
+    assert "user" in result
+    assert api.mock_calls[0] == call.core_users_list(username=USERNAME)
+    # Second call should be create, not an error
+    assert any(call_obj[0] == "core_users_create" for call_obj in api.mock_calls)
+
+    ## Verify the authentik client call
+    client_class.return_value.close.assert_called_once_with()
+
+
+def test_authentik_client_error(run_user, monkeypatch):
+    """Report AuthentikClientError from client initialization."""
+    ## Mock the client to raise AuthentikClientError
+    error = AuthentikClientError("Failed to initialize client")
+
+    # We need to patch it at the location where it's used (in authentik_base_module)
+    from plugins.module_utils import authentik_base_module
+
+    mock_client_class = Mock(side_effect=error)
+    monkeypatch.setattr(authentik_base_module, "AuthentikClient", mock_client_class)
+
+    ## Run the module with the prepared arguments and capture the result
+    result = run_user(expected_code=1)
+
+    ## Verify the result returned by Ansible
+    assert result["msg"] == str(error)
+    assert "user" not in result

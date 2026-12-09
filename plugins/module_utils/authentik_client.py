@@ -38,7 +38,7 @@ class AuthentikClient:
         if not token:
             raise AuthentikClientConfigurationError("Authentik token must be provided.")
 
-        self.host = host
+        self.host = self._normalize_host(host)
         self.verify_ssl = verify_ssl
 
         self.configuration = authentik_client.Configuration(

@@ -51,13 +51,13 @@ def test_builds_configuration_from_host_and_token(fake_authentik_client_sdk):
     )
 
     fake_authentik_client_sdk.Configuration.assert_called_once_with(
-        host="https://authentik.example.com",
+        host="https://authentik.example.com/api/v3",
         access_token="secret",
     )
     configuration = fake_authentik_client_sdk.Configuration.return_value
     assert configuration.verify_ssl is False
     fake_authentik_client_sdk.ApiClient.assert_called_once_with(configuration)
-    assert client.host == "https://authentik.example.com"
+    assert client.host == "https://authentik.example.com/api/v3"
 
 
 def test_core_api_is_a_cached_property(fake_authentik_client_sdk):

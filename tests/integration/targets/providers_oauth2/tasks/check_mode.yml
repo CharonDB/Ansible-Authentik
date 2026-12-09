@@ -1,0 +1,27 @@
+---
+- name: Run module in check mode
+  charondb.authentik.providers.oauth2:
+    name: "Test OAuth2 Provider"
+    client_type: "public"
+    authorization_flow: "default-provider-authorization-implicit-consent"
+    invalidation_flow: "default-invalidation-flow"
+    state: present
+  check_mode: true
+  register: oauth2_provider_check_mode
+
+- name: Verify check mode shows change but doesn't apply it
+  ansible.builtin.assert:
+    that:
+      - oauth2_provider_check_mode.changed
+      - oauth2_provider_check_mode.provider.client_type == "confidential"  # Not changed in check mode
+
+- name: Verify provider wasn't actually changed
+  charondb.authentik.providers.oauth2:
+    name: "Test OAuth2 Provider"
+    state: present
+  register: oauth2_provider_verify_check_mode
+
+- name: Verify provider still has original client_type
+  ansible.builtin.assert:
+    that:
+      - oauth2_provider_verify_check_mode.provider.client_type == "confidential"

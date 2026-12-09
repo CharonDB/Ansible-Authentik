@@ -6,3 +6,5 @@ action_groups:
     - core.application
     - core.group
     - core.user
+  providers:
+    - providers.oauth2

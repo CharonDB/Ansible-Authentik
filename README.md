@@ -58,21 +58,25 @@ Use `module_defaults` to set the connection parameters once for all modules in t
 
 Connection parameters (`server_url`, `api_token`, `verify_ssl`) can all be set this way and will apply to every module in the `core` action group automatically.
 
-## Modules
+## Module Domains
 
-| Module | Description | Status
-|---|---|---|
-| `core.user` | Manage Authentik user objects | Usable |
-| `core.group` | Manage Authentik group objects | WIP |
-| `core.application` | Manage Authentik application objects | Planned |
+Modules are organized by domain. See the domain-specific README for detailed module information and status:
 
-### Lookup modules
+| Domain | Description | Modules |
+|--------|-------------|---------|
+| **[Core](plugins/modules/core/README.md)** | Users, groups, applications | `user`, `group`, `application` |
+| **[Providers](plugins/modules/providers/README.md)** | OAuth2 and other auth providers | `oauth2` |
+| **[Flows](plugins/modules/flows/README.md)** | Flow management | (None yet) |
 
-| Module | Description | Status
-|---|---|---|
-| `core.users` | Manage Authentik user objects | Usable |
-| `core.group` | Manage Authentik group objects | WIP |
-| `core.application` | Manage Authentik application objects | Planned |
+Each domain has its own module status tracking. See the individual domain READMEs for complete module lists and implementation status.
+
+## Lookup Modules
+
+| Module | Description | Status |
+|--------|-------------|--------|
+| `core.users` | Look up Authentik user objects | ✅ Usable |
+| `core.groups` | Look up Authentik group objects | 🔄 WIP |
+| `core.applications` | Look up Authentik application objects | 📋 Planned |
 
 
 ## Development
