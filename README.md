@@ -2,6 +2,15 @@
 
 Ansible collection for automating the configuration and operational tasks of [Authentik](https://goauthentik.io) using the Authentik Python client.
 
+> [!WARNING]
+> **This collection is not yet ready for production use.** Unit tests are still under active development. Treat the collection as pre-production until every module has adequate unit test coverage, including modules that already pass integration tests.
+>
+> Contributions are welcome, especially tests that expand coverage for existing modules.
+
+## Project motivation
+
+I originally started this collection to make it easier to provision lab environments. After setting up single sign-on (SSO) for my self-hosted services at home, I also wanted a way to rebuild my Authentik configuration as part of disaster recovery. Since I use Ansible to manage service configuration, Authentik was one of the services I wanted to provision the same way.
+
 ## Requirements
 
 - Python 3.10+
@@ -64,6 +73,7 @@ Modules are organized by domain. See the domain-specific README for detailed mod
 
 | Domain | Description | Modules |
 |--------|-------------|---------|
+| **[Admin](plugins/modules/admin/README.md)** | Tenant settings and media files | `settings`, `file` |
 | **[Core](plugins/modules/core/README.md)** | Users, groups, applications | `user`, `group`, `application` |
 | **[Providers](plugins/modules/providers/README.md)** | OAuth2 and other auth providers | `oauth2` |
 | **[Flows](plugins/modules/flows/README.md)** | Flow management | (None yet) |

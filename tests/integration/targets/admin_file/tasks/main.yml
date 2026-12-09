@@ -1,0 +1,98 @@
+---
+- name: Test Authentik media file lifecycle
+  module_defaults:
+    charondb.authentik.admin.file:
+      server_url: "{{ lookup('ansible.builtin.env', 'AUTHENTIK_SERVER_URL', default=authentik_server_url) }}"
+      api_token: "{{ lookup('ansible.builtin.env', 'AUTHENTIK_API_TOKEN', default=authentik_api_token) }}"
+  block:
+    - name: Allocate a unique fixture path
+      ansible.builtin.tempfile:
+        prefix: authentik-admin-file-
+        suffix: .svg
+      register: admin_file_fixture
+
+    - name: Exercise upload and removal
+      vars:
+        admin_file_name: "{{ admin_file_fixture.path | basename }}"
+      block:
+        - name: Copy upload fixture to the module host
+          ansible.builtin.copy:
+            src: logo.svg
+            dest: "{{ admin_file_fixture.path }}"
+            mode: "0600"
+
+        - name: Preview uploading the file
+          charondb.authentik.admin.file:
+            name: "{{ admin_file_name }}"
+            src: "{{ admin_file_fixture.path }}"
+          check_mode: true
+          register: admin_file_preview_upload
+
+        - name: Confirm the preview left the file absent
+          charondb.authentik.admin.file:
+            name: "{{ admin_file_name }}"
+            state: absent
+          check_mode: true
+          register: admin_file_after_preview_upload
+
+        - name: Upload the file
+          charondb.authentik.admin.file:
+            name: "{{ admin_file_name }}"
+            src: "{{ admin_file_fixture.path }}"
+          register: admin_file_uploaded
+
+        - name: Ensure the same file is present a second time
+          charondb.authentik.admin.file:
+            name: "{{ admin_file_name }}"
+          register: admin_file_repeated
+
+        - name: Verify upload behavior and returned metadata
+          ansible.builtin.assert:
+            that:
+              - admin_file_preview_upload.changed
+              - not admin_file_after_preview_upload.changed
+              - admin_file_uploaded.changed
+              - admin_file_uploaded.file.name == admin_file_name
+              - admin_file_uploaded.file.mime_type == 'image/svg+xml'
+              - admin_file_uploaded.file.url | length > 0
+              - not admin_file_repeated.changed
+              - admin_file_repeated.file.name == admin_file_name
+
+        - name: Preview deleting the file
+          charondb.authentik.admin.file:
+            name: "{{ admin_file_name }}"
+            state: absent
+          check_mode: true
+          register: admin_file_preview_delete
+
+        - name: Delete the file
+          charondb.authentik.admin.file:
+            name: "{{ admin_file_name }}"
+            state: absent
+          register: admin_file_deleted
+
+        - name: Ensure the same file is absent a second time
+          charondb.authentik.admin.file:
+            name: "{{ admin_file_name }}"
+            state: absent
+          register: admin_file_absent
+
+        - name: Verify deletion and idempotence
+          ansible.builtin.assert:
+            that:
+              - admin_file_preview_delete.changed
+              - admin_file_deleted.changed
+              - not admin_file_absent.changed
+
+      always:
+        - name: Clean up the remote file and local fixture
+          block:
+            - name: Ensure the uploaded file is absent
+              charondb.authentik.admin.file:
+                name: "{{ admin_file_name }}"
+                state: absent
+          always:
+            - name: Remove the local upload fixture
+              ansible.builtin.file:
+                path: "{{ admin_file_fixture.path }}"
+                state: absent
