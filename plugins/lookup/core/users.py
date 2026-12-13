@@ -129,12 +129,12 @@ options:
 EXAMPLES = """
 - name: Get all users
   ansible.builtin.debug:
-    msg: "{{ lookup('charondb.authentik.users', server_url=authentik_url, api_token=authentik_token) }}"
+    msg: "{{ lookup('charondb.authentik.core.users', server_url=authentik_url, api_token=authentik_token) }}"
 
 - name: Get active internal users
   ansible.builtin.debug:
     msg: >-
-      {{ lookup('charondb.authentik.users',
+      {{ lookup('charondb.authentik.core.users',
            server_url=authentik_url,
            api_token=authentik_token,
            is_active=true,
@@ -143,7 +143,7 @@ EXAMPLES = """
 - name: Search for a user by username
   ansible.builtin.debug:
     msg: >-
-      {{ lookup('charondb.authentik.users',
+      {{ lookup('charondb.authentik.core.users',
            server_url=authentik_url,
            api_token=authentik_token,
            username='jdoe') }}
@@ -151,7 +151,7 @@ EXAMPLES = """
 - name: Get users in a group by name or UUID
   ansible.builtin.debug:
     msg: >-
-      {{ lookup('charondb.authentik.users',
+      {{ lookup('charondb.authentik.core.users',
            server_url=authentik_url,
            api_token=authentik_token,
            groups=['authentik Admins']) }}
