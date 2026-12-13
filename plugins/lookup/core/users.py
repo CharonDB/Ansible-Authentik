@@ -9,7 +9,7 @@ short_description: Lookup users from Authentik
 description:
     - Returns a list of users from Authentik matching the given query parameters.
     - Wraps the GET /api/v3/core/users/ endpoint.
-version_added: "2024.12.3"
+version_added: "0.1.0"
 requirements:
     - authentik_client
 options:
