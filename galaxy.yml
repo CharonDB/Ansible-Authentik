@@ -25,6 +25,7 @@ build_ignore:
   - .env            # local dev-stack credentials
   - .env.example
   - .venv           # local virtualenv (~164 MB)
+  - dist            # collection build output; never ship
   - .agents         # agent tooling state
   - .ansible        # local ansible runtime state
   - .pytest_cache
