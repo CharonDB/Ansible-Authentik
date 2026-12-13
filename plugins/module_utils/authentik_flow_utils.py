@@ -6,7 +6,7 @@ def _resolve_flow_slug(self, slug):
     try:
         response = self.client.flows.flows_instances_list(slug=slug)
     except Exception as e:
-        self.fail(f"Error looking up flow with slug '{slug}': {str(e)}")
+        self.fail(f"Error looking up flow with slug '{slug}': {e!s}")
 
     if len(response.results) == 0:
         self.fail(
