@@ -5,16 +5,14 @@ version: 0.1.0
 readme: README.md
 authors:
   - Charon De Beukelaer (@charondb)
-description: >- 
+description: >-
   Ansible collection that automates the configuration and operational tasks for Authentik
   using the Authentik Python 3 client.
-license: 
-  - GPLv3
 license_file: LICENSE
 tags:
   - authentik
-  - identity management
-  - access management
+  - identity_management
+  - access_management
   - automation
   - ansible
   - collection
@@ -31,6 +29,8 @@ build_ignore:
   - .venv                       # local virtualenv (~164 MB)
   - dist                        # collection build output; never ship
   - .agents                     # agent tooling state
+  - .codex                      # local Codex state
+  - .aws                        # local AWS configuration
   - .ansible                    # local ansible runtime state
   - .pytest_cache
   - .ruff_cache
@@ -40,6 +40,7 @@ build_ignore:
   - vendor                      # authentik submodule checkout
   - docs                        # internal project docs (workflow, contracts, roadmap)
   - tests                       # unit/integration suites run from the source tree
+  - playbooks/test              # development playbooks depend on source-tree tests
   - compose.yml                 # dev-stack compose definition
   - conftest.py                 # pytest root config (tests/ already excluded)
   - requirements-dev.txt        # dev/test dependency pins
