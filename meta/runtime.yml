@@ -2,6 +2,9 @@
 requires_ansible: ">=2.15"
 
 action_groups:
+  admin:
+    - admin.file
+    - admin.settings
   core:
     - core.application
     - core.group
