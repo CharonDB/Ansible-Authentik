@@ -4,7 +4,7 @@ DOCUMENTATION:
   description:
     - Upload missing files and remove existing files in Authentik media storage.
     - File presence is matched by exact storage name. An existing file is kept regardless of the contents of O(src).
-  version_added: "2026.2.3"
+  version_added: "0.1.0"
   author:
     - Charon De Beukelaer (@charondb)
   requirements:

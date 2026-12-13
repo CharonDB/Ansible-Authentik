@@ -12,7 +12,7 @@
     - name: Show matching users
       ansible.builtin.debug:
         msg: >-
-          {{ lookup('charondb.authentik.users',
+          {{ lookup('charondb.authentik.core.users',
                     server_url=authentik_server_url,
                     api_token=authentik_api_token,
                     username=authentik_username) }}

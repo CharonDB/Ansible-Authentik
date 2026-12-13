@@ -7,18 +7,20 @@ Ansible collection for automating the configuration and operational tasks of [Au
 >
 > Contributions are welcome, especially tests that expand coverage for existing modules.
 
- ## Project motivation
+See the [changelog](changelog.md) for release notes.
+
+## Project motivation
 
 I originally started this collection to make it easier to provision lab environments. After setting up single sign-on (SSO) for my self-hosted services at home, I also wanted a way to rebuild my Authentik configuration as part of disaster recovery. Since I use Ansible to manage service configuration, Authentik was one of the services I wanted to provision the same way.
 
 ## Requirements
 
 - Python 3.10+
-- `ansible-core` >= 2.15
-- `authentik-client` Python package
+- `ansible-core` >= 2.15 (release smoke checks use 2.20.5)
+- `authentik-client` 2026.2.3
 
 ```bash
-pip install authentik-client
+python -m pip install authentik-client==2026.2.3
 ```
 
 ## Installation
@@ -41,7 +43,7 @@ Example playbooks live in [playbooks/examples](playbooks/examples). After settin
 `AUTHENTIK_SERVER_URL` and `AUTHENTIK_API_TOKEN`, look up a user with:
 
 ```bash
-ansible-playbook -i localhost, playbooks/examples/lookup_users.yml -e authentik_username=akadmin
+ansible-playbook -i localhost, charondb.authentik.examples.lookup_users -e authentik_username=akadmin
 ```
 
 Use `module_defaults` to set the connection parameters once for all modules in the collection, instead of repeating them on every task:
@@ -108,7 +110,7 @@ from `.env`. Point the collection at it:
 ```bash
 export AUTHENTIK_SERVER_URL="http://localhost:9000/api/v3"
 export AUTHENTIK_API_TOKEN="authentik-dev-api-token"   # AUTHENTIK_BOOTSTRAP_TOKEN from .env
-ansible-playbook playbooks/main.yml
+ansible-playbook -i localhost, playbooks/main.yml -e "authentik_server_url=$AUTHENTIK_SERVER_URL"
 ```
 
 `make dev-down` stops it (data kept); `make dev-reset` destroys it and all data.
