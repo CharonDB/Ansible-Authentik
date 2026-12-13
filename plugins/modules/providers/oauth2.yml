@@ -3,7 +3,7 @@ DOCUMENTATION:
   short_description: Manage Authentik OAuth2 providers
   description:
     - Create, update, and delete OAuth2/OIDC providers in Authentik.
-  version_added: "2026.2.3"
+  version_added: "0.1.0"
   author:
     - CharonDB
   requirements:

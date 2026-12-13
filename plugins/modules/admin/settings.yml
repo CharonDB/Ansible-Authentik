@@ -4,7 +4,7 @@ DOCUMENTATION:
   description:
     - Read and update the system settings for the Authentik tenant addressed by the server URL.
     - Only settings supplied to the module are managed.
-  version_added: "2026.2.3"
+  version_added: "0.1.0"
   author:
     - Charon De Beukelaer (@charondb)
   requirements:

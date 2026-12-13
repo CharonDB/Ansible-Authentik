@@ -3,7 +3,7 @@ DOCUMENTATION:
   short_description: Manage users in Authentik
   description:
     - Create, update and delete users in Authentik.
-  version_added: "2026.2.3"
+  version_added: "0.1.0"
   author:
     - Charon De Beukelaer (@charondb)
   requirements:
