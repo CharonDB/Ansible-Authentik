@@ -17,6 +17,10 @@ tags:
   - access management
   - automation
   - ansible
+  - collection
+
+repository: "https://github.com/CharonDB/Ansible-Authentik"
+issues: "https://github.com/CharonDB/Ansible-Authentik/issues"
 
 # Excluded from the built collection artifact (ansible-galaxy collection build).
 # Local state, secrets and caches must never ship; tests and internal docs
