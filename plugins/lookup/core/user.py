@@ -208,9 +208,7 @@ class AuthentikUserLookupModule(AuthentikLookupModule):
         groups = self.get_option("groups")
         if groups:
             resolved = resolve_group_references(self.client.core, groups)
-            query_kwargs["groups_by_pk"] = (
-                query_kwargs.get("groups_by_pk", []) + resolved
-            )
+            query_kwargs["groups_by_pk"] = query_kwargs.get("groups_by_pk", []) + resolved
 
         return self.client.core.core_users_list(**query_kwargs)
 
