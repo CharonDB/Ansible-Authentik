@@ -6,7 +6,7 @@ Lookup plugins for retrieving core Authentik resources.
 
 | Plugin | Description | Status |
 |--------|-------------|--------|
-| `users` | Look up Authentik user objects | ✅ Production Ready |
+| `user` | Look up Authentik user objects | ✅ Production Ready |
 
 ## Lookup Status Legend
 
@@ -26,7 +26,7 @@ Lookup plugins for retrieving core Authentik resources.
 
   tasks:
     - name: Find user by username
-      charondb.authentik.core.users:
+      charondb.authentik.core.user:
         server_url: "https://authentik.example.com"
         api_token: "{{ lookup('ansible.builtin.env', 'AUTHENTIK_API_TOKEN') }}"
         authentik_username: jdoe
