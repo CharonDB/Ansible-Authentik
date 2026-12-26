@@ -1,0 +1,11 @@
+DOCUMENTATION:
+  name: user
+  author:
+    - Charon De Beukelaer (@charondb)
+  short_description: Lookup groups from Authentik
+  description:
+    - Returns a list of groups from Authentik matching the given query parameters.
+    - Wraps the GET /api/v3/core/groups/ endpoint.
+  version_added: "0.1.0"
+  requirements:
+    - authentik_client
