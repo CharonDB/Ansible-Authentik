@@ -6,6 +6,7 @@ Lookup plugins for retrieving core Authentik resources.
 
 | Plugin | Description | Status |
 |--------|-------------|--------|
+| `group` | Look up groups by UUID or list matching groups across pages | 🔄 WIP |
 | `user` | Look up Authentik user objects | ✅ Production Ready |
 
 ## Lookup Status Legend
