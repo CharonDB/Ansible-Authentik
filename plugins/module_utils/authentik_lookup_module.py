@@ -146,3 +146,13 @@ class AuthentikLookupModule(LookupBase):
         if detail:
             return f"{prefix}: {detail}"
         return prefix
+
+    def get_query_params(self, params):
+        query_kwargs = {}
+
+        for param in params:
+            value = self.get_option(param)
+            if value is not None:
+                query_kwargs[param] = value
+
+        return query_kwargs
