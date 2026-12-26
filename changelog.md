@@ -22,4 +22,4 @@ while targeting the same Authentik server version.
 
 #### Lookup plugins
 
-The `charondb.authentik.core.users` lookup retrieves Authentik user objects.
+The `charondb.authentik.core.user` lookup retrieves Authentik user objects.

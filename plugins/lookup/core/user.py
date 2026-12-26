@@ -129,12 +129,12 @@ options:
 EXAMPLES = """
 - name: Get all users
   ansible.builtin.debug:
-    msg: "{{ lookup('charondb.authentik.core.users', server_url=authentik_url, api_token=authentik_token) }}"
+    msg: "{{ lookup('charondb.authentik.core.user', server_url=authentik_url, api_token=authentik_token) }}"
 
 - name: Get active internal users
   ansible.builtin.debug:
     msg: >-
-      {{ lookup('charondb.authentik.core.users',
+      {{ lookup('charondb.authentik.core.user',
            server_url=authentik_url,
            api_token=authentik_token,
            is_active=true,
@@ -143,7 +143,7 @@ EXAMPLES = """
 - name: Search for a user by username
   ansible.builtin.debug:
     msg: >-
-      {{ lookup('charondb.authentik.core.users',
+      {{ lookup('charondb.authentik.core.user',
            server_url=authentik_url,
            api_token=authentik_token,
            username='jdoe') }}
@@ -151,7 +151,7 @@ EXAMPLES = """
 - name: Get users in a group by name or UUID
   ansible.builtin.debug:
     msg: >-
-      {{ lookup('charondb.authentik.core.users',
+      {{ lookup('charondb.authentik.core.user',
            server_url=authentik_url,
            api_token=authentik_token,
            groups=['authentik Admins']) }}
@@ -201,23 +201,20 @@ _QUERY_PARAMS = [
 ]
 
 
-class AuthentikUsersLookupModule(AuthentikLookupModule):
+class AuthentikUserLookupModule(AuthentikLookupModule):
     def exec_lookup(self, terms):
-        query_kwargs = {}
-        for param in _QUERY_PARAMS:
-            value = self.get_option(param)
-            if value is not None:
-                if param in ("groups_by_name", "groups_by_pk"):
-                    value = [str(item) for item in value]
-                query_kwargs[param] = value
+        query_kwargs = self.get_query_params(_QUERY_PARAMS)
 
         groups = self.get_option("groups")
         if groups:
             resolved = resolve_group_references(self.client.core, groups)
-            query_kwargs["groups_by_pk"] = list(query_kwargs.get("groups_by_pk") or []) + resolved
+            query_kwargs["groups_by_pk"] = (
+                query_kwargs.get("groups_by_pk", []) + resolved
+            )
+
         return self.client.core.core_users_list(**query_kwargs)
 
 
 ## We want a reference to the lookup module class for Ansible
-class LookupModule(AuthentikUsersLookupModule):
+class LookupModule(AuthentikUserLookupModule):
     pass

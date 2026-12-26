@@ -18,7 +18,7 @@
 
     - name: Verify user was not actually created
       ansible.builtin.set_fact:
-        lookup_result: "{{ lookup('charondb.authentik.core.users', server_url=authentik_server_url, api_token=authentik_api_token, username='testuser_check_create') }}"
+        lookup_result: "{{ lookup('charondb.authentik.core.user', server_url=authentik_server_url, api_token=authentik_api_token, username='testuser_check_create') }}"
 
     - name: Assert user does not exist
       ansible.builtin.assert:
@@ -53,7 +53,7 @@
 
     - name: Verify user was not actually updated
       ansible.builtin.set_fact:
-        verify_not_updated: "{{ lookup('charondb.authentik.core.users', server_url=authentik_server_url, api_token=authentik_api_token, username='testuser_check_update') }}"
+        verify_not_updated: "{{ lookup('charondb.authentik.core.user', server_url=authentik_server_url, api_token=authentik_api_token, username='testuser_check_update') }}"
 
     - name: Assert user still has original values
       ansible.builtin.assert:
@@ -80,7 +80,7 @@
 
     - name: Verify user was not actually deleted
       ansible.builtin.set_fact:
-        verify_not_deleted: "{{ lookup('charondb.authentik.core.users', server_url=authentik_server_url, api_token=authentik_api_token, username='testuser_check_update') }}"
+        verify_not_deleted: "{{ lookup('charondb.authentik.core.user', server_url=authentik_server_url, api_token=authentik_api_token, username='testuser_check_update') }}"
 
     - name: Assert user still exists
       ansible.builtin.assert:
