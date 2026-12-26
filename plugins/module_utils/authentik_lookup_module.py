@@ -156,3 +156,19 @@ class AuthentikLookupModule(LookupBase):
                 query_kwargs[param] = value
 
         return query_kwargs
+
+    def fetch_pages(self, fetch, **params):
+        """Collect results unless the caller requested a single page."""
+        response = fetch(**params)
+        if "page" in params or not self.get_option("all_pages"):
+            return response
+
+        results = list(response.results)
+        page = 1
+        while next_page := response.pagination.next:
+            if next_page <= page:
+                raise AnsibleError("Authentik returned a non-advancing page number.")
+            page = next_page
+            response = fetch(page=page, **params)
+            results.extend(response.results)
+        return results
