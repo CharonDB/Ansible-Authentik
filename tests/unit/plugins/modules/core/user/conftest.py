@@ -76,6 +76,10 @@ def delete_method(sdk):
     return api.core_users_destroy
 
 @pytest.fixture
+def delete_parameters(users):
+    return {"id": users.results[0].pk}
+
+@pytest.fixture
 def persist_update(users, update_method):
     def apply_update(*, id, patched_user_request):
         changes = patched_user_request.model_dump(exclude_unset=True)
