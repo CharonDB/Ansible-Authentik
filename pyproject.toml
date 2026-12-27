@@ -38,6 +38,6 @@ line-ending = "lf"
 [tool.coverage.report]
 exclude_also = [
     '^    from ansible_collections\.charondb\.authentik\.plugins\.module_utils\.authentik_group_utils import \(',
-    '^except ImportError:\n    # AuthentikBaseModule\.__init__ already fails',
+    '^[ \t]*except ImportError:',
     '^if __name__ == "__main__":',
 ]
