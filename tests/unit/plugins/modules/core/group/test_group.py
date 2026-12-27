@@ -11,6 +11,7 @@ from tests.unit.mixin import (
     ResourceCreateMixin,
     ResourceDeleteMixin,
     ResourceErrorMixin,
+    ResourceListLookupMixin,
     ResourceUpdateMixin,
 )
 
@@ -25,6 +26,7 @@ class TestGroup(
     ResourceDeleteMixin,
     ResourceCheckModeMixin,
     ResourceErrorMixin,
+    ResourceListLookupMixin,
 ):
     LOOKUP_OPERATION: ClassVar[str] = "core_groups_list"
     CREATE_OPERATION: ClassVar[str] = "core_groups_create"

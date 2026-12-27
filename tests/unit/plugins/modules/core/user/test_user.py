@@ -11,6 +11,7 @@ from tests.unit.mixin import (
     ResourceCreateMixin,
     ResourceDeleteMixin,
     ResourceErrorMixin,
+    ResourceListLookupMixin,
     ResourceUpdateMixin,
 )
 
@@ -26,6 +27,7 @@ class TestUser(
     ResourceDeleteMixin,
     ResourceCheckModeMixin,
     ResourceErrorMixin,
+    ResourceListLookupMixin,
 ):
     LOOKUP_OPERATION: ClassVar[str] = "core_users_list"
     CREATE_OPERATION: ClassVar[str] = "core_users_create"
