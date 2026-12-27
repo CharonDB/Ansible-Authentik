@@ -35,7 +35,14 @@ def run_module(monkeypatch, capsys, sdk, module_main, required_parameters):
 
 
 @pytest.fixture
-def existing_resource(sdk, resource_listing, mock_response, update_operation):
+def resource_response(sdk, mock_response, lookup_operation):
+    """Prepare the SDK lookup response before module-specific customization."""
+    api, _ = sdk
+    return mock_response(api, lookup_operation)
+
+
+@pytest.fixture
+def existing_resource(sdk, resource_response, mock_response, update_operation):
     """Use the module's populated lookup response and prepare an update response."""
     api, _ = sdk
     mock_response(api, update_operation)

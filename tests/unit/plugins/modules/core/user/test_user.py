@@ -4,6 +4,7 @@ from uuid import UUID
 
 import pytest
 
+from plugins.modules.core import user
 from tests.unit.base import BaseModuleTests
 from tests.unit.mixin import (
     ModuleInitializationMixin,
@@ -29,6 +30,9 @@ class TestUser(
     ResourceErrorMixin,
     ResourceListLookupMixin,
 ):
+    MODULE = user
+    RESOURCE_KEY = "user"
+
     LOOKUP_OPERATION: ClassVar[str] = "core_users_list"
     CREATE_OPERATION: ClassVar[str] = "core_users_create"
     UPDATE_OPERATION: ClassVar[str] = "core_users_partial_update"
@@ -76,7 +80,7 @@ class TestUser(
     def test_unresolvable_group_stops_without_mutation(
         self,
         run_module,
-        resource_listing,
+        resource_response,
         mock_response,
         lookup_call,
         lookup_operation,

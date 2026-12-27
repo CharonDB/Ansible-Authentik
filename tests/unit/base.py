@@ -12,10 +12,17 @@ def _module_parameters(cls, name):
 
 
 class BaseModuleTests:
-
     @pytest.fixture(autouse=True)
     def setup_sdk(self, sdk):
         self.api, self.client_class = sdk
+
+    @pytest.fixture
+    def module_main(self):
+        return self.MODULE.main
+
+    @pytest.fixture
+    def resource_key(self):
+        return self.RESOURCE_KEY
 
     @pytest.fixture
     def lookup_operation(self):
@@ -38,16 +45,16 @@ class BaseModuleTests:
         return _module_parameters(type(self), "REQUIRED_PARAMETERS")
 
     @pytest.fixture
+    def create_parameters(self, required_parameters):
+        return required_parameters
+
+    @pytest.fixture
     def optional_parameters(self):
         return _module_parameters(type(self), "OPTIONAL_PARAMETERS")
 
     @pytest.fixture
     def update_parameters(self):
         return _module_parameters(type(self), "UPDATE_PARAMETERS")
-
-    @pytest.fixture
-    def create_parameters(self, required_parameters):
-        return required_parameters
 
     @pytest.fixture
     def matching_parameters(self):

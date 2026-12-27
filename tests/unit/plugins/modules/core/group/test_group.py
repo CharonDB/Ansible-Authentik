@@ -4,6 +4,7 @@ from uuid import UUID
 
 import pytest
 
+from plugins.modules.core import group
 from tests.unit.base import BaseModuleTests
 from tests.unit.mixin import (
     ModuleInitializationMixin,
@@ -28,6 +29,9 @@ class TestGroup(
     ResourceErrorMixin,
     ResourceListLookupMixin,
 ):
+    MODULE = group
+    RESOURCE_KEY = "group"
+
     LOOKUP_OPERATION: ClassVar[str] = "core_groups_list"
     CREATE_OPERATION: ClassVar[str] = "core_groups_create"
     UPDATE_OPERATION: ClassVar[str] = "core_groups_partial_update"
@@ -57,9 +61,11 @@ class TestGroup(
     @pytest.mark.parametrize("exists", [False, True], ids=["create", "update"])
     @pytest.mark.parametrize("matches", [0, 2], ids=["missing", "ambiguous"])
     def test_unresolvable_parent_stops_without_mutation(
-        self, run_module, resource_listing, load_response, lookup_call, matches, exists
+        self, run_module, resource_response, load_response, lookup_call, matches, exists
     ):
-        current = resource_listing if exists else load_response("core_groups_list", variant="empty")
+        current = (
+            resource_response if exists else load_response("core_groups_list", variant="empty")
+        )
         parents = load_response("core_groups_list", variant=None if matches else "empty")
         if matches:
             parents.results[0].name = "staff"
@@ -82,11 +88,11 @@ class TestGroup(
         self.client_class.return_value.close.assert_called_once_with()
 
     def test_matching_parent_name_is_idempotent(
-        self, run_module, resource_listing, load_response, lookup_call
+        self, run_module, resource_response, load_response, lookup_call
     ):
         parents = load_response("core_groups_list")
         parents.results[0].name = "staff"
-        self.api.core_groups_list.side_effect = [resource_listing, parents]
+        self.api.core_groups_list.side_effect = [resource_response, parents]
 
         result = run_module(parents=["staff"])
 
