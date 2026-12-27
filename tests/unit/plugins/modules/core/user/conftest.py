@@ -53,6 +53,17 @@ def users(sdk, mock_response, lookup_operation):
 
 
 @pytest.fixture
+def ambiguous_resource(users):
+    users.results.append(users.results[0].model_copy(update={"pk": 43}))
+    return users
+
+
+@pytest.fixture
+def ambiguous_resource_message():
+    return f"Multiple users found with username '{USERNAME}'"
+
+
+@pytest.fixture
 def existing_resource(sdk, users, mock_response, update_operation):
     api, _ = sdk
     mock_response(api, update_operation)
