@@ -35,7 +35,7 @@ def run_user(monkeypatch, capsys, sdk):
     return run
 
 @pytest.fixture
-def run_module(run_user, users):
+def run_module(run_user):
     return run_user
 
 
