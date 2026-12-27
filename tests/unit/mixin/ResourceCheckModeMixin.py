@@ -79,12 +79,55 @@ class ResourceCheckModeMixin:
         update_method.assert_not_called()
         delete_method.assert_not_called()
 
-    @pytest.mark.skip(reason="Pending implementation")
-    def test_check_mode_present_and_matches(self, run_module, existing_resource):
+    def test_check_mode_present_and_matches(
+        self,
+        run_module,
+        existing_resource,
+        required_parameters,
+        matching_parameters,
+        create_method,
+        update_method,
+        delete_method,
+    ):
         """Report no change or writes for a matching resource."""
-        ...
+        # Arrange
+        options = {
+            **required_parameters,
+            **matching_parameters,
+            "_ansible_check_mode": True,
+        }
 
-    @pytest.mark.skip(reason="Pending implementation")
-    def test_check_mode_absent_and_missing(self, run_module, missing_resource):
+        # Act
+        result = run_module(**options)
+
+        # Assert
+        assert result["changed"] is False
+        create_method.assert_not_called()
+        update_method.assert_not_called()
+        delete_method.assert_not_called()
+
+    def test_check_mode_absent_and_missing(
+        self,
+        run_module,
+        missing_resource,
+        required_parameters,
+        create_method,
+        update_method,
+        delete_method,
+    ):
         """Report no change or writes for an already absent resource."""
-        ...
+        # Arrange
+        options = {
+            **required_parameters,
+            "state": "absent",
+            "_ansible_check_mode": True,
+        }
+
+        # Act
+        result = run_module(**options)
+
+        # Assert
+        assert result["changed"] is False
+        create_method.assert_not_called()
+        update_method.assert_not_called()
+        delete_method.assert_not_called()
