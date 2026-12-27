@@ -40,11 +40,22 @@ class ModuleInitializationMixin:
         assert "server_url" in result["msg"]
         client_class.assert_not_called()
 
-
-    @pytest.mark.skip(reason="Pending implementation")
     def test_missing_api_token(self, run_module, sdk):
         """Report the missing token without making an API request."""
-        ...
+        # Arrange
+        api, client_class = sdk
+
+        # Act
+        result = run_module(api_token=None, expected_code=1)
+
+        # Assert
+        assert "Authentik token must be provided." in result["msg"]
+
+        ## The client should have been called once
+        client_class.assert_called_once()
+        assert client_class.call_args.kwargs["token"] is None\
+        ## However, the API should not have been called
+        assert api.mock_calls == []
 
     @pytest.mark.skip(reason="Pending implementation")
     def test_verify_ssl(self, run_module, sdk):
