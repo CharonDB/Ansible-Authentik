@@ -27,6 +27,11 @@ class TestUser(
     ResourceCheckModeMixin,
     ResourceErrorMixin,
 ):
+    LOOKUP_OPERATION: ClassVar[str] = "core_users_list"
+    CREATE_OPERATION: ClassVar[str] = "core_users_create"
+    UPDATE_OPERATION: ClassVar[str] = "core_users_partial_update"
+    DELETE_OPERATION: ClassVar[str] = "core_users_destroy"
+
     ## Required parameters: what must be provided (AKA: PK)?
     REQUIRED_PARAMETERS: ClassVar[dict] = {
         "username": USERNAME,
@@ -67,7 +72,14 @@ class TestUser(
     @pytest.mark.parametrize("matches", [0, 2], ids=["missing", "ambiguous"])
     @pytest.mark.parametrize("exists", [False, True], ids=["create", "update"])
     def test_unresolvable_group_stops_without_mutation(
-        self, run_module, users, mock_response, lookup_call, lookup_operation, matches, exists
+        self,
+        run_module,
+        resource_listing,
+        mock_response,
+        lookup_call,
+        lookup_operation,
+        matches,
+        exists,
     ):
         """Reject missing or ambiguous groups before creating or updating a user."""
         if not exists:
