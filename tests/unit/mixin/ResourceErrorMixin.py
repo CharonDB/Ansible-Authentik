@@ -148,3 +148,24 @@ class ResourceErrorMixin:
         self.client_class.assert_called_once()
         self.client_class.return_value.close.assert_not_called()
         assert self.api.mock_calls == []
+
+    def test_lookup_404_treated_as_not_found(
+        self,
+        run_module,
+        required_parameters,
+        mock_error,
+        missing_resource,
+        lookup_operation,
+        lookup_call,
+        create_call,
+        resource_key,
+    ):
+        """Create a resource when lookup reports it as missing."""
+        mock_error(self.api, lookup_operation, status=404, reason="Not Found")
+
+        result = run_module(**required_parameters)
+
+        assert result["changed"] is True
+        assert resource_key in result
+        assert self.api.mock_calls == [lookup_call, create_call]
+        self.client_class.return_value.close.assert_called_once_with()
