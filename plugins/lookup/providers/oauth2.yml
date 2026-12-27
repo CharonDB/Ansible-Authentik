@@ -1,0 +1,99 @@
+DOCUMENTATION:
+  name: oauth2
+  short_description: List OAuth2 providers or retrieve one by ID
+  description:
+    - Returns one API page of provider metadata without client secrets. An ID cannot be combined with list filters.
+  author:
+    - Charon De Beukelaer (@charondb)
+  options:
+    _terms:
+      description: One optional exact provider name.
+    server_url:
+      description: Authentik server URL.
+      type: str
+      required: true
+      env:
+        - name: AUTHENTIK_SERVER_URL
+      vars:
+        - name: authentik_server_url
+    api_token:
+      description: API token with permission to read the provider.
+      type: str
+      required: true
+      env:
+        - name: AUTHENTIK_API_TOKEN
+      vars:
+        - name: authentik_api_token
+    verify_ssl:
+      description: Verify the server TLS certificate.
+      type: bool
+      default: true
+      vars:
+        - name: authentik_verify_ssl
+    name:
+      description: Exact provider name. Mutually exclusive with a positional name or id.
+      type: str
+    id:
+      description: Provider primary key. Mutually exclusive with name.
+      type: int
+    access_code_validity:
+      description: Access code lifetime.
+      type: str
+    access_token_validity:
+      description: Access token lifetime.
+      type: str
+    application:
+      description: Application UUID.
+      type: str
+    authorization_flow:
+      description: Authorization flow UUID.
+      type: str
+    client_id:
+      description: OAuth2 client identifier.
+      type: str
+    client_type:
+      description: Client type, such as public or confidential.
+      type: str
+    include_claims_in_id_token:
+      description: Filter by whether claims are included in ID tokens.
+      type: bool
+    issuer_mode:
+      description: Issuer mode.
+      type: str
+    ordering:
+      description: API ordering expression.
+      type: str
+    page:
+      description: Page number, starting at one.
+      type: int
+    page_size:
+      description: Number of providers per API page.
+      type: int
+    property_mappings:
+      description: Property mapping UUIDs.
+      type: list
+      elements: str
+    refresh_token_validity:
+      description: Refresh token lifetime.
+      type: str
+    search:
+      description: Search text passed to Authentik.
+      type: str
+    signing_key:
+      description: Signing key UUID.
+      type: str
+    sub_mode:
+      description: Subject identifier mode.
+      type: str
+
+EXAMPLES: |
+  - name: List OAuth2 providers or retrieve one by ID
+    ansible.builtin.set_fact:
+      provider_result: "{{ lookup('charondb.authentik.providers.oauth2', name='Portal') }}"
+    no_log: true
+
+RETURN:
+  _raw:
+    description: Returns one API page of provider metadata without client secrets. An ID cannot be combined with list filters.
+    type: list
+    elements: dict
