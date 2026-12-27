@@ -70,6 +70,7 @@ class ResourceErrorMixin:
 
         if operation == "create":
             request.getfixturevalue("missing_resource")
+            options = request.getfixturevalue("create_parameters")
         else:
             request.getfixturevalue("existing_resource")
 
@@ -152,7 +153,7 @@ class ResourceErrorMixin:
     def test_lookup_404_treated_as_not_found(
         self,
         run_module,
-        required_parameters,
+        create_parameters,
         mock_error,
         missing_resource,
         lookup_operation,
@@ -163,7 +164,7 @@ class ResourceErrorMixin:
         """Create a resource when lookup reports it as missing."""
         mock_error(self.api, lookup_operation, status=404, reason="Not Found")
 
-        result = run_module(**required_parameters)
+        result = run_module(**create_parameters)
 
         assert result["changed"] is True
         assert resource_key in result

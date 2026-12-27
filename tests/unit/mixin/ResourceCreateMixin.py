@@ -1,5 +1,4 @@
 class ResourceCreateMixin:
-
     def _assert_create(self, run_module, create_method, options):
         # Act
         result = run_module(**options)
@@ -14,9 +13,11 @@ class ResourceCreateMixin:
         for key, value in options.items():
             assert payload[key] == value
 
-    def test_create_with_required_parameters(self, run_module, missing_resource, required_parameters, create_method):
-        """Create a resource only using it's required parameters."""
-        self._assert_create(run_module, create_method, required_parameters)
+    def test_create_with_required_parameters(
+        self, run_module, missing_resource, create_parameters, create_method
+    ):
+        """Create a resource using only required inputs."""
+        self._assert_create(run_module, create_method, create_parameters)
 
     def test_create_missing_required_parameter(self, run_module, required_parameters):
         """Reject creation when a required parameter is missing."""
@@ -37,12 +38,12 @@ class ResourceCreateMixin:
         self,
         run_module,
         missing_resource,
-        required_parameters,
+        create_parameters,
         optional_parameter,
         create_method,
     ):
         """Verify each optional input independently in the create request."""
-        options = {**required_parameters, **optional_parameter}
+        options = {**create_parameters, **optional_parameter}
 
         self._assert_create(run_module, create_method, options)
 
@@ -50,10 +51,10 @@ class ResourceCreateMixin:
         self,
         run_module,
         missing_resource,
-        required_parameters,
+        create_parameters,
         optional_parameters,
         create_method,
     ):
         """Verify all compatible optional inputs together in the create request."""
-        options = {**required_parameters, **optional_parameters}
+        options = {**create_parameters, **optional_parameters}
         self._assert_create(run_module, create_method, options)

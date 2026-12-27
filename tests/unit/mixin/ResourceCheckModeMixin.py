@@ -6,13 +6,13 @@ class ResourceCheckModeMixin:
         self,
         run_module,
         missing_resource,
-        required_parameters,
+        create_parameters,
         lookup_call,
         resource_key,
     ):
         """Predict creation without issuing a write."""
         # Arrange
-        options = {**required_parameters, "_ansible_check_mode": True}
+        options = {**create_parameters, "_ansible_check_mode": True}
 
         # Act
         result = run_module(**options)
