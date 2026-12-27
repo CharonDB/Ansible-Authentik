@@ -41,7 +41,7 @@ def pytest_generate_tests(metafunc):
     if metafunc.cls is None:
         return
 
-    for fixture in ("required_parameter", "optional_parameter", "update_parameter"):
+    for fixture in ("required_parameter", "optional_parameter", "update_parameter", "invalid_parameter"):
         if fixture not in metafunc.fixturenames:
             continue
         parameters = getattr(metafunc.cls, fixture.upper() + "S", None)
@@ -65,3 +65,5 @@ matching_parameters = pytest.fixture(name="matching_parameters")(_unimplemented_
 update_parameter = pytest.fixture(name="update_parameter")(_unimplemented_fixture)
 update_parameters = pytest.fixture(name="update_parameters")(_unimplemented_fixture)
 persist_update = pytest.fixture(name="persist_update")(_unimplemented_fixture)
+invalid_parameter = pytest.fixture(name="invalid_parameter")(_unimplemented_fixture)
+invalid_parameters = pytest.fixture(name="invalid_parameters")(_unimplemented_fixture)
