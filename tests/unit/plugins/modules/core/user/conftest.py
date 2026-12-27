@@ -61,19 +61,21 @@ def missing_resource(sdk, mock_response):
     return sdk
 
 @pytest.fixture
-def create_method(sdk):
+def create_method(sdk, create_operation):
     api, _ = sdk
-    return api.core_users_create
+    return getattr(api, create_operation)
+
 
 @pytest.fixture
-def update_method(sdk):
+def update_method(sdk, update_operation):
     api, _ = sdk
-    return api.core_users_partial_update
+    return getattr(api, update_operation)
+
 
 @pytest.fixture
-def delete_method(sdk):
+def delete_method(sdk, delete_operation):
     api, _ = sdk
-    return api.core_users_destroy
+    return getattr(api, delete_operation)
 
 @pytest.fixture
 def delete_parameters(users):
@@ -94,3 +96,17 @@ def persist_update(users, update_method):
 @pytest.fixture
 def lookup_operation():
     return "core_users_list"
+
+@pytest.fixture
+def create_operation():
+    return "core_users_create"
+
+
+@pytest.fixture
+def update_operation():
+    return "core_users_partial_update"
+
+
+@pytest.fixture
+def delete_operation():
+    return "core_users_destroy"
