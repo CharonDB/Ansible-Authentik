@@ -1,6 +1,16 @@
 import pytest
 
 
+def _module_parameters(cls, name):
+    parameters = getattr(cls, name, None)
+    if parameters is None:
+        raise NotImplementedError(
+            f"{cls.__name__}.{name} is not implemented. "
+            f"Define {name} as a dictionary on the test class."
+        )
+    return parameters
+
+
 class BaseModuleTests:
 
     @pytest.fixture(autouse=True)
@@ -9,11 +19,11 @@ class BaseModuleTests:
 
     @pytest.fixture
     def required_parameters(self):
-        return self.REQUIRED_PARAMETERS
+        return _module_parameters(type(self), "REQUIRED_PARAMETERS")
 
     @pytest.fixture
     def optional_parameters(self):
-        return self.OPTIONAL_PARAMETERS
+        return _module_parameters(type(self), "OPTIONAL_PARAMETERS")
 
     @pytest.fixture
     def required_parameter(self, request, required_parameters):
