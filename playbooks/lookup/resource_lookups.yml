@@ -1,0 +1,49 @@
+---
+- name: Verify resource lookups without changing Authentik
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Fetch groups in small pages
+      ansible.builtin.set_fact:
+        groups_found: "{{ lookup('charondb.authentik.core.group', page_size=2, include_users=false) }}"
+      no_log: true
+
+    - name: Retrieve one group by UUID
+      ansible.builtin.assert:
+        that:
+          - lookup('charondb.authentik.core.group', group_uuid=groups_found[0].pk)[0].pk == groups_found[0].pk
+      when: groups_found | length > 0
+      no_log: true
+
+    - name: List applications in small pages
+      ansible.builtin.set_fact:
+        apps_found: "{{ lookup('charondb.authentik.core.application', page_size=2) }}"
+      no_log: true
+
+    - name: Retrieve one application by slug
+      ansible.builtin.assert:
+        that:
+          - lookup('charondb.authentik.core.application', apps_found[0].slug)[0].pk == apps_found[0].pk
+      when: apps_found | length > 0
+      no_log: true
+
+    - name: List media files
+      ansible.builtin.set_fact:
+        files_found: "{{ lookup('charondb.authentik.admin.file', usage='media') }}"
+      no_log: true
+
+    - name: Match one file by exact name
+      ansible.builtin.assert:
+        that:
+          - files_found[0] in lookup('charondb.authentik.admin.file', name=files_found[0].name)
+      when: files_found | length > 0
+      no_log: true
+
+    - name: Verify that settings contain one tenant configuration
+      vars:
+        tenant: "{{ lookup('charondb.authentik.admin.settings') }}"
+      ansible.builtin.assert:
+        that:
+          - tenant | length == 1
+          - tenant[0].flags is mapping
+      no_log: true
