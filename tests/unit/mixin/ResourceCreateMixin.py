@@ -31,6 +31,7 @@ class ResourceCreateMixin:
             assert "missing required arguments" in result["msg"]
             assert parameter in result["msg"]
             self.client_class.assert_not_called()
+            assert self.api.mock_calls == []
 
     def test_create_with_individual_optional_parameter(
         self,
