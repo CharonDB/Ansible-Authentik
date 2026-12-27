@@ -1,0 +1,20 @@
+---
+# Try -e provider_search=Portal
+- name: Compare token lifetimes for up to ten matching providers
+  hosts: localhost
+  gather_facts: false
+  vars:
+    provider_search: ""
+  tasks:
+    - name: Show authorization code, access token and refresh token lifetimes
+      ansible.builtin.debug:
+        msg:
+          provider: "{{ item.name }}"
+          authorization_code: "{{ item.access_code_validity }}"
+          access_token: "{{ item.access_token_validity }}"
+          refresh_token: "{{ item.refresh_token_validity }}"
+      loop: >-
+        {{ lookup('charondb.authentik.providers.oauth2',
+                  search=provider_search, ordering='name', page_size=10) }}
+      loop_control:
+        label: "{{ item.name }}"

@@ -1,0 +1,23 @@
+---
+# Try -e 'target_group=Engineering'
+- name: List up to 25 active members of a group
+  hosts: localhost
+  gather_facts: false
+  vars:
+    target_group: authentik Admins
+  tasks:
+    - name: Filter users by group name and active status
+      ansible.builtin.set_fact:
+        member_names: >-
+          {{ lookup('charondb.authentik.core.user',
+                    server_url=lookup('ansible.builtin.env', 'AUTHENTIK_SERVER_URL'),
+                    api_token=lookup('ansible.builtin.env', 'AUTHENTIK_API_TOKEN'),
+                    groups=[target_group], is_active=true,
+                    include_groups=false, include_roles=false,
+                    ordering='username', page_size=25)
+             | map(attribute='username') | list }}
+      no_log: true
+
+    - name: Show usernames for the selected group
+      ansible.builtin.debug:
+        msg: "{{ target_group }} — {{ member_names | join(', ') or 'no matching active users' }}"

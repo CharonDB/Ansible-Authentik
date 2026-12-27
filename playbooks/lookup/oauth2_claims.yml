@@ -1,0 +1,21 @@
+---
+# Try -e include_claims=false to find providers with this option disabled.
+- name: Find providers by their ID token claims setting
+  hosts: localhost
+  gather_facts: false
+  vars:
+    include_claims: true
+  tasks:
+    - name: Select up to 25 providers by whether they include claims in ID tokens
+      ansible.builtin.set_fact:
+        provider_names: >-
+          {{ lookup('charondb.authentik.providers.oauth2',
+                    include_claims_in_id_token=include_claims | bool,
+                    ordering='name', page_size=25)
+             | map(attribute='name') | list }}
+
+    - name: Show matching providers
+      ansible.builtin.debug:
+        msg:
+          include_claims_in_id_token: "{{ include_claims | bool }}"
+          providers: "{{ provider_names }}"
