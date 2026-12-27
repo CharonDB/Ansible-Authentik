@@ -1,5 +1,6 @@
 import pytest
 from urllib3.exceptions import NewConnectionError, ReadTimeoutError
+from plugins.module_utils import authentik_base_module as base
 
 class ResourceErrorMixin:
 
@@ -131,7 +132,21 @@ class ResourceErrorMixin:
         delete_method.assert_not_called()
         self.client_class.return_value.close.assert_called_once_with()
 
-    @pytest.mark.skip(reason="Pending implementation")
-    def test_client_configuration_error(self, run_module, sdk):
+    def test_client_configuration_error(
+        self,
+        run_module,
+        required_parameters,
+    ):
         """Report client configuration failures before any API requests."""
-        ...
+        # Arrange
+        error = base.AuthentikClientError("Failed to initialize client")
+        self.client_class.side_effect = error
+
+        # Act
+        result = run_module(**required_parameters, expected_code=1)
+
+        # Assert
+        assert result["msg"] == str(error)
+        self.client_class.assert_called_once()
+        self.client_class.return_value.close.assert_not_called()
+        assert self.api.mock_calls == []
