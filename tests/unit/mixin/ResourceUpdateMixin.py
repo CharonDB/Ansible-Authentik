@@ -65,10 +65,28 @@ class ResourceUpdateMixin:
 
         self._assert_update(run_module, update_method, options, update_parameter)
 
-    @pytest.mark.skip(reason="Pending implementation")
-    def test_present_and_matches(self, run_module, existing_resource):
+    def test_present_and_matches(
+        self,
+        run_module,
+        existing_resource,
+        required_parameters,
+        matching_parameters,
+        create_method,
+        update_method,
+        delete_method,
+    ):
         """Report no change and perform no writes for a matching resource."""
-        ...
+        # Arrange
+        options = {**required_parameters, **matching_parameters}
+
+        # Act
+        result = run_module(**options)
+
+        # Assert
+        assert result["changed"] is False
+        create_method.assert_not_called()
+        update_method.assert_not_called()
+        delete_method.assert_not_called()
 
     @pytest.mark.skip(reason="Pending implementation")
     def test_parameter_idempotency(self, run_module, existing_resource, update_parameters):
