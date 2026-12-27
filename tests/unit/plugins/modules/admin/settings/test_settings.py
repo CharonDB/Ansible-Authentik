@@ -1,4 +1,6 @@
+import json
 from typing import ClassVar
+from unittest.mock import Mock
 
 import pytest
 
@@ -114,3 +116,28 @@ class TestSettings(BaseModuleTests, ModuleInitializationMixin):
         assert result["changed"] is False
         assert result["settings"] == current_settings
         self._assert_requests(transport, ("GET", None))
+
+    @pytest.mark.parametrize(
+        ("method", "status", "reason"),
+        [("GET", 403, "Forbidden"), ("PATCH", 400, "Bad Request"), ("PATCH", 503, "Unavailable")],
+    )
+    def test_api_failure(self, run_module, transport, current_settings, method, status, reason):
+        failure = Mock(status=status, reason=reason, headers={})
+        failure.read.return_value = b'{"detail":"Settings request failed"}'
+        options = {"impersonation": False}
+        expected = [("GET", None)]
+        if method == "PATCH":
+            current = Mock(status=200)
+            current.read.return_value = json.dumps(current_settings).encode()
+            transport.side_effect = [current, failure]
+            expected.append(("PATCH", options))
+        else:
+            transport.side_effect = [failure]
+
+        result = run_module(expected_code=1, **options)
+        assert str(status) in result["msg"]
+        assert reason in result["msg"]
+        assert "Settings request failed" in result["msg"]
+        assert "settings" not in result
+        self._assert_requests(transport, *expected)
+        self.client_class.return_value.close.assert_called_once_with()

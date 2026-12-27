@@ -11,6 +11,7 @@ DOCUMENTATION:
     - authentik_client
   notes:
     - Check mode is supported.
+    - Failed settings requests report the HTTP status and API error details.
     - Reading requires the view system settings permission. Updating requires the edit system settings permission.
   extends_documentation_fragment:
     - charondb.authentik.base.PROVIDER

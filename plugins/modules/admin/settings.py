@@ -96,7 +96,9 @@ class AuthentikSettingsModule(AuthentikBaseModule):
         response = api_client.call_api(*request)
         data = response.read()
         if not 200 <= response.status < 300:
-            raise ApiException.from_response(http_resp=response, body=data.decode("utf-8"))
+            raise ApiException.from_response(
+                http_resp=response, body=data.decode("utf-8"), data=None
+            )
         return json.loads(data)
 
 
