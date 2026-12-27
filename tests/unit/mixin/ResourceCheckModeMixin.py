@@ -1,6 +1,3 @@
-import pytest
-
-
 class ResourceCheckModeMixin:
 
     def test_check_mode_create(
@@ -57,7 +54,6 @@ class ResourceCheckModeMixin:
         run_module,
         existing_resource,
         required_parameters,
-        delete_parameters,
         create_method,
         update_method,
         delete_method,
