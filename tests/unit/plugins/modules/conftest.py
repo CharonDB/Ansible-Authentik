@@ -56,6 +56,7 @@ existing_resource = pytest.fixture(name="existing_resource")(_unimplemented_fixt
 missing_resource = pytest.fixture(name="missing_resource")(_unimplemented_fixture)
 create_method = pytest.fixture(name="create_method")(_unimplemented_fixture)
 update_method = pytest.fixture(name="update_method")(_unimplemented_fixture)
+delete_method = pytest.fixture(name="delete_method")(_unimplemented_fixture)
 required_parameter = pytest.fixture(name="required_parameter")(_unimplemented_fixture)
 required_parameters = pytest.fixture(name="required_parameters")(_unimplemented_fixture)
 optional_parameter = pytest.fixture(name="optional_parameter")(_unimplemented_fixture)
