@@ -59,7 +59,27 @@ class ResourceCreateMixin:
         for key, value in options.items():
             assert payload[key] == value
 
-    @pytest.mark.skip(reason="Pending implementation")
-    def test_create_with_all_optional_parameters(self, run_module, missing_resource, optional_parameters):
+    def test_create_with_all_optional_parameters(
+        self,
+        run_module,
+        missing_resource,
+        required_parameters,
+        optional_parameters,
+        create_method,
+    ):
         """Verify all compatible optional inputs together in the create request."""
-        ...
+        # Arrange
+        options = {**required_parameters, **optional_parameters}
+
+        # Act
+        result = run_module(**options)
+
+        # Assert
+        assert result["changed"] is True
+        create_method.assert_called_once()
+
+        (request,) = create_method.call_args.kwargs.values()
+        payload = request.model_dump(mode="json")
+
+        for key, value in options.items():
+            assert payload[key] == value
