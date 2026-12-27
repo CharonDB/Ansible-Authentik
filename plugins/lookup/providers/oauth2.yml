@@ -2,7 +2,7 @@ DOCUMENTATION:
   name: oauth2
   short_description: List OAuth2 providers or retrieve one by ID
   description:
-    - Returns one API page of provider metadata without client secrets. An ID cannot be combined with list filters.
+    - Returns provider metadata without client secrets, one API page by default. An ID cannot be combined with list filters.
   author:
     - Charon De Beukelaer (@charondb)
   options:
@@ -63,6 +63,10 @@ DOCUMENTATION:
     ordering:
       description: API ordering expression.
       type: str
+    all_pages:
+      description: Fetch all matching pages unless O(page) is set.
+      type: bool
+      default: false
     page:
       description: Page number, starting at one.
       type: int
@@ -94,6 +98,6 @@ EXAMPLES: |
 
 RETURN:
   _raw:
-    description: Returns one API page of provider metadata without client secrets. An ID cannot be combined with list filters.
+    description: Returns provider metadata without client secrets, one API page by default. An ID cannot be combined with list filters.
     type: list
     elements: dict

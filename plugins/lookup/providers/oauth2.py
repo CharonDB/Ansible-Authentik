@@ -16,7 +16,7 @@ DOCUMENTATION = """
 name: oauth2
 short_description: List OAuth2 providers or retrieve one by ID
 description:
-  - Returns one API page of provider metadata without client secrets. An ID cannot be combined with list filters.
+  - Returns provider metadata without client secrets, one API page by default. An ID cannot be combined with list filters.
 author:
   - Charon De Beukelaer (@charondb)
 options:
@@ -77,6 +77,10 @@ options:
   ordering:
     description: API ordering expression.
     type: str
+  all_pages:
+    description: Fetch all matching pages unless O(page) is set.
+    type: bool
+    default: false
   page:
     description: Page number, starting at one.
     type: int
@@ -110,7 +114,7 @@ EXAMPLES = """
 
 RETURN = """
 _raw:
-  description: Returns one API page of provider metadata without client secrets. An ID cannot be combined with list filters.
+  description: Returns provider metadata without client secrets, one API page by default. An ID cannot be combined with list filters.
   type: list
   elements: dict
 """
@@ -137,14 +141,8 @@ FILTERS = (
 
 class LookupModule(AuthentikLookupModule):
     def selector(self, terms):
-        name = self.get_option("name")
+        name = self.get_selector(terms, "name")
         provider_id = self.get_option("id")
-        if terms:
-            if len(terms) != 1 or name is not None:
-                raise AnsibleError("Specify only one provider name, as a term or with name=.")
-            name = terms[0]
-        if name is not None and (not isinstance(name, str) or not name.strip()):
-            raise AnsibleError("Provide a non-empty OAuth2 provider name.")
         if provider_id is not None:
             if name is not None:
                 raise AnsibleError("Specify either id or name.")
@@ -171,7 +169,7 @@ class LookupModule(AuthentikLookupModule):
                     )
                 except (TypeError, ValueError, AttributeError):
                     raise AnsibleError(f"Invalid UUID in {key}.") from None
-        return self.client.providers.providers_oauth2_list(**filters)
+        return self.fetch_pages(self.client.providers.providers_oauth2_list, **filters)
 
     def _api_error_message(self, exc):
         # SDK validation errors can include the entire provider response.
