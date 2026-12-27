@@ -36,6 +36,23 @@ def _unimplemented_fixture(request):
         "Define it with @pytest.fixture in the module's conftest.py or test class."
     )
 
+def pytest_generate_tests(metafunc):
+    if metafunc.cls is None:
+        return
+
+    if "required_parameter" in metafunc.fixturenames:
+        metafunc.parametrize(
+            "required_parameter",
+            list(metafunc.cls.REQUIRED_PARAMETERS),
+            indirect=True,
+        )
+
+    if "optional_parameter" in metafunc.fixturenames:
+        metafunc.parametrize(
+            "optional_parameter",
+            list(metafunc.cls.OPTIONAL_PARAMETERS),
+            indirect=True,
+        )
 
 # Module-specific fixtures override these defaults through pytest's normal lookup.
 run_module = pytest.fixture(name="run_module")(_unimplemented_fixture)

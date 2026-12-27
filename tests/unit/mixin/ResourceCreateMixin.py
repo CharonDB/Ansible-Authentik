@@ -20,10 +20,19 @@ class ResourceCreateMixin:
         for key, value in required_parameters.items():
             assert getattr(request, key) == value
 
-    @pytest.mark.skip(reason="Pending implementation")
     def test_create_missing_required_parameter(self, run_module, required_parameters):
-        """Omit each required input in turn and verify creation is blocked."""
-        ...
+        """Reject creation when a required parameter is missing."""
+        for parameter in required_parameters:
+            # Arrange
+            options = {**required_parameters, parameter: None}
+
+            # Act
+            result = run_module(**options, expected_code=1)
+
+            # Assert
+            assert "missing required arguments" in result["msg"]
+            assert parameter in result["msg"]
+            self.client_class.assert_not_called()
 
     @pytest.mark.skip(reason="Pending implementation")
     def test_create_with_individual_optional_parameter(self, run_module, missing_resource, optional_parameter):
