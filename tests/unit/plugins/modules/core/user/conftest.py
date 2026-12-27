@@ -64,3 +64,8 @@ def missing_resource(sdk, mock_response):
 def create_method(sdk):
     api, _ = sdk
     return api.core_users_create
+
+@pytest.fixture
+def update_method(sdk):
+    api, _ = sdk
+    return api.core_users_partial_update

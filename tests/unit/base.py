@@ -26,6 +26,10 @@ class BaseModuleTests:
         return _module_parameters(type(self), "OPTIONAL_PARAMETERS")
 
     @pytest.fixture
+    def update_parameters(self):
+        return _module_parameters(type(self), "UPDATE_PARAMETERS")
+
+    @pytest.fixture
     def required_parameter(self, request, required_parameters):
         key = request.param
         return {key: required_parameters[key]}
@@ -34,3 +38,8 @@ class BaseModuleTests:
     def optional_parameter(self, request, optional_parameters):
         key = request.param
         return {key: optional_parameters[key]}
+
+    @pytest.fixture
+    def update_parameter(self, request, update_parameters):
+        key = request.param
+        return {key: update_parameters[key]}
