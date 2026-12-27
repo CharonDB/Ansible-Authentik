@@ -4,12 +4,13 @@ Manage tenant-wide Authentik settings and files in media storage.
 
 ## Modules
 
-| Module | Description | Status |
-|--------|-------------|--------|
-| `admin.settings` | Read tenant settings and update supplied fields or feature flags | 🔗 Integration Tested |
-| `admin.file` | Upload missing files and delete existing files by exact storage name | 🔗 Integration Tested |
+| Module | Description | Unit tests |
+|--------|-------------|------------|
+| `admin.settings` | Read tenant settings and update supplied fields or feature flags | [🧪 Implemented](../../../tests/unit/plugins/modules/admin/settings/test_settings.py) |
+| `admin.file` | Upload missing files and delete existing files by exact storage name | [🧪 Implemented](../../../tests/unit/plugins/modules/admin/file/test_file.py) |
 
-Both modules support check mode. Integration tests ran against Authentik 2026.2.3.
+Both modules support check mode. Previous integration tests ran against
+Authentik 2026.2.3.
 
 ## Usage
 

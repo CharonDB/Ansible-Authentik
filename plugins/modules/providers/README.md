@@ -4,18 +4,12 @@ Manage Authentik authentication and service providers.
 
 ## Modules
 
-| Module | Description | Status |
-|--------|-------------|--------|
-| `oauth2` | Manage OAuth2 provider instances | ✅ Production Ready |
+| Module | Description | Unit tests |
+|--------|-------------|------------|
+| `oauth2` | Manage OAuth2 provider instances | [🧪 Implemented](../../../tests/unit/plugins/modules/providers/oauth2/test_oauth2.py) |
 
-## Module Status Legend
-
-- **📋 Planned** - Planned for future implementation, not yet started
-- **🔄 WIP** - Work in progress, early-stage development
-- **✓ Usable** - Functional implementation, basic manual testing
-- **🔗 Integration Tested** - End-to-end testing against live Authentik server
-- **🧪 Unit Tested** - Comprehensive unit test coverage, all tests passing
-- **✅ Production Ready** - Fully tested, stable API, recommended for production use
+The OAuth2 tests cover provider creation, updates, deletion, check mode,
+flow resolution, redirect URIs, and redaction of supplied client secrets.
 
 ## Usage
 

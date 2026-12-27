@@ -1,52 +1,64 @@
-import json
-from unittest.mock import create_autospec
+from unittest.mock import call
 
 import pytest
-from ansible.module_utils import basic
-from authentik_client import CoreApi
-
-from plugins.module_utils import authentik_base_module as base
-from plugins.modules.core import user
+from authentik_client import PatchedUserRequest, UserRequest
 
 USERNAME = "alice"
-SERVER_URL = "https://authentik.example.invalid/api/v3"
 
 
 @pytest.fixture
-def run_user(monkeypatch, capsys, sdk):
-    # sdk replaces the Authentik client; isolate arguments from the environment.
-    monkeypatch.delenv("AUTHENTIK_SERVER_URL", raising=False)
-    monkeypatch.delenv("AUTHENTIK_API_TOKEN", raising=False)
+def resource_response(resource_response, required_parameters):
+    current = resource_response.results[0]
+    current.username = required_parameters["username"]
+    current.pk = 42
+    return resource_response
 
-    def run(*, expected_code=0, **overrides):
-        # Overrides replace defaults; None omits an argument for validation tests.
-        args = {
-            "server_url": SERVER_URL,
-            "api_token": "unit-test-token",
-            "username": USERNAME,
-            **overrides,
-        }
-        args = {key: value for key, value in args.items() if value is not None}
-        # Let Ansible validate arguments, redact secrets, and terminate normally.
-        monkeypatch.setattr(
-            basic, "_ANSIBLE_ARGS", json.dumps({"ANSIBLE_MODULE_ARGS": args}).encode()
+
+@pytest.fixture
+def ambiguous_resource(resource_response):
+    resource_response.results.append(resource_response.results[0].model_copy(update={"pk": 43}))
+
+
+@pytest.fixture
+def ambiguous_resource_message():
+    return f"Multiple users found with username '{USERNAME}'"
+
+
+@pytest.fixture
+def delete_parameters(resource_response):
+    return {"id": resource_response.results[0].pk}
+
+
+@pytest.fixture
+def persist_update(resource_response, update_method):
+    def apply_update(*, id, patched_user_request):
+        changes = patched_user_request.model_dump(exclude_unset=True)
+
+        updated = resource_response.results[0].model_copy(update=changes)
+        resource_response.results[0] = updated
+
+        return updated
+
+    update_method.side_effect = apply_update
+
+
+@pytest.fixture
+def expected_check_mode_resource(resource_response):
+    return {"pk": resource_response.results[0].pk, "is_active": True}
+
+
+@pytest.fixture
+def create_call():
+    return call.core_users_create(
+        user_request=UserRequest(
+            username=USERNAME, name=USERNAME, is_active=True, groups=[], attributes={}
         )
-        monkeypatch.setattr(basic, "_ANSIBLE_PROFILE", "legacy")
-        # Ansible exits after writing JSON; check the exit code and parse its result.
-        with pytest.raises(SystemExit) as termination:
-            user.main()
-        assert termination.value.code == expected_code
-        result = json.loads(capsys.readouterr().out)
-        assert result.get("failed", False) is bool(expected_code)
-        return result
-
-    return run
+    )
 
 
 @pytest.fixture
-def users(sdk, mock_response):
-    api, _ = sdk
-    listing = mock_response(api, "core_users_list")
-    listing.results[0].username = USERNAME
-    listing.results[0].pk = 42
-    return listing
+def update_call(resource_response, update_parameters):
+    return call.core_users_partial_update(
+        id=resource_response.results[0].pk,
+        patched_user_request=PatchedUserRequest(**update_parameters),
+    )

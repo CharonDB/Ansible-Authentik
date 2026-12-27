@@ -4,20 +4,15 @@ Manage core Authentik resources including users, groups, and applications.
 
 ## Modules
 
-| Module | Description | Status |
-|--------|-------------|--------|
-| `user` | Manage Authentik user objects | 🧪 Unit tested |
-| `group` | Manage Authentik group objects | 🔗 Integration Tested |
-| `application` | Manage Authentik application objects | 🔗 Integration Tested |
+| Module | Description | Unit tests |
+|--------|-------------|------------|
+| `user` | Manage Authentik user objects | [🧪 Implemented](../../../tests/unit/plugins/modules/core/user/test_user.py) |
+| `group` | Manage Authentik group objects | [🧪 Implemented](../../../tests/unit/plugins/modules/core/group/test_group.py) |
+| `application` | Manage Authentik application objects | [🧪 Implemented](../../../tests/unit/plugins/modules/core/application/test_application.py) |
 
-## Module Status Legend
-
-- **📋 Planned** - Planned for future implementation, not yet started
-- **🔄 WIP** - Work in progress, early-stage development
-- **✓ Usable** - Functional implementation, basic manual testing
-- **🔗 Integration Tested** - End-to-end testing against live Authentik server
-- **🧪 Unit Tested** - Comprehensive unit test coverage, all tests passing
-- **✅ Production Ready** - Fully tested (integration + unit), stable API, recommended for production use
+The user and group suites each have one expected failure. During creation in
+check mode, `user` skips validation of unknown group names and `group` skips
+validation of unknown parent group names.
 
 ## Usage
 

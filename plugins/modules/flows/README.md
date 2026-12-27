@@ -14,7 +14,7 @@ Manage Authentik flow objects and configurations.
 - **🔄 WIP** - Work in progress, early-stage development
 - **✓ Usable** - Functional implementation, basic manual testing
 - **🔗 Integration Tested** - End-to-end testing against live Authentik server
-- **🧪 Unit Tested** - Comprehensive unit test coverage, all tests passing
+- **🧪 Unit Tested** - Unit tests are implemented for the module
 - **✅ Production Ready** - Fully tested (integration + unit), stable API, recommended for production use
 
 ## Usage

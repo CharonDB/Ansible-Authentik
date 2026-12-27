@@ -26,7 +26,7 @@ DOCUMENTATION:
       description: Provider integer ID.
       type: int
     backchannel_providers:
-      description: Backchannel provider integer IDs.
+      description: Backchannel provider integer IDs. Reapplying the same IDs in the same order leaves the application unchanged.
       type: list
       elements: int
     open_in_new_tab:
