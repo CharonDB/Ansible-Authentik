@@ -117,9 +117,9 @@ class AuthentikApplicationModule(AuthentikBaseModule):
             "provider": self._resolve_provider_name(self.params["provider"])
             if self.params["provider"]
             else None,
-            "backchannel_providers": [
-                str(p) for p in self._resolve_provider_names(self.params["backchannel_providers"])
-            ]
+            "backchannel_providers": self._resolve_provider_names(
+                self.params["backchannel_providers"]
+            )
             if self.params["backchannel_providers"]
             else None,
             "open_in_new_tab": self.params["open_in_new_tab"],
