@@ -1,5 +1,5 @@
 import pytest
-
+from urllib3.exceptions import NewConnectionError, ReadTimeoutError
 
 class ResourceErrorMixin:
 
@@ -97,10 +97,39 @@ class ResourceErrorMixin:
         ]
         self.client_class.return_value.close.assert_called_once_with()
 
-    @pytest.mark.skip(reason="Pending implementation")
-    def test_transport_errors(self, run_module, sdk):
+    @pytest.mark.parametrize(
+        "error",
+        [
+            NewConnectionError(None, "Connection refused"),
+            ReadTimeoutError(None, "/api/v3/", "Read timed out"),
+        ],
+        ids=["connection-refused", "read-timeout"],
+    )
+    def test_transport_errors(
+        self,
+        run_module,
+        required_parameters,
+        lookup_operation,
+        create_method,
+        update_method,
+        delete_method,
+        error,
+    ):
         """Report connection failures and timeouts through the module result."""
-        ...
+        # Arrange
+        lookup_method = getattr(self.api, lookup_operation)
+        lookup_method.side_effect = error
+
+        # Act
+        result = run_module(**required_parameters, expected_code=1)
+
+        # Assert
+        assert result["msg"] == f"Unexpected error: {error}"
+        lookup_method.assert_called_once()
+        create_method.assert_not_called()
+        update_method.assert_not_called()
+        delete_method.assert_not_called()
+        self.client_class.return_value.close.assert_called_once_with()
 
     @pytest.mark.skip(reason="Pending implementation")
     def test_client_configuration_error(self, run_module, sdk):
