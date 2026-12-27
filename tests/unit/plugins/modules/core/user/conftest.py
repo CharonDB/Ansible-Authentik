@@ -40,9 +40,9 @@ def run_module(run_user):
 
 
 @pytest.fixture
-def users(sdk, mock_response):
+def users(sdk, mock_response, lookup_operation):
     api, _ = sdk
-    listing = mock_response(api, "core_users_list")
+    listing = mock_response(api, lookup_operation)
     listing.results[0].username = USERNAME
     listing.results[0].pk = 42
     return listing
