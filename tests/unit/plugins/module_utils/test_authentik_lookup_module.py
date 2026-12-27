@@ -1,4 +1,3 @@
-import sys
 import traceback
 import types
 import uuid
@@ -6,10 +5,6 @@ from unittest.mock import MagicMock
 
 import pytest
 from ansible.errors import AnsibleError
-
-lookup_module = types.ModuleType("ansible.plugins.lookup")
-lookup_module.LookupBase = type("LookupBase", (), {})
-sys.modules.setdefault("ansible.plugins.lookup", lookup_module)
 
 from plugins.module_utils import authentik_lookup_module as lookup_base_module
 from plugins.module_utils.authentik_lookup_module import AuthentikLookupModule
@@ -122,3 +117,17 @@ def test_client_construction_error_traceback_does_not_include_token(monkeypatch)
         lookup.run([])
 
     assert "secret" not in "".join(traceback.format_exception(exc.value))
+
+
+def test_query_params_materialize_lazy_list_entries():
+    class LazyNames(list):
+        def __iter__(self):
+            return (resolve() for resolve in super().__iter__())
+
+    names = LazyNames([lambda: "Engineering", lambda: "Support"])
+    lookup = DummyLookup({"groups_by_name": names, "is_active": False})
+
+    assert lookup.get_query_params(["groups_by_name", "is_active", "email"]) == {
+        "groups_by_name": ["Engineering", "Support"],
+        "is_active": False,
+    }

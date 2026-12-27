@@ -153,6 +153,7 @@ class AuthentikLookupModule(LookupBase):
         for param in params:
             value = self.get_option(param)
             if value is not None:
-                query_kwargs[param] = value
+                # Iterate Ansible lazy lists before SDK validation reads their raw entries.
+                query_kwargs[param] = list(value) if isinstance(value, list) else value
 
         return query_kwargs
