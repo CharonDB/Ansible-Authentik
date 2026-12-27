@@ -74,3 +74,15 @@ def update_method(sdk):
 def delete_method(sdk):
     api, _ = sdk
     return api.core_users_destroy
+
+@pytest.fixture
+def persist_update(users, update_method):
+    def apply_update(*, id, patched_user_request):
+        changes = patched_user_request.model_dump(exclude_unset=True)
+
+        updated = users.results[0].model_copy(update=changes)
+        users.results[0] = updated
+
+        return updated
+
+    update_method.side_effect = apply_update

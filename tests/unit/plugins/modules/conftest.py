@@ -64,3 +64,4 @@ optional_parameters = pytest.fixture(name="optional_parameters")(_unimplemented_
 matching_parameters = pytest.fixture(name="matching_parameters")(_unimplemented_fixture)
 update_parameter = pytest.fixture(name="update_parameter")(_unimplemented_fixture)
 update_parameters = pytest.fixture(name="update_parameters")(_unimplemented_fixture)
+persist_update = pytest.fixture(name="persist_update")(_unimplemented_fixture)
