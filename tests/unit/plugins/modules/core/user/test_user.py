@@ -21,3 +21,8 @@ class TestUser(BaseModuleTests, ModuleInitializationMixin, ResourceCreateMixin, 
         "path": "users",
         "type": "internal",
     }
+
+    UPDATE_PARAMETERS = {
+        **OPTIONAL_PARAMETERS,
+        "type": "external",
+    }
