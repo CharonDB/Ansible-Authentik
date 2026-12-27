@@ -18,6 +18,22 @@ class BaseModuleTests:
         self.api, self.client_class = sdk
 
     @pytest.fixture
+    def lookup_operation(self):
+        return self.LOOKUP_OPERATION
+
+    @pytest.fixture
+    def create_operation(self):
+        return self.CREATE_OPERATION
+
+    @pytest.fixture
+    def update_operation(self):
+        return self.UPDATE_OPERATION
+
+    @pytest.fixture
+    def delete_operation(self):
+        return self.DELETE_OPERATION
+
+    @pytest.fixture
     def required_parameters(self):
         return _module_parameters(type(self), "REQUIRED_PARAMETERS")
 

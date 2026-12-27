@@ -5,9 +5,6 @@ from authentik_client import CoreApi
 
 from plugins.module_utils import authentik_base_module as base
 
-USERNAME = "alice"
-SERVER_URL = "https://authentik.example.invalid/api/v3"
-
 
 @pytest.fixture
 def sdk(monkeypatch, mock_api):
@@ -41,7 +38,12 @@ def pytest_generate_tests(metafunc):
     if metafunc.cls is None:
         return
 
-    for fixture in ("required_parameter", "optional_parameter", "update_parameter", "invalid_parameter"):
+    for fixture in (
+        "required_parameter",
+        "optional_parameter",
+        "update_parameter",
+        "invalid_parameter",
+    ):
         if fixture not in metafunc.fixturenames:
             continue
         parameters = getattr(metafunc.cls, fixture.upper() + "S", None)
