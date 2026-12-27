@@ -2,7 +2,6 @@ import pytest
 
 
 class ModuleInitializationMixin:
-
     def test_client_initialization(self, run_module, existing_resource):
         # Arrange - the SDK is already set up via the fixture
 

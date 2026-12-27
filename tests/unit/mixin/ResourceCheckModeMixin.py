@@ -1,5 +1,7 @@
-class ResourceCheckModeMixin:
+import pytest
 
+
+class ResourceCheckModeMixin:
     def test_check_mode_create(
         self,
         run_module,

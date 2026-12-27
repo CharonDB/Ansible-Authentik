@@ -1,13 +1,32 @@
-#import pytest
+from typing import ClassVar
+from unittest.mock import call
+from uuid import UUID
+
+import pytest
+
 from tests.unit.base import BaseModuleTests
-from tests.unit.mixin import ModuleInitializationMixin, ResourceCreateMixin, ResourceUpdateMixin, ResourceDeleteMixin, ResourceCheckModeMixin, ResourceErrorMixin
+from tests.unit.mixin import (
+    ModuleInitializationMixin,
+    ResourceCheckModeMixin,
+    ResourceCreateMixin,
+    ResourceDeleteMixin,
+    ResourceErrorMixin,
+    ResourceUpdateMixin,
+)
 
 USERNAME = "alice"
 GROUP_ID = "00000000-0000-4000-8000-000000000002"
 
 
-class TestUser(BaseModuleTests, ModuleInitializationMixin, ResourceCreateMixin, ResourceUpdateMixin, ResourceDeleteMixin, ResourceCheckModeMixin, ResourceErrorMixin):
-
+class TestUser(
+    BaseModuleTests,
+    ModuleInitializationMixin,
+    ResourceCreateMixin,
+    ResourceUpdateMixin,
+    ResourceDeleteMixin,
+    ResourceCheckModeMixin,
+    ResourceErrorMixin,
+):
     ## Required parameters: what must be provided (AKA: PK)?
     REQUIRED_PARAMETERS: ClassVar[dict] = {
         "username": USERNAME,

@@ -1,9 +1,10 @@
 import pytest
 from urllib3.exceptions import NewConnectionError, ReadTimeoutError
+
 from plugins.module_utils import authentik_base_module as base
 
-class ResourceErrorMixin:
 
+class ResourceErrorMixin:
     @pytest.mark.parametrize(
         ("status", "reason"),
         [
