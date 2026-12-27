@@ -64,3 +64,51 @@ class TestUser(
         "password": ("placeholder", ("Unsupported parameters", "password")),
     }
 
+    @pytest.mark.parametrize("matches", [0, 2], ids=["missing", "ambiguous"])
+    @pytest.mark.parametrize("exists", [False, True], ids=["create", "update"])
+    def test_unresolvable_group_stops_without_mutation(
+        self, run_module, users, mock_response, lookup_call, lookup_operation, matches, exists
+    ):
+        """Reject missing or ambiguous groups before creating or updating a user."""
+        if not exists:
+            mock_response(self.api, lookup_operation, variant="empty")
+        groups = mock_response(self.api, "core_groups_list", variant=None if matches else "empty")
+        if matches:
+            groups.results[0].name = "staff"
+            groups.results.append(groups.results[0].model_copy(update={"pk": UUID(GROUP_ID)}))
+
+        result = run_module(expected_code=1, groups=["staff"])
+
+        if matches:
+            assert result["msg"] == "Multiple groups found named 'staff' - use its UUID instead."
+        else:
+            assert result["msg"] == (
+                "No group found named 'staff', and it is not a valid UUID either."
+            )
+        assert self.api.mock_calls == [
+            lookup_call,
+            call.core_groups_list(name="staff"),
+        ]
+
+        self.client_class.return_value.close.assert_called_once_with()
+
+    @pytest.mark.xfail(
+        strict=True,
+        raises=AssertionError,
+        reason="Check-mode creation skips validation of named groups.",
+    )
+    def test_check_mode_create_fails_for_unknown_group(
+        self, run_module, mock_response, missing_resource, lookup_call
+    ):
+        """Reject an unknown group during check-mode creation."""
+        mock_response(self.api, "core_groups_list", variant="empty")
+
+        result = run_module(expected_code=1, _ansible_check_mode=True, groups=["missing"])
+
+        assert result["msg"] == (
+            "No group found named 'missing', and it is not a valid UUID either."
+        )
+        assert self.api.mock_calls == [
+            lookup_call,
+            call.core_groups_list(name="missing"),
+        ]
