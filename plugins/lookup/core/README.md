@@ -20,10 +20,7 @@ and cannot be combined with list filters. Results are always lists.
 ```yaml
 - name: Read account, group and application metadata
   ansible.builtin.set_fact:
-    accounts: >-
-      {{ lookup('charondb.authentik.core.user', username='jdoe',
-                server_url=lookup('ansible.builtin.env', 'AUTHENTIK_SERVER_URL'),
-                api_token=lookup('ansible.builtin.env', 'AUTHENTIK_API_TOKEN')) }}
+    accounts: "{{ lookup('charondb.authentik.core.user', username='jdoe') }}"
     teams: "{{ lookup('charondb.authentik.core.group', name='Engineering', include_users=false) }}"
     portals: "{{ lookup('charondb.authentik.core.application', slug='portal') }}"
   no_log: true

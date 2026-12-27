@@ -12,7 +12,6 @@
       ansible.builtin.set_fact:
         accounts: >-
           {{ lookup('charondb.authentik.core.user', username=target_username,
-                    server_url=authentik_server_url, api_token=authentik_api_token,
                     include_groups=false, include_roles=false) }}
       no_log: true
 
