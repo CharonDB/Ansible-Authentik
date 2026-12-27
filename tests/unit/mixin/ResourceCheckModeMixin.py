@@ -71,8 +71,10 @@ class ResourceCheckModeMixin:
         assert self.api.mock_calls == [lookup_call]
         assert resource_key not in result
 
+    @pytest.mark.parametrize("include_optional", [False, True], ids=["required-only", "matching"])
     def test_check_mode_present_and_matches(
         self,
+        include_optional,
         run_module,
         existing_resource,
         required_parameters,
@@ -85,7 +87,7 @@ class ResourceCheckModeMixin:
         # Arrange
         options = {
             **required_parameters,
-            **matching_parameters,
+            **(matching_parameters if include_optional else {}),
             "_ansible_check_mode": True,
         }
 

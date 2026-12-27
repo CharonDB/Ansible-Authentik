@@ -17,12 +17,10 @@ class ResourceErrorMixin:
         self,
         run_module,
         required_parameters,
+        resource_key,
         lookup_operation,
         lookup_call,
         mock_error,
-        create_method,
-        update_method,
-        delete_method,
         status,
         reason,
     ):
@@ -39,6 +37,7 @@ class ResourceErrorMixin:
         result = run_module(**required_parameters, expected_code=1)
 
         # Assert
+        assert resource_key not in result
         assert result["msg"] == f"Unexpected error: {error}"
         assert self.api.mock_calls == [lookup_call]
         self.client_class.return_value.close.assert_called_once_with()
@@ -56,8 +55,9 @@ class ResourceErrorMixin:
         request,
         run_module,
         required_parameters,
+        resource_key,
         update_parameters,
-        lookup_operation,
+        lookup_call,
         mock_error,
         operation,
         status,
@@ -91,6 +91,7 @@ class ResourceErrorMixin:
         result = run_module(**options, expected_code=1)
 
         # Assert
+        assert resource_key not in result
         assert result["msg"] == f"Unexpected error: {error}"
         assert self.api.mock_calls == [lookup_call, mutation_call]
         self.client_class.return_value.close.assert_called_once_with()
@@ -107,6 +108,7 @@ class ResourceErrorMixin:
         self,
         run_module,
         required_parameters,
+        resource_key,
         lookup_operation,
         lookup_call,
         error,
@@ -120,6 +122,7 @@ class ResourceErrorMixin:
         result = run_module(**required_parameters, expected_code=1)
 
         # Assert
+        assert resource_key not in result
         assert result["msg"] == f"Unexpected error: {error}"
         assert self.api.mock_calls == [lookup_call]
         self.client_class.return_value.close.assert_called_once_with()
@@ -128,6 +131,7 @@ class ResourceErrorMixin:
         self,
         run_module,
         required_parameters,
+        resource_key,
     ):
         """Report client configuration failures before any API requests."""
         # Arrange
@@ -138,6 +142,7 @@ class ResourceErrorMixin:
         result = run_module(**required_parameters, expected_code=1)
 
         # Assert
+        assert resource_key not in result
         assert result["msg"] == str(error)
         self.client_class.assert_called_once()
         self.client_class.return_value.close.assert_not_called()
