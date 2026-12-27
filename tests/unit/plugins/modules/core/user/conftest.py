@@ -90,3 +90,7 @@ def persist_update(users, update_method):
         return updated
 
     update_method.side_effect = apply_update
+
+@pytest.fixture
+def lookup_operation():
+    return "core_users_list"
