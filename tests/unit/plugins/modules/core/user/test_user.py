@@ -1,12 +1,12 @@
 #import pytest
 from tests.unit.base import BaseModuleTests
-from tests.unit.mixin import ModuleInitializationMixin, ResourceCreateMixin, ResourceUpdateMixin, ResourceDeleteMixin, ResourceCheckModeMixin
+from tests.unit.mixin import ModuleInitializationMixin, ResourceCreateMixin, ResourceUpdateMixin, ResourceDeleteMixin, ResourceCheckModeMixin, ResourceErrorMixin
 
 USERNAME = "alice"
 GROUP_ID = "00000000-0000-4000-8000-000000000002"
 
 
-class TestUser(BaseModuleTests, ModuleInitializationMixin, ResourceCreateMixin, ResourceUpdateMixin, ResourceDeleteMixin, ResourceCheckModeMixin):
+class TestUser(BaseModuleTests, ModuleInitializationMixin, ResourceCreateMixin, ResourceUpdateMixin, ResourceDeleteMixin, ResourceCheckModeMixin, ResourceErrorMixin):
 
     ## Required parameters: what must be provided (AKA: PK)?
     REQUIRED_PARAMETERS = {
