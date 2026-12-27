@@ -1,24 +1,22 @@
-import pytest
-
-
 class ResourceCreateMixin:
 
-    def test_create_with_required_parameter(self, run_module, missing_resource, required_parameters, create_method):
-        """Create a resource only using it's required parameters."""
-        # Arrange
-        
+    def _assert_create(self, run_module, create_method, options):
         # Act
-        result = run_module(**required_parameters)
+        result = run_module(**options)
 
         # Assert
         assert result["changed"] is True
         create_method.assert_called_once()
 
-
         (request,) = create_method.call_args.kwargs.values()
+        payload = request.model_dump(mode="json")
 
-        for key, value in required_parameters.items():
-            assert getattr(request, key) == value
+        for key, value in options.items():
+            assert payload[key] == value
+
+    def test_create_with_required_parameters(self, run_module, missing_resource, required_parameters, create_method):
+        """Create a resource only using it's required parameters."""
+        self._assert_create(run_module, create_method, required_parameters)
 
     def test_create_missing_required_parameter(self, run_module, required_parameters):
         """Reject creation when a required parameter is missing."""
@@ -43,21 +41,9 @@ class ResourceCreateMixin:
         create_method,
     ):
         """Verify each optional input independently in the create request."""
-        # Arrange
         options = {**required_parameters, **optional_parameter}
 
-        # Act
-        result = run_module(**options)
-
-        # Assert
-        assert result["changed"] is True
-        create_method.assert_called_once()
-
-        (request,) = create_method.call_args.kwargs.values()
-        payload = request.model_dump(mode="json")
-
-        for key, value in options.items():
-            assert payload[key] == value
+        self._assert_create(run_module, create_method, options)
 
     def test_create_with_all_optional_parameters(
         self,
@@ -68,18 +54,5 @@ class ResourceCreateMixin:
         create_method,
     ):
         """Verify all compatible optional inputs together in the create request."""
-        # Arrange
         options = {**required_parameters, **optional_parameters}
-
-        # Act
-        result = run_module(**options)
-
-        # Assert
-        assert result["changed"] is True
-        create_method.assert_called_once()
-
-        (request,) = create_method.call_args.kwargs.values()
-        payload = request.model_dump(mode="json")
-
-        for key, value in options.items():
-            assert payload[key] == value
+        self._assert_create(run_module, create_method, options)
