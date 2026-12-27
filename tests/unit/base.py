@@ -48,3 +48,12 @@ class BaseModuleTests:
         key = request.param
         return {key: update_parameters[key]}
 
+    @pytest.fixture
+    def invalid_parameters(self):
+        return _module_parameters(type(self), "INVALID_PARAMETERS")
+
+    @pytest.fixture
+    def invalid_parameter(self, request, invalid_parameters):
+        key = request.param
+        value, message_parts = invalid_parameters[key]
+        return {key: value}, message_parts
