@@ -27,10 +27,19 @@ class ModuleInitializationMixin:
         # Assert
         client_class.return_value.close.assert_called_once_with()
 
-    @pytest.mark.skip(reason="Pending implementation")
     def test_missing_server_url(self, run_module, sdk):
         """Reject a missing server URL before initializing the client."""
-        ...
+        # Arrange
+        _, client_class = sdk
+
+        # Act
+        result = run_module(server_url=None, expected_code=1)
+
+        # Assert
+        assert "missing required arguments" in result["msg"]
+        assert "server_url" in result["msg"]
+        client_class.assert_not_called()
+
 
     @pytest.mark.skip(reason="Pending implementation")
     def test_missing_api_token(self, run_module, sdk):
