@@ -1,7 +1,7 @@
-from unittest.mock import call
+from unittest.mock import Mock, call
 
 import pytest
-from authentik_client import OAuth2ProviderRequest, PatchedOAuth2ProviderRequest
+from authentik_client import FlowsApi, OAuth2ProviderRequest, PatchedOAuth2ProviderRequest
 
 
 @pytest.fixture
@@ -52,3 +52,10 @@ def persist_update(resource_response, update_method):
         return updated
 
     update_method.side_effect = apply_update
+
+
+@pytest.fixture
+def flows(monkeypatch, mock_api):
+    api = mock_api(FlowsApi)
+    monkeypatch.setattr("authentik_client.FlowsApi", Mock(return_value=api))
+    return api
