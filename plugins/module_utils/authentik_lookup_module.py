@@ -26,7 +26,15 @@ class AuthentikLookupModule(LookupBase):
     """Domain-neutral connection and result handling for Authentik lookups."""
 
     def run(self, terms, variables=None, **kwargs):
-        self.set_options(var_options=variables, direct=kwargs)
+        # Lookup variables can still contain templates when Ansible resolves options.
+        # Avoid evaluating unrelated variables or credentials overridden by the caller.
+        connection_vars = {}
+        for option in ("server_url", "api_token", "verify_ssl"):
+            name = f"authentik_{option}"
+            if option not in kwargs and variables is not None and name in variables:
+                value = variables[name]
+                connection_vars[name] = self._templar.template(value) if self._templar else value
+        self.set_options(var_options=connection_vars, direct=kwargs)
 
         server_url = self.get_option("server_url")
         api_token = self.get_option("api_token")

@@ -2,7 +2,7 @@
 
 
 DOCUMENTATION = """
-name: users
+name: user
 author:
     - Charon De Beukelaer (@charondb)
 short_description: Lookup users from Authentik
@@ -14,19 +14,23 @@ requirements:
     - authentik_client
 options:
     server_url:
-        description: URL of the Authentik instance.
+        description: Authentik server URL.
         type: str
         required: true
+        env:
+            - name: AUTHENTIK_SERVER_URL
         vars:
             - name: authentik_server_url
     api_token:
         description: API token for authenticating with Authentik.
         type: str
-        required: false
+        required: true
+        env:
+            - name: AUTHENTIK_API_TOKEN
         vars:
             - name: authentik_api_token
     verify_ssl:
-        description: Whether to verify SSL certificates.
+        description: Verify the server TLS certificate.
         type: bool
         default: true
         vars:
