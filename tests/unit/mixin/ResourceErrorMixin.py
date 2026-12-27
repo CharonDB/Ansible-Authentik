@@ -5,6 +5,10 @@ from plugins.module_utils import authentik_base_module as base
 
 
 class ResourceErrorMixin:
+    @staticmethod
+    def expected_request_error(error):
+        return f"Unexpected error: {error}"
+
     @pytest.mark.parametrize(
         ("status", "reason"),
         [
@@ -39,7 +43,7 @@ class ResourceErrorMixin:
 
         # Assert
         assert resource_key not in result
-        assert result["msg"] == f"Unexpected error: {error}"
+        assert result["msg"] == self.expected_request_error(error)
         assert self.api.mock_calls == [lookup_call]
         self.client_class.return_value.close.assert_called_once_with()
 
@@ -94,7 +98,7 @@ class ResourceErrorMixin:
 
         # Assert
         assert resource_key not in result
-        assert result["msg"] == f"Unexpected error: {error}"
+        assert result["msg"] == self.expected_request_error(error)
         assert self.api.mock_calls == [lookup_call, mutation_call]
         self.client_class.return_value.close.assert_called_once_with()
 
@@ -125,7 +129,7 @@ class ResourceErrorMixin:
 
         # Assert
         assert resource_key not in result
-        assert result["msg"] == f"Unexpected error: {error}"
+        assert result["msg"] == self.expected_request_error(error)
         assert self.api.mock_calls == [lookup_call]
         self.client_class.return_value.close.assert_called_once_with()
 

@@ -1,4 +1,3 @@
-import json
 from typing import ClassVar
 from unittest.mock import call
 from uuid import UUID
@@ -87,6 +86,13 @@ class TestOAuth2Provider(
         "jwt_federation_providers": (["invalid"], ("jwt_federation_providers", "int")),
     }
 
+    @staticmethod
+    def expected_request_error(error):
+        status = getattr(error, "status", None)
+        if status is not None:
+            return f"OAuth2 provider request failed (HTTP {status})"
+        return f"OAuth2 provider request failed ({type(error).__name__})"
+
     @pytest.fixture
     def create_parameters(self, required_parameters):
         return {
@@ -164,8 +170,8 @@ class TestOAuth2Provider(
     ):
         request.getfixturevalue("existing_resource" if exists else "missing_resource")
         if failure == "unavailable":
-            error = mock_error(flows, "flows_instances_list", status=503, reason="Unavailable")
-            expected = f"Error looking up flow with slug 'authorize': {error}"
+            mock_error(flows, "flows_instances_list", status=503, reason="Unavailable")
+            expected = "OAuth2 flow lookup failed (HTTP 503)"
         elif failure == "missing":
             mock_response(flows, "flows_instances_list", variant="empty")
             expected = "Flow with slug 'authorize' not found"
@@ -212,18 +218,183 @@ class TestOAuth2Provider(
         assert run_module(**options)["changed"] is False
         update_method.assert_called_once()
 
-    def test_supplied_secret_is_redacted(
-        self, run_module, existing_resource, persist_update, update_method
+    @pytest.mark.parametrize("supply_secret", [False, True], ids=["generated", "supplied"])
+    def test_create_and_repeat_keep_secret_private(
+        self,
+        run_module,
+        create_parameters,
+        create_method,
+        lookup_call,
+        assert_private,
+        resource_response,
+        load_response,
+        supply_secret,
     ):
-        secret = "fixture-secret-for-redaction"
-        result = run_module(client_secret=secret)
+        created = load_response(self.CREATE_OPERATION, status=201)
+        secret = "synthetic-creation-value" if supply_secret else created.client_secret
+        created.client_secret = secret
+        create_method.return_value = created
+        resource_response.results = [created]
+        self.api.providers_oauth2_list.side_effect = [
+            load_response(self.LOOKUP_OPERATION, variant="empty"),
+            resource_response,
+        ]
+        options = dict(create_parameters)
+        if supply_secret:
+            options["client_secret"] = secret
+
+        result = run_module(**options)
+        assert_private(result, secret)
         assert result["changed"] is True
+        assert result["provider"]["client_id"] == created.client_id
+        assert create_method.call_args.kwargs["o_auth2_provider_request"].client_secret == (
+            secret if supply_secret else None
+        )
+        repeated = run_module(**options)
+        assert_private(repeated, secret)
+        assert repeated["changed"] is False
+        create_method.assert_called_once()
+        assert self.api.mock_calls[-1] == lookup_call
+
+    @pytest.mark.parametrize("check_mode", [False, True], ids=["apply", "check"])
+    @pytest.mark.parametrize("rotate", [False, True], ids=["keep", "rotate"])
+    def test_existing_secret_stays_private(
+        self,
+        run_module,
+        existing_resource,
+        resource_response,
+        persist_update,
+        update_method,
+        lookup_call,
+        assert_private,
+        check_mode,
+        rotate,
+    ):
+        current = resource_response.results[0]
+        original = current.client_secret
+        replacement = "synthetic-rotation-value"
+        options = {"client_secret": replacement} if rotate else {}
+        result = run_module(_ansible_check_mode=check_mode, **options)
+        assert_private(result, original, replacement)
+        assert result["changed"] is rotate
+        assert result["provider"]["pk"] == current.pk
+        if check_mode or not rotate:
+            assert self.api.mock_calls == [lookup_call]
+            return
+
         assert (
             update_method.call_args.kwargs["patched_o_auth2_provider_request"].client_secret
-            == secret
+            == replacement
         )
-        assert secret not in json.dumps(result)
-        repeated = run_module(client_secret=secret)
+        repeated = run_module(**options)
+        assert_private(repeated, original, replacement)
         assert repeated["changed"] is False
-        assert secret not in json.dumps(repeated)
         update_method.assert_called_once()
+
+    def test_unrelated_update_keeps_existing_secret_private(
+        self,
+        run_module,
+        existing_resource,
+        resource_response,
+        persist_update,
+        update_method,
+        assert_private,
+    ):
+        secret = resource_response.results[0].client_secret
+        result = run_module(client_id="new-client-id")
+        assert_private(result, secret)
+        assert result["changed"] is True
+        patch = update_method.call_args.kwargs["patched_o_auth2_provider_request"]
+        assert "client_secret" not in patch.model_fields_set
+
+    @pytest.mark.parametrize("operation", ["lookup", "create", "update", "delete", "flow"])
+    def test_api_errors_keep_secrets_private(
+        self,
+        request,
+        run_module,
+        flows,
+        mock_error,
+        resource_response,
+        create_parameters,
+        assert_private,
+        operation,
+    ):
+        existing = resource_response.results[0].client_secret
+        supplied = "synthetic-input-value"
+        generated = "synthetic-response-value"
+        options = {"client_secret": supplied}
+        api = self.api
+        if operation == "flow":
+            api = flows
+            method = "flows_instances_list"
+            options["authorization_flow"] = "authorize"
+        else:
+            method = request.getfixturevalue(f"{operation}_operation")
+        if operation == "create":
+            request.getfixturevalue("missing_resource")
+            options.update(create_parameters)
+        elif operation == "delete":
+            options = {"state": "absent"}
+        error = mock_error(api, method, status=403, reason="Forbidden")
+        error.body = f'{{"client_secret":"{generated}","detail":"{supplied}"}}'
+        error.headers = {"X-Test": existing}
+        error.data = {"client_secret": existing}
+
+        result = run_module(expected_code=1, **options)
+        assert_private(result, supplied, generated, existing)
+        assert "403" in result["msg"]
+        assert "provider" not in result
+        self.client_class.return_value.close.assert_called_once_with()
+
+    def test_invalid_response_keeps_secret_private(
+        self, run_module, existing_resource, update_method, assert_private
+    ):
+        secret = "synthetic-response-value"
+        update_method.side_effect = ValueError(f"Invalid response with client_secret={secret}")
+        result = run_module(client_id="new-client", include_client_secret=True, expected_code=1)
+        assert_private(result, secret)
+        assert "ValueError" in result["msg"]
+
+    def test_check_mode_create_keeps_secret_private(
+        self, run_module, missing_resource, create_parameters, lookup_call, assert_private
+    ):
+        supplied = "synthetic-input-value"
+        result = run_module(**create_parameters, client_secret=supplied, _ansible_check_mode=True)
+        assert_private(result, supplied)
+        assert result["changed"] is True
+        assert self.api.mock_calls == [lookup_call]
+
+    def test_opt_in_returns_generated_secret_without_extra_lookup(
+        self,
+        run_module,
+        missing_resource,
+        create_parameters,
+        create_method,
+        lookup_call,
+        create_call,
+    ):
+        result = run_module(**create_parameters, include_client_secret=True, _ansible_no_log=True)
+        assert result["changed"] is True
+        assert result["provider"]["client_secret"] == create_method.return_value.client_secret
+        assert self.api.mock_calls == [lookup_call, create_call]
+
+    @pytest.mark.parametrize("include,check", [(True, False), (False, False), (True, True)])
+    def test_secret_visibility_does_not_change_provider(
+        self, run_module, existing_resource, resource_response, lookup_call, include, check
+    ):
+        original = resource_response.results[0].client_secret
+        result = run_module(
+            include_client_secret=include, _ansible_check_mode=check, _ansible_no_log=True
+        )
+        expected = original if include and not check else "VALUE_SPECIFIED_IN_NO_LOG_PARAMETER"
+        assert result["provider"]["client_secret"] == expected
+        assert result["changed"] is False
+        assert self.api.mock_calls == [lookup_call]
+
+    def test_opt_in_preserves_ansible_input_redaction(
+        self, run_module, existing_resource, resource_response, assert_private
+    ):
+        secret = resource_response.results[0].client_secret
+        result = run_module(client_secret=secret, include_client_secret=True)
+        assert_private(result, secret)
+        assert result["changed"] is False

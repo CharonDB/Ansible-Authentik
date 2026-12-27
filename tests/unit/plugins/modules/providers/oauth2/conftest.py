@@ -1,3 +1,4 @@
+import json
 from unittest.mock import Mock, call
 
 import pytest
@@ -59,3 +60,20 @@ def flows(monkeypatch, mock_api):
     api = mock_api(FlowsApi)
     monkeypatch.setattr("authentik_client.FlowsApi", Mock(return_value=api))
     return api
+
+
+@pytest.fixture
+def assert_private(monkeypatch, caplog):
+    """Check returned JSON and both forms of Ansible's invocation log."""
+    log = Mock()
+    monkeypatch.setattr("ansible.module_utils.basic.AnsibleModule.log", log)
+
+    def check(result, *secrets):
+        assert log.called
+        output = json.dumps(result) + str(log.call_args_list) + caplog.text
+        if any(secret in output for secret in secrets):
+            pytest.fail("A synthetic client secret appeared in module output or logs")
+        if "provider" in result:
+            assert result["provider"]["client_secret"] == "VALUE_SPECIFIED_IN_NO_LOG_PARAMETER"
+
+    return check
