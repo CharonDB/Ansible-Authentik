@@ -1,4 +1,20 @@
-# charondb.authentik
+<p align="center">
+  <img src="assets/github-splash.svg"
+       alt="charondb.authentik — Identity as Code."
+       width="100%">
+</p>
+
+<p align="center">
+  <a href="https://galaxy.ansible.com/ui/repo/published/charondb/authentik/">
+    <img src="https://img.shields.io/badge/Ansible%20Galaxy-Collection-DF8258?logo=ansible">
+  </a>
+  <a href="https://galaxy.ansible.com/ui/repo/published/charondb/authentik/">
+    <img src="https://img.shields.io/ansible/collection/v/charondb/authentik?color=DF8258&label=Version">
+  </a>
+  <a href="https://galaxy.ansible.com/ui/repo/published/charondb/authentik/">
+    <img src="https://img.shields.io/ansible/collection/d/charondb/authentik?color=DF8258&label=Downloads">
+  </a>
+</p>
 
 Ansible collection for automating the configuration and operational tasks of [Authentik](https://goauthentik.io) using the Authentik Python client.
 
