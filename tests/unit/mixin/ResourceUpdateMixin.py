@@ -2,19 +2,7 @@ import pytest
 
 
 class ResourceUpdateMixin:
-
-    def test_update_parameter(
-        self,
-        run_module,
-        existing_resource,
-        required_parameters,
-        update_parameter,
-        update_method,
-    ):
-        """Update an individual parameter on an existing resource."""
-        # Arrange
-        options = {**required_parameters, **update_parameter}
-
+    def _assert_update(self, run_module, update_method, options, expected_changes):
         # Act
         result = run_module(**options)
 
@@ -28,14 +16,36 @@ class ResourceUpdateMixin:
             if key.endswith("_request")
         )
 
-        payload = request.model_dump(mode="json", exclude_unset=True) ## exclude_unset: we want to exclude fields that weren't explicitly set
+        # Exclude fields that weren't explicitly set
+        payload = request.model_dump(mode="json", exclude_unset=True)
 
-        assert payload == update_parameter
+        assert payload == expected_changes
 
-    @pytest.mark.skip(reason="Pending implementation")
-    def test_update_multiple_parameters(self, run_module, existing_resource, update_parameters):
+    def test_update_parameter(
+        self,
+        run_module,
+        existing_resource,
+        required_parameters,
+        update_parameter,
+        update_method,
+    ):
+        """Update an individual parameter on an existing resource."""
+        options = {**required_parameters, **update_parameter}
+
+        self._assert_update(run_module, update_method, options, update_parameter)
+
+    def test_update_multiple_parameters(
+        self,
+        run_module,
+        existing_resource,
+        required_parameters,
+        update_parameters,
+        update_method,
+    ):
         """Apply multiple changes in a single update request."""
-        ...
+        options = {**required_parameters, **update_parameters}
+
+        self._assert_update(run_module, update_method, options, update_parameters)
 
     @pytest.mark.skip(reason="Pending implementation")
     def test_update_preserves_other_parameters(self, run_module, existing_resource, update_parameters):
