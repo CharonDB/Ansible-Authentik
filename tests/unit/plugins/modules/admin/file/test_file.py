@@ -77,3 +77,62 @@ class TestFile(BaseModuleTests, ModuleInitializationMixin):
         else:
             assert "file" not in result
         assert self.api.mock_calls == [lookup_call]
+
+    @pytest.mark.parametrize("name", [None, "", "  \t "], ids=["missing", "empty", "whitespace"])
+    def test_invalid_name_stops_before_lookup(self, run_module, name):
+        result = run_module(name=name, expected_code=1)
+        if name is None:
+            assert "missing required arguments: name" in result["msg"]
+            self.client_class.assert_not_called()
+        else:
+            assert result["msg"] == "name must contain a file name"
+            self.client_class.return_value.close.assert_called_once_with()
+        assert self.api.mock_calls == []
+
+    @pytest.mark.parametrize("check_mode", [False, True], ids=["apply", "check"])
+    @pytest.mark.parametrize("kind", ["omitted", "missing", "directory"])
+    def test_upload_requires_local_file(
+        self, run_module, missing_resource, tmp_path, lookup_call, kind, check_mode
+    ):
+        paths = {
+            "omitted": None,
+            "missing": str(tmp_path / "missing.svg"),
+            "directory": str(tmp_path),
+        }
+        result = run_module(src=paths[kind], _ansible_check_mode=check_mode, expected_code=1)
+        assert result["msg"] == "src must point to a local file when uploading a new file"
+        assert self.api.mock_calls == [lookup_call]
+        self.client_class.return_value.close.assert_called_once_with()
+
+    def test_lookup_failure_prevents_upload(self, run_module, source, lookup_call, mock_error):
+        error = mock_error(self.api, self.LOOKUP_OPERATION, status=403, reason="Forbidden")
+        result = run_module(src=source, expected_code=1)
+        self._assert_failure(result, error, [lookup_call])
+
+    def test_upload_failure_skips_metadata_lookup(
+        self, run_module, missing_resource, source, lookup_call, create_call, mock_error
+    ):
+        error = mock_error(self.api, self.CREATE_OPERATION, status=403, reason="Forbidden")
+        result = run_module(src=source, expected_code=1)
+        self._assert_failure(result, error, [lookup_call, create_call])
+
+    def test_metadata_lookup_failure_does_not_retry_upload(
+        self, run_module, source, lookup_call, create_call, mock_error
+    ):
+        error = mock_error(self.api, self.LOOKUP_OPERATION, status=503, reason="Unavailable")
+        self.api.admin_file_list.side_effect = [[], error]
+        result = run_module(src=source, expected_code=1)
+        self._assert_failure(result, error, [lookup_call, create_call, lookup_call])
+
+    def test_delete_failure_is_reported(
+        self, run_module, existing_resource, lookup_call, delete_call, mock_error
+    ):
+        error = mock_error(self.api, self.DELETE_OPERATION, status=404, reason="Not Found")
+        result = run_module(state="absent", expected_code=1)
+        self._assert_failure(result, error, [lookup_call, delete_call])
+
+    def _assert_failure(self, result, error, expected_calls):
+        assert result["msg"] == f"Unexpected error: {error}"
+        assert self.RESOURCE_KEY not in result
+        assert self.api.mock_calls == expected_calls
+        self.client_class.return_value.close.assert_called_once_with()
