@@ -1,25 +1,19 @@
 import json
-from unittest.mock import create_autospec
 
 import pytest
 from ansible.module_utils import basic
-from authentik_client import CoreApi
 
-from plugins.module_utils import authentik_base_module as base
 from plugins.modules.core import user
 
 USERNAME = "alice"
 SERVER_URL = "https://authentik.example.invalid/api/v3"
 
-
 @pytest.fixture
 def run_user(monkeypatch, capsys, sdk):
-    # sdk replaces the Authentik client; isolate arguments from the environment.
     monkeypatch.delenv("AUTHENTIK_SERVER_URL", raising=False)
     monkeypatch.delenv("AUTHENTIK_API_TOKEN", raising=False)
 
     def run(*, expected_code=0, **overrides):
-        # Overrides replace defaults; None omits an argument for validation tests.
         args = {
             "server_url": SERVER_URL,
             "api_token": "unit-test-token",
@@ -27,12 +21,10 @@ def run_user(monkeypatch, capsys, sdk):
             **overrides,
         }
         args = {key: value for key, value in args.items() if value is not None}
-        # Let Ansible validate arguments, redact secrets, and terminate normally.
         monkeypatch.setattr(
             basic, "_ANSIBLE_ARGS", json.dumps({"ANSIBLE_MODULE_ARGS": args}).encode()
         )
         monkeypatch.setattr(basic, "_ANSIBLE_PROFILE", "legacy")
-        # Ansible exits after writing JSON; check the exit code and parse its result.
         with pytest.raises(SystemExit) as termination:
             user.main()
         assert termination.value.code == expected_code
@@ -42,6 +34,10 @@ def run_user(monkeypatch, capsys, sdk):
 
     return run
 
+@pytest.fixture
+def run_module(run_user, users):
+    return run_user
+
 
 @pytest.fixture
 def users(sdk, mock_response):
@@ -50,3 +46,21 @@ def users(sdk, mock_response):
     listing.results[0].username = USERNAME
     listing.results[0].pk = 42
     return listing
+
+@pytest.fixture
+def existing_resource(sdk, users, mock_response):
+    api, _ = sdk
+    mock_response(api, "core_users_partial_update")
+    return sdk
+
+@pytest.fixture
+def missing_resource(sdk, mock_response):
+    api, _ = sdk
+    mock_response(api, "core_users_list", variant="empty")
+    mock_response(api, "core_users_create", status=201)
+    return sdk
+
+@pytest.fixture
+def create_method(sdk):
+    api, _ = sdk
+    return api.core_users_create

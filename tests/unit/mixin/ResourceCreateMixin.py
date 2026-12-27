@@ -3,19 +3,20 @@ import pytest
 
 class ResourceCreateMixin:
 
-    @pytest.mark.skip(reason="Pending implementation")
-    def test_create_with_individual_required_parameter(self, run_module, required_parameters):
-        """Reject each required input supplied alone when others are required."""
-        ...
+    def test_create_with_required_parameter(self, run_module, missing_resource, required_parameters, create_method):
+        """Create a resource only using it's required parameters."""
+        # Arrange
+        
+        # Act
+        result = run_module(**required_parameters)
+
+        # Assert
+        assert result["changed"] is True
+        create_method.assert_called_once()
 
     @pytest.mark.skip(reason="Pending implementation")
     def test_create_missing_required_parameter(self, run_module, required_parameters):
         """Omit each required input in turn and verify creation is blocked."""
-        ...
-
-    @pytest.mark.skip(reason="Pending implementation")
-    def test_create_with_all_required_parameters(self, run_module, missing_resource, required_parameters):
-        """Create once with only the required inputs and verify the request."""
         ...
 
     @pytest.mark.skip(reason="Pending implementation")
