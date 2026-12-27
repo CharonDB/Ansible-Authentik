@@ -3,7 +3,7 @@ import pytest
 
 class ModuleInitializationMixin:
 
-    def test_client_initialization(self, run_module, sdk):
+    def test_client_initialization(self, run_module, existing_resource):
         # Arrange - the SDK is already set up via the fixture
 
         # Act
@@ -16,7 +16,7 @@ class ModuleInitializationMixin:
             verify_ssl=True,
         )
 
-    def test_client_closed(self, run_module, sdk):
+    def test_client_closed(self, run_module, existing_resource):
         # Arrange - the SDK is already set up via the fixture
 
         # Act
@@ -61,7 +61,7 @@ class ModuleInitializationMixin:
             pytest.param({"verify_ssl": False}, False, id="disabled"),
         ],
     )
-    def test_verify_ssl(self, run_module, sdk, options, expected_ssl):
+    def test_verify_ssl(self, run_module, existing_resource, options, expected_ssl):
         """Pass the default and explicit SSL verification settings to the client."""
         # Arrange - the SDK is already set up via the fixture in BaseModuleTests
 
