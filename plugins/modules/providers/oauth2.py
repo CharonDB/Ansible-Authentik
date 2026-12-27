@@ -18,10 +18,12 @@ except ImportError:
 
 try:
     from authentik_client import (
+        ApiException,
         OAuth2ProviderRequest,
         PatchedOAuth2ProviderRequest,
     )
 except ImportError:
+    ApiException = None
     OAuth2ProviderRequest = None
     PatchedOAuth2ProviderRequest = None
 
@@ -30,6 +32,7 @@ MODULE_ARGS = {
     "name": {"type": "str", "required": True},
     "client_id": {"type": "str", "required": False},
     "client_secret": {"type": "str", "required": False, "no_log": True},
+    "include_client_secret": {"type": "bool", "default": False},
     "client_type": {"type": "str", "choices": ["confidential", "public"], "required": False},
     "authorization_flow": {"type": "str", "required": False},
     "authentication_flow": {"type": "str", "required": False},
@@ -73,6 +76,28 @@ class AuthentikOAuth2ProviderModule(AuthentikBaseModule):
             argument_spec=MODULE_ARGS,
             supports_check_mode=True,
         )
+
+    def exec_module(self, **kwargs):
+        try:
+            result = super().exec_module(**kwargs)
+        except Exception as exc:
+            self._fail_request("OAuth2 provider request", exc)
+
+        # Compare real values for idempotency, then mask only the returned copy.
+        provider = result.get(self.RESOURCE_NAME)
+        reveal_secret = self.params["include_client_secret"] and not self.check_mode
+        if not reveal_secret and provider and provider.get("client_secret") is not None:
+            provider["client_secret"] = "VALUE_SPECIFIED_IN_NO_LOG_PARAMETER"
+        return result
+
+    def _fail_request(self, operation, exc):
+        # SDK errors and validation failures can embed raw provider data.
+        # Avoid including the active exception in Ansible's optional traceback.
+        if isinstance(exc, ApiException) and isinstance(exc.status, int):
+            detail = f"HTTP {exc.status}"
+        else:
+            detail = type(exc).__name__
+        self.module.fail_json(msg=f"{operation} failed ({detail})", exception=None)
 
     def get_resource(self):
         response = self.client.providers.providers_oauth2_list(
@@ -273,8 +298,8 @@ class AuthentikOAuth2ProviderModule(AuthentikBaseModule):
         # Look up by slug
         try:
             response = self.client.flows.flows_instances_list(slug=slug)
-        except Exception as e:
-            self.fail(f"Error looking up flow with slug '{slug}': {e!s}")
+        except Exception as exc:
+            self._fail_request("OAuth2 flow lookup", exc)
 
         if len(response.results) == 0:
             self.fail(

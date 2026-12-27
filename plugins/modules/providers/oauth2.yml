@@ -22,9 +22,17 @@ DOCUMENTATION:
     client_secret:
       description:
         - Client secret for the OAuth2 provider.
-        - If not provided, one will be auto-generated.
+        - Authentik generates a secret on creation if omitted. Existing secrets are preserved when omitted.
+        - Ansible redacts a supplied secret even when O(include_client_secret) is enabled.
       type: str
       no_log: true
+    include_client_secret:
+      description:
+        - Return the client secret if Authentik supplies it in the provider response.
+        - This option affects output only. Check mode always masks secrets.
+        - Use C(no_log=true) on this task and any task that consumes the secret.
+      type: bool
+      default: false
     client_type:
       description:
         - Type of OAuth2 client.
@@ -154,6 +162,7 @@ DOCUMENTATION:
     - When updating an OAuth2 provider, only fields explicitly specified will be updated.
     - The module uses the provider name as a unique identifier.
     - For sensitive fields like C(client_secret), use Ansible vault or environment variables.
+    - Request failures report the HTTP status or error type without raw SDK response details.
     - Check mode is supported.
 
 EXAMPLES: |
@@ -171,6 +180,17 @@ EXAMPLES: |
       server_url: "{{ authentik_url }}"
       api_token: "{{ authentik_api_token }}"
       state: present
+
+  - name: Register an Authentik-generated secret when provisioning a provider
+    charondb.authentik.providers.oauth2:
+      name: My OAuth2 Provider
+      authorization_flow: "{{ auth_flow_uuid }}"
+      invalidation_flow: "{{ invalidation_flow_uuid }}"
+      include_client_secret: true
+      server_url: "{{ authentik_url }}"
+      api_token: "{{ authentik_api_token }}"
+    register: oauth2_provider
+    no_log: true
 
   - name: Update OAuth2 provider configuration
     charondb.authentik.providers.oauth2:
@@ -190,7 +210,7 @@ EXAMPLES: |
 
 RETURN:
   provider:
-    description: The OAuth2 provider object, as returned by the Authentik API.
+    description: Provider metadata. C(client_secret) is masked by default and always masked in check mode.
     type: dict
     returned: when state is present
   changed:

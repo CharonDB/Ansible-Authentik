@@ -1,0 +1,20 @@
+---
+# Try -e client_type=public -e page_number=2
+- name: Browse OAuth2 clients by type
+  hosts: localhost
+  gather_facts: false
+  vars:
+    client_type: confidential
+    page_number: 1
+  tasks:
+    - name: Fetch one page ordered by provider name
+      ansible.builtin.set_fact:
+        clients: >-
+          {{ lookup('charondb.authentik.providers.oauth2',
+                    client_type=client_type, ordering='name',
+                    page=page_number | int, page_size=10) }}
+      no_log: true
+
+    - name: Show matching provider names
+      ansible.builtin.debug:
+        msg: "{{ client_type }} clients on page {{ page_number }} — {{ clients | map(attribute='name') | join(', ') or 'none' }}"

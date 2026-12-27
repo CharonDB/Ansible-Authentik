@@ -1,0 +1,24 @@
+---
+# Try -e target_username=alice
+- name: Check an Authentik account by username
+  hosts: localhost
+  gather_facts: false
+  vars:
+    authentik_server_url: "{{ lookup('ansible.builtin.env', 'AUTHENTIK_SERVER_URL') }}"
+    authentik_api_token: "{{ lookup('ansible.builtin.env', 'AUTHENTIK_API_TOKEN') }}"
+    target_username: akadmin
+  tasks:
+    - name: Look up the account without group or role details
+      ansible.builtin.set_fact:
+        accounts: >-
+          {{ lookup('charondb.authentik.core.user', username=target_username,
+                    server_url=authentik_server_url, api_token=authentik_api_token,
+                    include_groups=false, include_roles=false) }}
+      no_log: true
+
+    - name: Show account status without printing the user record
+      ansible.builtin.debug:
+        msg: >-
+          {{ target_username }} —
+          {{ (accounts[0].is_active | ternary('active', 'inactive'))
+             if accounts | length == 1 else 'found ' ~ (accounts | length) ~ ' matches' }}

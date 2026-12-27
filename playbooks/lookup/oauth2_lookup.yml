@@ -1,0 +1,26 @@
+---
+- name: Check OAuth2 provider metadata without making changes
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Fetch one page of providers
+      ansible.builtin.set_fact:
+        providers: "{{ lookup('charondb.authentik.providers.oauth2', page=1, page_size=5) }}"
+      no_log: true
+
+    - name: Check pagination and secret exclusion
+      ansible.builtin.assert:
+        that:
+          - providers | type_debug == 'list'
+          - providers | length <= 5
+          - providers | selectattr('client_secret', 'defined') | length == 0
+      no_log: true
+
+    - name: Verify each provider by ID and exact name
+      ansible.builtin.assert:
+        that:
+          - lookup('charondb.authentik.providers.oauth2', id=item.pk) == [item]
+          - item in lookup('charondb.authentik.providers.oauth2', name=item.name)
+      loop: "{{ providers }}"
+      no_log: true

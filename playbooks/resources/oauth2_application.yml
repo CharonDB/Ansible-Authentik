@@ -1,0 +1,55 @@
+---
+- name: Connect an application to an OAuth2 provider
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  module_defaults:
+    group/charondb.authentik.core:
+      server_url: "{{ lookup('ansible.builtin.env', 'AUTHENTIK_SERVER_URL') }}"
+      api_token: "{{ lookup('ansible.builtin.env', 'AUTHENTIK_API_TOKEN') }}"
+    group/charondb.authentik.providers:
+      server_url: "{{ lookup('ansible.builtin.env', 'AUTHENTIK_SERVER_URL') }}"
+      api_token: "{{ lookup('ansible.builtin.env', 'AUTHENTIK_API_TOKEN') }}"
+  tasks:
+    - name: Allocate a unique name for this run
+      ansible.builtin.set_fact:
+        demo_name: "demo-{{ lookup('ansible.builtin.password', '/dev/null', length=16, chars=['ascii_lowercase']) }}"
+
+    - name: Provision a temporary portal
+      when: not ansible_check_mode
+      block:
+        - name: Configure a confidential client with a callback URL
+          charondb.authentik.providers.oauth2:
+            name: "{{ demo_name }}-provider"
+            client_type: confidential
+            authorization_flow: default-provider-authorization-implicit-consent
+            invalidation_flow: default-invalidation-flow
+            redirect_uris:
+              - https://portal.example.org/oauth/callback
+          no_log: true
+          diff: false
+
+        - name: Publish the application and repeat the same configuration
+          charondb.authentik.core.application:
+            slug: "{{ demo_name }}"
+            name: "Portal {{ demo_name }}"
+            provider: "{{ demo_name }}-provider"
+            meta_launch_url: https://portal.example.org
+            open_in_new_tab: true
+          loop: [create, repeat]
+          register: portal
+
+        - name: Verify the second application task made no changes
+          ansible.builtin.assert:
+            that:
+              - portal.results | map(attribute='changed') | list == [true, false]
+      always:
+        - name: Remove the application before its provider
+          charondb.authentik.core.application:
+            slug: "{{ demo_name }}"
+            state: absent
+
+        - name: Remove the OAuth2 provider
+          charondb.authentik.providers.oauth2:
+            name: "{{ demo_name }}-provider"
+            state: absent

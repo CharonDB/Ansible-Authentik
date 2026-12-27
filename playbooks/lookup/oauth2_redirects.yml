@@ -1,0 +1,19 @@
+---
+# Pass -e 'provider_name=Portal' to inspect a specific provider.
+- name: Review OAuth2 redirect rules for a named provider or the first available one
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Select a provider
+      ansible.builtin.set_fact:
+        matches: >-
+          {{ lookup('charondb.authentik.providers.oauth2', name=provider_name)
+             if provider_name is defined else
+             lookup('charondb.authentik.providers.oauth2', ordering='name', page_size=1) }}
+      no_log: true
+
+    - name: Display redirect rules only for a unique match
+      ansible.builtin.debug:
+        msg: >-
+          {{ {'provider': matches[0].name, 'redirects': matches[0].redirect_uris}
+             if matches | length == 1 else 'Expected one provider, found ' ~ (matches | length) }}

@@ -1,0 +1,54 @@
+---
+- name: Onboard a team member and update their profile
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  module_defaults:
+    group/charondb.authentik.core:
+      server_url: "{{ lookup('ansible.builtin.env', 'AUTHENTIK_SERVER_URL') }}"
+      api_token: "{{ lookup('ansible.builtin.env', 'AUTHENTIK_API_TOKEN') }}"
+  tasks:
+    - name: Allocate a unique name for this run
+      ansible.builtin.set_fact:
+        demo_name: "demo-{{ lookup('ansible.builtin.password', '/dev/null', length=16, chars=['ascii_lowercase']) }}"
+
+    - name: Manage a temporary team and account
+      when: not ansible_check_mode
+      block:
+        - name: Create the team
+          charondb.authentik.core.group:
+            name: "{{ demo_name }}-team"
+
+        - name: Create an inactive account and assign the team by name
+          charondb.authentik.core.user:
+            username: "{{ demo_name }}"
+            name: Demo Member
+            is_active: false
+            groups:
+              - "{{ demo_name }}-team"
+
+        - name: Preview, apply and repeat a profile update
+          charondb.authentik.core.user:
+            username: "{{ demo_name }}"
+            name: Demo Team Lead
+            is_active: false
+            groups:
+              - "{{ demo_name }}-team"
+          check_mode: "{{ item == 'preview' }}"
+          loop: [preview, apply, repeat]
+          register: profile
+
+        - name: Verify the preview and update reported a change only once each
+          ansible.builtin.assert:
+            that:
+              - profile.results | map(attribute='changed') | list == [true, true, false]
+      always:
+        - name: Remove the demo account
+          charondb.authentik.core.user:
+            username: "{{ demo_name }}"
+            state: absent
+
+        - name: Remove the demo team
+          charondb.authentik.core.group:
+            name: "{{ demo_name }}-team"
+            state: absent
