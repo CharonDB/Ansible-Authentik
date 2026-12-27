@@ -58,3 +58,9 @@ class TestUser(
         **OPTIONAL_PARAMETERS,
         "type": "external",
     }
+
+    INVALID_PARAMETERS: ClassVar[dict] = {
+        "type": ("unknown", ("type", "internal", "external", "unknown")),
+        "password": ("placeholder", ("Unsupported parameters", "password")),
+    }
+
