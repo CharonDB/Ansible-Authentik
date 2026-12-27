@@ -69,3 +69,8 @@ def create_method(sdk):
 def update_method(sdk):
     api, _ = sdk
     return api.core_users_partial_update
+
+@pytest.fixture
+def delete_method(sdk):
+    api, _ = sdk
+    return api.core_users_destroy
