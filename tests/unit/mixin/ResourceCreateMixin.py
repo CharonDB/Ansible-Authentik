@@ -34,10 +34,30 @@ class ResourceCreateMixin:
             assert parameter in result["msg"]
             self.client_class.assert_not_called()
 
-    @pytest.mark.skip(reason="Pending implementation")
-    def test_create_with_individual_optional_parameter(self, run_module, missing_resource, optional_parameter):
+    def test_create_with_individual_optional_parameter(
+        self,
+        run_module,
+        missing_resource,
+        required_parameters,
+        optional_parameter,
+        create_method,
+    ):
         """Verify each optional input independently in the create request."""
-        ...
+        # Arrange
+        options = {**required_parameters, **optional_parameter}
+
+        # Act
+        result = run_module(**options)
+
+        # Assert
+        assert result["changed"] is True
+        create_method.assert_called_once()
+
+        (request,) = create_method.call_args.kwargs.values()
+        payload = request.model_dump(mode="json")
+
+        for key, value in options.items():
+            assert payload[key] == value
 
     @pytest.mark.skip(reason="Pending implementation")
     def test_create_with_all_optional_parameters(self, run_module, missing_resource, optional_parameters):
