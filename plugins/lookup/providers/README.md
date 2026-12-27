@@ -19,3 +19,13 @@ provider and cannot be combined with list filters.
 ```
 
 See the [provider options](oauth2.yml) for all supported filters.
+
+## Client secret
+
+Use `charondb.authentik.providers.oauth2_secret` to read one provider's secret
+by exact name without changing the provider. Set `AUTHENTIK_SERVER_URL` and
+`AUTHENTIK_API_TOKEN` on the controller. The lookup also runs in check mode.
+
+Use the value directly in a protected task. Set `no_log: true` and
+`diff: false`, restrict the destination file permissions, and avoid debug
+output and cached facts. See the [usage example](oauth2_secret.yml).
