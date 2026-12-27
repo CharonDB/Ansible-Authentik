@@ -47,10 +47,10 @@ class ModuleInitializationMixin:
         # Assert
         assert "Authentik token must be provided." in result["msg"]
 
-        ## The client should have been called once
-        self.client_class.assert_called_once()
-        assert self.client_class.call_args.kwargs["token"] is None\
-        ## However, the API should not have been called
+        self.client_class.assert_called_once_with(
+            host="https://authentik.example.invalid/api/v3", token=None, verify_ssl=True
+        )
+        self.client_class.return_value.close.assert_not_called()
         assert self.api.mock_calls == []
 
     @pytest.mark.parametrize(

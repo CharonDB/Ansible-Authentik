@@ -5,9 +5,8 @@ class ResourceCheckModeMixin:
         run_module,
         missing_resource,
         required_parameters,
-        create_method,
-        update_method,
-        delete_method,
+        lookup_call,
+        resource_key,
     ):
         """Predict creation without issuing a write."""
         # Arrange
@@ -18,9 +17,8 @@ class ResourceCheckModeMixin:
 
         # Assert
         assert result["changed"] is True
-        create_method.assert_not_called()
-        update_method.assert_not_called()
-        delete_method.assert_not_called()
+        assert self.api.mock_calls == [lookup_call]
+        assert resource_key not in result
 
     def test_check_mode_update(
         self,
@@ -28,9 +26,9 @@ class ResourceCheckModeMixin:
         existing_resource,
         required_parameters,
         update_parameter,
-        create_method,
-        update_method,
-        delete_method,
+        lookup_call,
+        resource_key,
+        expected_check_mode_resource,
     ):
         """Predict an update without issuing a write."""
         # Arrange
@@ -45,18 +43,17 @@ class ResourceCheckModeMixin:
 
         # Assert
         assert result["changed"] is True
-        create_method.assert_not_called()
-        update_method.assert_not_called()
-        delete_method.assert_not_called()
+        assert self.api.mock_calls == [lookup_call]
+        for key, value in expected_check_mode_resource.items():
+            assert result[resource_key][key] == value
 
     def test_check_mode_delete(
         self,
         run_module,
         existing_resource,
         required_parameters,
-        create_method,
-        update_method,
-        delete_method,
+        lookup_call,
+        resource_key,
     ):
         """Predict deletion without issuing a write."""
         # Arrange
@@ -71,9 +68,8 @@ class ResourceCheckModeMixin:
 
         # Assert
         assert result["changed"] is True
-        create_method.assert_not_called()
-        update_method.assert_not_called()
-        delete_method.assert_not_called()
+        assert self.api.mock_calls == [lookup_call]
+        assert resource_key not in result
 
     def test_check_mode_present_and_matches(
         self,
@@ -81,9 +77,9 @@ class ResourceCheckModeMixin:
         existing_resource,
         required_parameters,
         matching_parameters,
-        create_method,
-        update_method,
-        delete_method,
+        lookup_call,
+        resource_key,
+        expected_check_mode_resource,
     ):
         """Report no change or writes for a matching resource."""
         # Arrange
@@ -98,18 +94,17 @@ class ResourceCheckModeMixin:
 
         # Assert
         assert result["changed"] is False
-        create_method.assert_not_called()
-        update_method.assert_not_called()
-        delete_method.assert_not_called()
+        assert self.api.mock_calls == [lookup_call]
+        for key, value in expected_check_mode_resource.items():
+            assert result[resource_key][key] == value
 
     def test_check_mode_absent_and_missing(
         self,
         run_module,
         missing_resource,
         required_parameters,
-        create_method,
-        update_method,
-        delete_method,
+        lookup_call,
+        resource_key,
     ):
         """Report no change or writes for an already absent resource."""
         # Arrange
@@ -124,6 +119,5 @@ class ResourceCheckModeMixin:
 
         # Assert
         assert result["changed"] is False
-        create_method.assert_not_called()
-        update_method.assert_not_called()
-        delete_method.assert_not_called()
+        assert self.api.mock_calls == [lookup_call]
+        assert resource_key not in result

@@ -18,6 +18,7 @@ class ResourceErrorMixin:
         run_module,
         required_parameters,
         lookup_operation,
+        lookup_call,
         mock_error,
         create_method,
         update_method,
@@ -39,9 +40,7 @@ class ResourceErrorMixin:
 
         # Assert
         assert result["msg"] == f"Unexpected error: {error}"
-        create_method.assert_not_called()
-        update_method.assert_not_called()
-        delete_method.assert_not_called()
+        assert self.api.mock_calls == [lookup_call]
         self.client_class.return_value.close.assert_called_once_with()
 
     @pytest.mark.parametrize(
@@ -78,6 +77,7 @@ class ResourceErrorMixin:
         elif operation == "delete":
             options["state"] = "absent"
 
+        mutation_call = request.getfixturevalue(f"{operation}_call")
         mutation_operation = request.getfixturevalue(f"{operation}_operation")
 
         error = mock_error(
@@ -92,10 +92,7 @@ class ResourceErrorMixin:
 
         # Assert
         assert result["msg"] == f"Unexpected error: {error}"
-        assert [call[0] for call in self.api.method_calls] == [
-            lookup_operation,
-            mutation_operation,
-        ]
+        assert self.api.mock_calls == [lookup_call, mutation_call]
         self.client_class.return_value.close.assert_called_once_with()
 
     @pytest.mark.parametrize(
@@ -111,9 +108,7 @@ class ResourceErrorMixin:
         run_module,
         required_parameters,
         lookup_operation,
-        create_method,
-        update_method,
-        delete_method,
+        lookup_call,
         error,
     ):
         """Report connection failures and timeouts through the module result."""
@@ -126,10 +121,7 @@ class ResourceErrorMixin:
 
         # Assert
         assert result["msg"] == f"Unexpected error: {error}"
-        lookup_method.assert_called_once()
-        create_method.assert_not_called()
-        update_method.assert_not_called()
-        delete_method.assert_not_called()
+        assert self.api.mock_calls == [lookup_call]
         self.client_class.return_value.close.assert_called_once_with()
 
     def test_client_configuration_error(
