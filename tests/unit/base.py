@@ -30,6 +30,10 @@ class BaseModuleTests:
         return _module_parameters(type(self), "UPDATE_PARAMETERS")
 
     @pytest.fixture
+    def matching_parameters(self):
+        return _module_parameters(type(self), "MATCHING_PARAMETERS")
+
+    @pytest.fixture
     def required_parameter(self, request, required_parameters):
         key = request.param
         return {key: required_parameters[key]}
@@ -43,3 +47,4 @@ class BaseModuleTests:
     def update_parameter(self, request, update_parameters):
         key = request.param
         return {key: update_parameters[key]}
+

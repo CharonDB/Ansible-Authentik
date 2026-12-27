@@ -47,15 +47,23 @@ class ResourceUpdateMixin:
 
         self._assert_update(run_module, update_method, options, update_parameters)
 
-    @pytest.mark.skip(reason="Pending implementation")
-    def test_update_preserves_other_parameters(self, run_module, existing_resource, update_parameters):
-        """Preserve omitted fields that have no managed default."""
-        ...
-
-    @pytest.mark.skip(reason="Pending implementation")
-    def test_update_only_differing_fields(self, run_module, existing_resource, update_parameters):
+    def test_update_only_differing_fields(
+        self,
+        run_module,
+        existing_resource,
+        required_parameters,
+        matching_parameters,
+        update_parameter,
+        update_method,
+    ):
         """Exclude supplied values that already match from the patch."""
-        ...
+        options = {
+            **required_parameters,
+            **matching_parameters,
+            **update_parameter,
+        }
+
+        self._assert_update(run_module, update_method, options, update_parameter)
 
     @pytest.mark.skip(reason="Pending implementation")
     def test_present_and_matches(self, run_module, existing_resource):

@@ -8,6 +8,7 @@ GROUP_ID = "00000000-0000-4000-8000-000000000002"
 
 class TestUser(BaseModuleTests, ModuleInitializationMixin, ResourceCreateMixin, ResourceUpdateMixin, ResourceDeleteMixin):
 
+    ## Required parameters: what must be provided (AKA: PK)?
     REQUIRED_PARAMETERS = {
         "username": USERNAME,
     }
@@ -22,6 +23,18 @@ class TestUser(BaseModuleTests, ModuleInitializationMixin, ResourceCreateMixin, 
         "type": "internal",
     }
 
+    ## Matching Parameters: what does the user currently look like?
+    MATCHING_PARAMETERS = {
+        "name": "Test Resource",
+        "is_active": True,
+        "email": "test@example.com",
+        "attributes": {},
+        "groups": ["00000000-0000-4000-8000-000000000001"],
+        "path": "test_path",
+        "type": "internal",
+    }
+
+    ## Update Parameters: what changes can/should be applied to the resource?
     UPDATE_PARAMETERS = {
         **OPTIONAL_PARAMETERS,
         "type": "external",
