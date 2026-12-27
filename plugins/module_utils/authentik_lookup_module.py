@@ -157,3 +157,38 @@ class AuthentikLookupModule(LookupBase):
                 query_kwargs[param] = list(value) if isinstance(value, list) else value
 
         return query_kwargs
+
+    def fetch_pages(self, fetch, **params):
+        """Collect results unless the caller requested a single page."""
+        response = fetch(**params)
+        if "page" in params or not self.get_option("all_pages"):
+            return response
+
+        results = list(response.results)
+        page = 1
+        while next_page := response.pagination.next:
+            if next_page <= page or not float(next_page).is_integer():
+                raise AnsibleError("Authentik returned a non-advancing page number.")
+            page = int(next_page)
+            response = fetch(page=page, **params)
+            results.extend(response.results)
+        return results
+
+    def get_selector(self, terms, option):
+        """Accept a single string as either a positional term or a named selector."""
+        value = self.get_option(option)
+        if terms:
+            if len(terms) != 1 or value is not None:
+                raise AnsibleError(f"Specify exactly one {option}, as a term or an option.")
+            value = terms[0]
+        if value is not None and (not isinstance(value, str) or not value.strip()):
+            raise AnsibleError(f"Provide a non-empty {option}.")
+        return value
+
+
+class AuthentikModelLookupModule(AuthentikLookupModule):
+    """Serialize SDK models with their read-only fields, including primary keys."""
+
+    @staticmethod
+    def serialize_results(results):
+        return [item.model_dump(mode="json") for item in results]

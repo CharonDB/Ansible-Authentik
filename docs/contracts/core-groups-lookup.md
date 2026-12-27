@@ -1,5 +1,10 @@
 # Core Groups Lookup — Resource Contract
 
+> **Historical design.** See the [implemented group lookup](../../plugins/lookup/core/group.yml)
+> for current options. The plugin is `charondb.authentik.core.group` and also supports
+> retrieval by UUID. Setting `page_size` alone controls the batch size while traversal
+> continues. Use `page` or `all_pages=false` to request a single page.
+
 Stage 0 contract for `charondb.authentik.groups`. Scope: lookup only (Stage 1+ may implement). Do not implement code in Stage 0.
 
 Evidence inspection: `.venv/Lib/site-packages/authentik_client/api/core_api.py::core_groups_list` (SDK 2026.2.3), `models/group.py`, `models/paginated_group_list.py`, `models/pagination.py`. Command: `grep -n "def core_groups_list" -A 40 .venv/Lib/site-packages/authentik_client/api/core_api.py`.

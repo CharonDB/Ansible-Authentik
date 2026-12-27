@@ -7,34 +7,24 @@ Lookup plugins for retrieving core Authentik resources.
 | Plugin | Description | Status |
 |--------|-------------|--------|
 | `user` | Look up Authentik user objects | ✅ Production Ready |
-
-## Lookup Status Legend
-
-- **📋 Planned** - Planned for future implementation, not yet started
-- **🔄 WIP** - Work in progress, early-stage development
-- **✓ Usable** - Functional implementation, basic manual testing
-- **🔗 Integration Tested** - End-to-end testing against live Authentik server
-- **🧪 Unit Tested** - Comprehensive unit test coverage, all tests passing
-- **✅ Production Ready** - Fully tested (integration + unit), stable API, recommended for production use
+| [group](group.yml) | Retrieve by UUID or filter groups and memberships | Unit and live tests |
+| [application](application.yml) | Retrieve by slug or filter applications | Unit and live tests |
 
 ## Usage
 
+Set `AUTHENTIK_SERVER_URL` and `AUTHENTIK_API_TOKEN` on the controller.
+Group and application lists fetch all pages by default. Use `page=1` or
+`all_pages=false` for one page. A UUID or slug selects a single object
+and cannot be combined with list filters. Results are always lists.
+
 ```yaml
-- name: Look up Authentik users
-  hosts: localhost
-  gather_facts: false
-
-  tasks:
-    - name: Find user by username
-      charondb.authentik.core.user:
-        server_url: "https://authentik.example.com"
-        api_token: "{{ lookup('ansible.builtin.env', 'AUTHENTIK_API_TOKEN') }}"
-        authentik_username: jdoe
-      register: user_result
-
-    - name: Display user info
-      debug:
-        msg: "Found user: {{ user_result.results[0] }}"
+- name: Read account, group and application metadata
+  ansible.builtin.set_fact:
+    accounts: >-
+      {{ lookup('charondb.authentik.core.user', username='jdoe',
+                server_url=lookup('ansible.builtin.env', 'AUTHENTIK_SERVER_URL'),
+                api_token=lookup('ansible.builtin.env', 'AUTHENTIK_API_TOKEN')) }}
+    teams: "{{ lookup('charondb.authentik.core.group', name='Engineering', include_users=false) }}"
+    portals: "{{ lookup('charondb.authentik.core.application', slug='portal') }}"
+  no_log: true
 ```
-
-For detailed lookup documentation, see the individual lookup documentation files (`.yml` files in this directory).
