@@ -3,7 +3,7 @@
 Ansible collection for automating the configuration and operational tasks of [Authentik](https://goauthentik.io) using the Authentik Python client.
 
 > [!WARNING]
-> **This collection is not yet ready for production use.** Unit tests are still under active development. Treat the collection as pre-production until every module has adequate unit test coverage, including modules that already pass integration tests.
+> **This collection is still pre-production.** All six [resource modules](plugins/modules/README.md) have unit tests. Two check-mode validation issues remain in the [core modules](plugins/modules/core/README.md).
 >
 > Contributions are welcome, especially tests that expand coverage for existing modules.
 
