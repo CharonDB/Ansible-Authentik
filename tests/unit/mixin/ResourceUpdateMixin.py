@@ -88,7 +88,29 @@ class ResourceUpdateMixin:
         update_method.assert_not_called()
         delete_method.assert_not_called()
 
-    @pytest.mark.skip(reason="Pending implementation")
-    def test_parameter_idempotency(self, run_module, existing_resource, update_parameters):
-        """Reapply each update against the updated state and verify no further writes."""
-        ...
+    def test_parameter_idempotency(
+        self,
+        run_module,
+        existing_resource,
+        required_parameters,
+        update_parameter,
+        update_method,
+        create_method,
+        delete_method,
+        persist_update,
+    ):
+        """Reapply an update and verify no further changes occur."""
+        # Arrange
+        options = {**required_parameters, **update_parameter}
+
+        # First run - apply the change
+        self._assert_update(run_module, update_method, options, update_parameter)
+
+        # Second run - verify idempotency
+        result = run_module(**options)
+
+        # Assert
+        assert result["changed"] is False
+        update_method.assert_called_once()
+        create_method.assert_not_called()
+        delete_method.assert_not_called()
