@@ -168,6 +168,9 @@ class AuthentikLookupModule(LookupBase):
 
     def fetch_pages(self, fetch, **params):
         """Collect results unless the caller requested a single page."""
+        for key in ("page", "page_size"):
+            if key in params and (isinstance(params[key], bool) or params[key] < 1):
+                raise AnsibleError(f"{key} must be a positive integer.")
         response = fetch(**params)
         if "page" in params or not self.get_option("all_pages"):
             return response
