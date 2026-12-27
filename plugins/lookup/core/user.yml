@@ -10,6 +10,8 @@ DOCUMENTATION:
   requirements:
     - authentik_client
   options:
+    _terms:
+      description: One optional username, equivalent to O(username).
     server_url:
       description: Authentik server URL.
       type: str
@@ -82,6 +84,10 @@ DOCUMENTATION:
       description: Field to use for ordering results.
       type: str
       required: false
+    all_pages:
+      description: Fetch all matching pages unless O(page) is set.
+      type: bool
+      default: false
     page:
       description: Page number for paginated results.
       type: int
@@ -118,7 +124,7 @@ DOCUMENTATION:
       elements: str
       required: false
     username:
-      description: Filter by username.
+      description: Filter by username. Cannot be combined with a positional username.
       type: str
       required: false
     uuid:
@@ -127,38 +133,25 @@ DOCUMENTATION:
       required: false
 
 EXAMPLES: |
+  - name: Get a user by positional username
+    ansible.builtin.set_fact:
+      accounts: "{{ lookup('charondb.authentik.core.user', 'jdoe') }}"
+    no_log: true
 
-  - name: Get all users
-    ansible.builtin.debug:
-      msg: "{{ lookup('charondb.authentik.core.user', server_url=authentik_url, api_token=authentik_token) }}"
+  - name: List active internal users across all pages
+    ansible.builtin.set_fact:
+      active_users: >-
+        {{ lookup('charondb.authentik.core.user', is_active=true,
+                  type=['internal'], all_pages=true, page_size=50) }}
+    no_log: true
 
-  - name: Get active internal users
-    ansible.builtin.debug:
-      msg: >-
-        {{ lookup('charondb.authentik.core.user',
-             server_url=authentik_url,
-             api_token=authentik_token,
-             is_active=true,
-             type=['internal']) }}
-
-  - name: Search for a user by username
-    ansible.builtin.debug:
-      msg: >-
-        {{ lookup('charondb.authentik.core.user',
-             server_url=authentik_url,
-             api_token=authentik_token,
-             username='jdoe') }}
-
-  - name: Get users in a group by name or UUID
-    ansible.builtin.debug:
-      msg: >-
-        {{ lookup('charondb.authentik.core.user',
-             server_url=authentik_url,
-             api_token=authentik_token,
-             groups=['authentik Admins']) }}
+  - name: Read the first page of group members
+    ansible.builtin.set_fact:
+      members: "{{ lookup('charondb.authentik.core.user', groups=['authentik Admins'], page=1) }}"
+    no_log: true
 
 RETURN:
   _list:
-    description: List of user objects returned by Authentik.
+    description: List of user objects including read-only identifiers. Returns one page by default.
     type: list
     elements: dict

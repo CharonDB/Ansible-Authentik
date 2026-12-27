@@ -13,7 +13,9 @@ Lookup plugins for retrieving core Authentik resources.
 ## Usage
 
 Set `AUTHENTIK_SERVER_URL` and `AUTHENTIK_API_TOKEN` on the controller.
-Group and application lists fetch all pages by default. Use `page=1` or
+User lookups return one page by default. Pass `all_pages=true` to retrieve all
+matches. A positional username is equivalent to `username=`. Group and
+application lists fetch all pages by default. Use `page=1` or
 `all_pages=false` for one page. A UUID or slug selects a single object
 and cannot be combined with list filters. Results are always lists.
 
