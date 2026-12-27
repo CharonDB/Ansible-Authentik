@@ -32,3 +32,31 @@ Lookup plugins are organized by domain. See the domain-specific README for detai
 | **[Providers](providers/README.md)** | OAuth2 providers and client secrets | `oauth2`, `oauth2_secret` |
 
 Each domain has its own lookup status tracking. See the individual domain READMEs for complete lookup lists and implementation status.
+
+## Selectors and results in v0.2.0
+
+Use one positional term or its named equivalent. Supplying both, multiple
+terms or a blank selector raises an error. The table describes results from
+`lookup()`. Object lookups return a list even for a single match. An empty
+list query returns `[]`. Direct retrieval can raise an API error for a missing ID.
+
+| Lookup | Positional term | Behavior |
+|---|---|---|
+| `core.user` | Username (`username`) | Combines with user filters. Returns one page by default. |
+| `core.group` | UUID (`group_uuid`) | Direct retrieval allows inclusion options. Lists fetch all pages by default. |
+| `core.application` | Slug (`slug`) | Direct retrieval by slug. Lists fetch all pages by default. |
+| `providers.oauth2` | Name (`name`) | Name combines with filters. Named `id` retrieves one provider. Lists return one page by default. |
+| `providers.oauth2_secret` | Required exact name | Returns a single secret string. Protect the task with `no_log: true`. |
+| `admin.file` | File name (`name`) | Exact name excludes `search`. Returns unpaginated metadata. |
+| `admin.settings` | None | Returns a one-element list and preserves missing flags. |
+
+For paginated lists, `page` and `page_size` start at 1. An explicit `page`
+always selects one page. Otherwise `all_pages` controls traversal and
+`page_size` controls each request. Direct retrieval by UUID, slug or ID
+cannot be combined with list filters or page numbers.
+
+Existing pagination defaults are unchanged. To migrate user lookups, remove
+any previously ignored positional terms or use one as the username. User
+results now include read-only fields such as `pk` and `uuid`. Compare the
+fields you need if your playbooks previously compared whole dictionaries.
+See the [pagination example](../../playbooks/lookup/pagination.yml).

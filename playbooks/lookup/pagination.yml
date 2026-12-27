@@ -1,0 +1,32 @@
+---
+- name: Compare one page with all matching users and OAuth2 providers
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Fetch the first page and all pages in a stable order
+      ansible.builtin.set_fact:
+        first_users: "{{ lookup('charondb.authentik.core.user', ordering='username', page_size=2) }}"
+        all_users: "{{ lookup('charondb.authentik.core.user', ordering='username', page_size=2, all_pages=true) }}"
+        first_clients: "{{ lookup('charondb.authentik.providers.oauth2', ordering='pk', page_size=2, page=1, all_pages=true) }}"
+        all_clients: "{{ lookup('charondb.authentik.providers.oauth2', ordering='pk', page_size=2, all_pages=true) }}"
+      no_log: true
+
+    - name: Verify page boundaries, identifiers and secret exclusion
+      ansible.builtin.assert:
+        that:
+          - first_users == all_users[:2]
+          - first_clients == all_clients[:2]
+          - all_users | selectattr('pk', 'undefined') | length == 0
+          - all_users | selectattr('uuid', 'undefined') | length == 0
+          - all_clients | selectattr('client_secret', 'defined') | length == 0
+      no_log: true
+
+    - name: Verify the positional username matches the named filter
+      ansible.builtin.assert:
+        that:
+          - lookup('charondb.authentik.core.user', account) == lookup('charondb.authentik.core.user', username=account)
+          - first_users[0] in lookup('charondb.authentik.core.user', account)
+      vars:
+        account: "{{ first_users[0].username }}"
+      when: first_users | length > 0
+      no_log: true
