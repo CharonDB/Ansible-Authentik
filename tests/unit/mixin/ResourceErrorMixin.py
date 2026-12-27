@@ -43,10 +43,59 @@ class ResourceErrorMixin:
         delete_method.assert_not_called()
         self.client_class.return_value.close.assert_called_once_with()
 
-    @pytest.mark.skip(reason="Pending implementation")
-    def test_mutation_api_errors(self, run_module, sdk, mock_error):
+    @pytest.mark.parametrize(
+        ("operation", "status", "reason"),
+        [
+            ("create", 400, "Bad Request"),
+            ("update", 400, "Bad Request"),
+            ("delete", 404, "Not Found"),
+        ],
+    )
+    def test_mutation_api_errors(
+        self,
+        request,
+        run_module,
+        required_parameters,
+        update_parameters,
+        lookup_operation,
+        mock_error,
+        operation,
+        status,
+        reason,
+    ):
         """Report errors returned by create, update and delete requests."""
-        ...
+        # Arrange
+        options = {**required_parameters}
+
+        if operation == "create":
+            request.getfixturevalue("missing_resource")
+        else:
+            request.getfixturevalue("existing_resource")
+
+        if operation == "update":
+            options.update(update_parameters)
+        elif operation == "delete":
+            options["state"] = "absent"
+
+        mutation_operation = request.getfixturevalue(f"{operation}_operation")
+
+        error = mock_error(
+            self.api,
+            mutation_operation,
+            status=status,
+            reason=reason,
+        )
+
+        # Act
+        result = run_module(**options, expected_code=1)
+
+        # Assert
+        assert result["msg"] == f"Unexpected error: {error}"
+        assert [call[0] for call in self.api.method_calls] == [
+            lookup_operation,
+            mutation_operation,
+        ]
+        self.client_class.return_value.close.assert_called_once_with()
 
     @pytest.mark.skip(reason="Pending implementation")
     def test_transport_errors(self, run_module, sdk):
