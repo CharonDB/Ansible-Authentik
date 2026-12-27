@@ -1,0 +1,73 @@
+DOCUMENTATION = """
+name: settings
+author:
+- Charon De Beukelaer (@charondb)
+short_description: Read Authentik tenant settings
+description:
+- Read current tenant settings without adding defaults for missing flags.
+requirements:
+- authentik_client
+options:
+  server_url:
+    description: Authentik server URL.
+    type: str
+    required: true
+    env:
+    - name: AUTHENTIK_SERVER_URL
+    vars:
+    - name: authentik_server_url
+  api_token:
+    description: API token with read access to the requested resource.
+    type: str
+    required: true
+    env:
+    - name: AUTHENTIK_API_TOKEN
+    vars:
+    - name: authentik_api_token
+  verify_ssl:
+    description: Verify the server TLS certificate.
+    type: bool
+    default: true
+    vars:
+    - name: authentik_verify_ssl
+"""
+
+EXAMPLES = """
+- name: Read Authentik tenant settings
+  ansible.builtin.set_fact:
+    authentik_settings: "{{ lookup('charondb.authentik.admin.settings') }}"
+  no_log: true
+"""
+
+RETURN = """
+_raw:
+  description: A list containing the tenant settings dictionary.
+  type: list
+  elements: dict
+"""
+
+import json
+
+from ansible.errors import AnsibleError
+
+try:
+    from ansible_collections.charondb.authentik.plugins.module_utils.authentik_lookup_module import (
+        AuthentikLookupModule,
+    )
+except ImportError:
+    from plugins.module_utils.authentik_lookup_module import AuthentikLookupModule
+
+
+class LookupModule(AuthentikLookupModule):
+    def exec_lookup(self, terms):
+        if terms:
+            raise AnsibleError("The settings lookup takes no terms.")
+        # The generated Settings model requires every flag, even for sparse responses.
+        response = self.client.admin.admin_settings_retrieve_without_preload_content()
+        with response:
+            if response.status != 200:
+                raise AnsibleError(f"Unable to read tenant settings (HTTP {response.status}).")
+            settings = json.loads(response.read())
+        if not isinstance(settings, dict):
+            raise AnsibleError("Expected a tenant settings object.")
+        return [settings]
