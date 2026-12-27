@@ -53,7 +53,21 @@ class ModuleInitializationMixin:
         ## However, the API should not have been called
         assert self.api.mock_calls == []
 
-    @pytest.mark.skip(reason="Pending implementation")
-    def test_verify_ssl(self, run_module, sdk):
+    @pytest.mark.parametrize(
+        ("options", "expected_ssl"),
+        [
+            pytest.param({}, True, id="default"),
+            pytest.param({"verify_ssl": True}, True, id="enabled"),
+            pytest.param({"verify_ssl": False}, False, id="disabled"),
+        ],
+    )
+    def test_verify_ssl(self, run_module, sdk, options, expected_ssl):
         """Pass the default and explicit SSL verification settings to the client."""
-        ...
+        # Arrange - the SDK is already set up via the fixture in BaseModuleTests
+
+        # Act
+        run_module(**options)
+
+        # Assert
+        assert self.client_class.call_args.kwargs["verify_ssl"] is expected_ssl
+        assert self.client_class.return_value.configuration.verify_ssl is expected_ssl
