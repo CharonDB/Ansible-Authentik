@@ -14,6 +14,12 @@ class ResourceCreateMixin:
         assert result["changed"] is True
         create_method.assert_called_once()
 
+
+        (request,) = create_method.call_args.kwargs.values()
+
+        for key, value in required_parameters.items():
+            assert getattr(request, key) == value
+
     @pytest.mark.skip(reason="Pending implementation")
     def test_create_missing_required_parameter(self, run_module, required_parameters):
         """Omit each required input in turn and verify creation is blocked."""
