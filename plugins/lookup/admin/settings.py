@@ -70,7 +70,7 @@ class LookupModule(AuthentikLookupModule):
         response = self.client.admin.admin_settings_retrieve_without_preload_content()
         with response:
             if response.status != 200:
-                raise LookupValidationError(f"Unable to read tenant settings (HTTP {response.status}).")
+                raise LookupValidationError(self._api_error_message(response.status))
             settings = json.loads(response.read())
         if not isinstance(settings, dict):
             raise LookupValidationError("Expected a tenant settings object.")

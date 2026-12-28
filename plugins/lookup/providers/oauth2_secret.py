@@ -72,11 +72,7 @@ class LookupModule(AuthentikLookupModule):
         if len(terms) != 1 or not isinstance(terms[0], str) or not terms[0].strip():
             raise LookupValidationError("Specify exactly one non-empty OAuth2 provider name.")
         name = terms[0]
-        try:
-            response = self.client.providers.providers_oauth2_list(name=name)
-        except Exception:
-            # Raw SDK errors can contain provider data.
-            raise LookupValidationError("Unable to retrieve the OAuth2 provider.") from None
+        response = self.client.providers.providers_oauth2_list(name=name)
 
         if not response.results or response.results[0].name != name:
             raise LookupValidationError("No matching OAuth2 provider found.")

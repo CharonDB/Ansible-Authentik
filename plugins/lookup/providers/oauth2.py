@@ -175,12 +175,6 @@ class LookupModule(AuthentikLookupModule):
                     raise LookupValidationError(f"Invalid UUID in {key}.") from None
         return self.fetch_pages(self.client.providers.providers_oauth2_list, **filters)
 
-    def _api_error_message(self, exc):
-        # SDK validation errors can include the entire provider response.
-        status = getattr(exc, "status", None)
-        suffix = f" (HTTP {status})" if isinstance(status, int) else ""
-        return f"OAuth2 provider lookup failed{suffix}"
-
     @staticmethod
     def serialize_results(results):
         # The SDK's to_dict() drops read-only fields such as the provider ID.
