@@ -53,7 +53,7 @@ services:
       - ./dev/templates:/templates
 
   worker:
-    image: ${AUTHENTIK_IMAGE:-ghcr.io/goauthentik/server}:${AUTHENTIK_TAG:-2026.2.3}
+    image: ${AUTHENTIK_IMAGE:-ghcr.io/goauthentik/server}:${AUTHENTIK_TAG:-2026.11.1}
     restart: unless-stopped
     command: worker
     shm_size: 512mb
