@@ -1,2 +1,2 @@
-authentik_client==2026.2.3
+authentik_client==2026.11.1
 ansible-core
