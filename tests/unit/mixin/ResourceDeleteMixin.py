@@ -1,5 +1,4 @@
 class ResourceDeleteMixin:
-
     def test_delete_existing_resource(
         self,
         run_module,
