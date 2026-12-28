@@ -22,6 +22,10 @@ except ImportError:
     )
 
 
+class LookupValidationError(AnsibleError):
+    """A public diagnostic built from fixed messages and option names only."""
+
+
 class AuthentikLookupModule(LookupBase):
     """Domain-neutral connection and result handling for Authentik lookups."""
 
@@ -170,7 +174,7 @@ class AuthentikLookupModule(LookupBase):
         """Collect results unless the caller requested a single page."""
         for key in ("page", "page_size"):
             if key in params and (isinstance(params[key], bool) or params[key] < 1):
-                raise AnsibleError(f"{key} must be a positive integer.")
+                raise LookupValidationError(f"{key} must be a positive integer.")
         response = fetch(**params)
         if "page" in params or not self.get_option("all_pages"):
             return response
@@ -179,7 +183,7 @@ class AuthentikLookupModule(LookupBase):
         page = 1
         while next_page := response.pagination.next:
             if next_page <= page or not float(next_page).is_integer():
-                raise AnsibleError("Authentik returned a non-advancing page number.")
+                raise LookupValidationError("Authentik returned a non-advancing page number.")
             page = int(next_page)
             response = fetch(page=page, **params)
             results.extend(response.results)
@@ -190,10 +194,12 @@ class AuthentikLookupModule(LookupBase):
         value = self.get_option(option)
         if terms:
             if len(terms) != 1 or value is not None:
-                raise AnsibleError(f"Specify exactly one {option}, as a term or an option.")
+                raise LookupValidationError(
+                    f"Specify exactly one {option}, as a term or an option."
+                )
             value = terms[0]
         if value is not None and (not isinstance(value, str) or not value.strip()):
-            raise AnsibleError(f"Provide a non-empty {option}.")
+            raise LookupValidationError(f"Provide a non-empty {option}.")
         return value
 
 
