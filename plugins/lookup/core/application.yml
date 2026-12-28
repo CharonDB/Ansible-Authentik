@@ -52,7 +52,7 @@ DOCUMENTATION:
       type: bool
       default: true
     name:
-      description: Filter by application name.
+      description: Match an exact application name within the fetched pages. Use O(search) for partial matches.
       type: str
     group:
       description: Filter by application group.

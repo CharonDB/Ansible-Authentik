@@ -174,3 +174,18 @@ def test_settings_response(run_lookup, mock_api, status, body):
             run(settings)
         assert "private" not in str(error.value)
     response.__exit__.assert_called_once()
+
+
+@pytest.mark.parametrize("all_pages", [False, True])
+@pytest.mark.parametrize("name", ["Test Resource", "missing"])
+def test_application_name_excludes_unrelated_results(
+    run_lookup, mock_api, mock_response, name, all_pages
+):
+    run, client = run_lookup
+    client.core = mock_api(CoreApi)
+    page = mock_response(client.core, "core_applications_list")
+    page.pagination.next = 0
+    page.results.append(page.results[0].model_copy(update={"name": "Unrelated"}))
+    result = run(application, name=name, all_pages=all_pages)
+    assert [app["name"] for app in result] == ([] if name == "missing" else [name])
+    client.core.core_applications_list.assert_called_once_with(name=name)

@@ -52,7 +52,7 @@ options:
     type: bool
     default: true
   name:
-    description: Filter by application name.
+    description: Match an exact application name within the fetched pages. Use O(search) for partial matches.
     type: str
   group:
     description: Filter by application group.
@@ -124,4 +124,8 @@ class LookupModule(AuthentikModelLookupModule):
             if filters:
                 raise AnsibleError("slug cannot be combined with list filters or pagination.")
             return [self.client.core.core_applications_retrieve(slug=slug)]
-        return self.fetch_pages(self.client.core.core_applications_list, **filters)
+        response = self.fetch_pages(self.client.core.core_applications_list, **filters)
+        if "name" not in filters:
+            return response
+        # Some servers include unrelated applications even with a name filter.
+        return [app for app in self.extract_results(response) if app.name == filters["name"]]
