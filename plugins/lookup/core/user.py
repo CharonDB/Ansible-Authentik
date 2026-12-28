@@ -12,6 +12,9 @@ description:
 version_added: "0.1.0"
 requirements:
     - authentik_client
+notes:
+  - An unmatched query returns an empty list. Missing or ambiguous group references raise an error.
+  - API errors report the lookup and available HTTP status without response bodies.
 options:
     _terms:
         description: One optional username, equivalent to O(username).

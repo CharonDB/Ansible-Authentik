@@ -21,6 +21,9 @@ description:
   - Returns provider metadata without client secrets, one API page by default. An ID cannot be combined with list filters.
 author:
   - Charon De Beukelaer (@charondb)
+notes:
+  - An unmatched list returns an empty list. A missing provider ID raises an HTTP 404 lookup error.
+  - API errors report the lookup and available HTTP status without response bodies.
 options:
   _terms:
     description: One optional exact provider name.

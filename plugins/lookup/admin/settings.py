@@ -7,6 +7,9 @@ description:
 - Read current tenant settings without adding defaults for missing flags.
 requirements:
 - authentik_client
+notes:
+  - A denied request or a response that is not a settings object raises a lookup error.
+  - API errors report the lookup and available HTTP status without response bodies.
 options:
   server_url:
     description: Authentik server URL.

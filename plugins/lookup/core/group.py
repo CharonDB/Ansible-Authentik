@@ -7,6 +7,9 @@ description:
 - Retrieve one group by UUID or list groups matching the supplied filters.
 requirements:
 - authentik_client
+notes:
+  - An unmatched list returns an empty list. A missing group UUID raises an HTTP 404 lookup error.
+  - API errors report the lookup and available HTTP status without response bodies.
 options:
   server_url:
     description: Authentik server URL.

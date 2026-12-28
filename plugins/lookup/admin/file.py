@@ -7,6 +7,9 @@ description:
 - Return file metadata without downloading file contents.
 requirements:
 - authentik_client
+notes:
+  - An unmatched file name or search returns an empty list.
+  - API errors report the lookup and available HTTP status without response bodies.
 options:
   server_url:
     description: Authentik server URL.

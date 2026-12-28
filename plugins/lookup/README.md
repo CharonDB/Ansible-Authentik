@@ -60,3 +60,26 @@ any previously ignored positional terms or use one as the username. User
 results now include read-only fields such as `pk` and `uuid`. Compare the
 fields you need if your playbooks previously compared whole dictionaries.
 See the [pagination example](../../playbooks/lookup/pagination.yml).
+
+## Lookup failures
+
+An empty list is a valid result for a filter or file search. Direct group,
+application and provider retrieval raises an error when the API returns 404.
+A group reference must resolve to one group. The secret lookup requires exactly
+one matching provider with an available secret. Invalid selectors and pagination
+raise errors instead of falling back to an unfiltered query.
+
+For API errors, the lookup reports its name and the HTTP status when available.
+Check credentials and access for 401 or 403, and verify identifiers for 404.
+SDK validation errors can contain entire records, so the lookup omits raw SDK
+messages, response bodies and headers. A cleanup error does not replace the
+original request failure.
+
+Provider metadata excludes client secrets. Use the [dedicated secret lookup](providers/README.md#client-secret)
+inside a task with `no_log: true` and `diff: false`. Protect any subsequent
+tasks that consume the value. Ansible can display task arguments and source
+lines independently of lookup error handling, so keep secrets out of playbook
+source, task names, debug output and cached facts.
+
+The [read-only error example](../../playbooks/lookup/error_handling.yml)
+checks expected failures using Ansible rescue blocks.
