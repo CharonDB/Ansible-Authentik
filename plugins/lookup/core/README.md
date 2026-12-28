@@ -6,7 +6,7 @@ Lookup plugins for retrieving core Authentik resources.
 
 | Plugin | Description | Status |
 |--------|-------------|--------|
-| `user` | Look up Authentik user objects | ✅ Production Ready |
+| [user](user.yml) | Look up users by username and filters | Shared lookup tests and live pagination checks |
 | [group](group.yml) | Retrieve by UUID or filter groups and memberships | Unit and live tests |
 | [application](application.yml) | Retrieve by slug or filter applications | Unit and live tests |
 

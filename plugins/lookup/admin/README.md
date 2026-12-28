@@ -11,9 +11,9 @@ Use `name` for a case-sensitive file match or `search` for a server-side search.
 The file lookup defaults to `usage='media'` and never downloads file contents.
 
 ```yaml
-- name: Read media metadata and the tenant page size
+- name: Read media metadata and tenant feature flags
   ansible.builtin.set_fact:
     logos: "{{ lookup('charondb.authentik.admin.file', name='logo.svg') }}"
-    page_size: "{{ lookup('charondb.authentik.admin.settings')[0].pagination_default_page_size }}"
+    tenant_flags: "{{ lookup('charondb.authentik.admin.settings')[0].flags }}"
   no_log: true
 ```

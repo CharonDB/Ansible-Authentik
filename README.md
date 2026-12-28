@@ -31,13 +31,17 @@ I originally started this collection to make it easier to provision lab environm
 
 ## Requirements
 
-- Python 3.10+
-- `ansible-core` >= 2.15 (release smoke checks use 2.20.5)
-- `authentik-client` 2026.2.3
+- Python compatible with your Ansible and SDK versions (development uses 3.12)
+- `ansible-core` >= 2.15 (development dependencies pin 2.20.5)
+- `authentik-client` 2026.11.1
 
 ```bash
-python -m pip install authentik-client==2026.2.3
+python -m pip install 'ansible-core>=2.15' authentik-client==2026.11.1
 ```
+
+Use Authentik 2026.11.1 with the pinned SDK. Server 2026.2.3 omits
+`password_locked` on users and `pbm_uuid` on applications, which prevents
+the 2026.11.1 SDK from loading those records.
 
 ## Installation
 
@@ -45,7 +49,7 @@ python -m pip install authentik-client==2026.2.3
 ansible-galaxy collection install charondb.authentik
 ```
 
-Or from source:
+To install the current source checkout, run the following commands.
 
 ```bash
 git clone https://github.com/charondb/Ansible-Authentik
@@ -55,14 +59,15 @@ make ansible-install-collection
 
 ## Usage
 
-Example playbooks live in [playbooks/examples](playbooks/examples). After setting
-`AUTHENTIK_SERVER_URL` and `AUTHENTIK_API_TOKEN`, look up a user with:
+Example playbooks live in [playbooks/examples](playbooks/examples).
+Use a development instance with non-sensitive data. Set `AUTHENTIK_SERVER_URL`
+and `AUTHENTIK_API_TOKEN` on the controller before running it.
 
 ```bash
 ansible-playbook -i localhost, charondb.authentik.examples.lookup_users -e authentik_username=akadmin
 ```
 
-Use `module_defaults` to set the connection parameters once for all modules in the collection, instead of repeating them on every task:
+Use `module_defaults` to set the connection parameters once for the core action group.
 
 ```yaml
 - name: Manage Authentik resources
@@ -98,38 +103,58 @@ Modules are organized by domain. See the domain-specific README for detailed mod
 
 Each domain has its own module status tracking. See the individual domain READMEs for complete module lists and implementation status.
 
-## Lookup Modules
+## Lookup plugins
 
-| Module | Description | Status |
-|--------|-------------|--------|
-| `core.users` | Look up Authentik user objects | ✅ Usable |
-| `core.groups` | Look up Authentik group objects | 🔄 WIP |
-| `core.applications` | Look up Authentik application objects | 📋 Planned |
+All seven lookups run on the controller. Set `AUTHENTIK_SERVER_URL` and
+`AUTHENTIK_API_TOKEN` there. Explicit options override Ansible variables,
+which override environment values. TLS verification defaults to enabled.
 
+| Domain | Lookups | Default result |
+|---|---|---|
+| [Core](plugins/lookup/core/README.md) | `core.user`, `core.group`, `core.application` | One page of users, all matching groups or applications |
+| [Admin](plugins/lookup/admin/README.md) | `admin.file`, `admin.settings` | File metadata or a list containing one settings object |
+| [Providers](plugins/lookup/providers/README.md) | `providers.oauth2`, `providers.oauth2_secret` | One page of metadata or a single secret string |
+
+When migrating from `core.users`, use `core.user`. A positional term now
+selects a username. See the [lookup guide](plugins/lookup/README.md) for
+pagination, selector rules and changes to returned fields. Protect tasks
+that read or use a client secret with `no_log: true` and `diff: false`.
 
 ## Development
 
-Module documentation lives in adjacent YAML files; lookup documentation remains
-in Python so Ansible can load its options.
-
-A local Authentik instance for testing the collection:
+Clone the repository into `ansible_collections/charondb/authentik` for
+`ansible-test`. From the collection root, use a Python 3.12 virtual environment.
 
 ```bash
-cp .env.example .env          # local-dev credentials, tweak if you like
-docker compose up -d          # or: make dev-up
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+test -f .env || cp .env.example .env
+docker compose up -d
 ```
 
-This starts PostgreSQL + Authentik server + worker (no Redis — dropped upstream in
-Authentik 2025.10). On first boot it bootstraps an admin user and a static API token
-from `.env`. Point the collection at it:
+Compose starts PostgreSQL, the Authentik server and a worker. Both Authentik
+services default to 2026.11.1. On first boot the worker uses the bootstrap
+credentials in `.env`. Keep that file private. Supply the matching API token
+through a protected environment variable or enter it at the Bash prompt.
 
 ```bash
-export AUTHENTIK_SERVER_URL="http://localhost:9000/api/v3"
-export AUTHENTIK_API_TOKEN="authentik-dev-api-token"   # AUTHENTIK_BOOTSTRAP_TOKEN from .env
-ansible-playbook -i localhost, playbooks/main.yml -e "authentik_server_url=$AUTHENTIK_SERVER_URL"
+export ANSIBLE_COLLECTIONS_PATH="$(realpath ../../..)"
+export AUTHENTIK_SERVER_URL=http://localhost:9000/api/v3
+read -rsp 'Development API token: ' AUTHENTIK_API_TOKEN
+export AUTHENTIK_API_TOKEN
+ansible-playbook -i localhost, playbooks/lookup/pagination.yml
+ansible-playbook -i localhost, playbooks/lookup/resource_lookups.yml
 ```
 
-`make dev-down` stops it (data kept); `make dev-reset` destroys it and all data.
+Run `.venv/bin/pytest tests/unit -rx` for resource, shared utility and lookup
+tests. The [CI workflow](.github/workflows/lint.yml) checks Ruff lint and
+formatting. Live checks require a separate development instance.
+Keep lookup options synchronized between inline Python documentation and
+adjacent YAML. Resource module documentation lives in adjacent YAML.
+
+Use `make dev-down` to stop the stack and retain its data. `make dev-reset`
+deletes the development data.
 
 ## License
 
