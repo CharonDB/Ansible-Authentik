@@ -1,15 +1,17 @@
-from ansible.errors import AnsibleError
-
 try:
     from ansible_collections.charondb.authentik.plugins.module_utils.authentik_lookup_module import (
         AuthentikLookupModule,
+        LookupValidationError,
     )
     from ansible_collections.charondb.authentik.plugins.module_utils.uuid_utils import (
         ensure_uuid,
         ensure_uuid_list,
     )
 except ImportError:
-    from plugins.module_utils.authentik_lookup_module import AuthentikLookupModule
+    from plugins.module_utils.authentik_lookup_module import (
+        AuthentikLookupModule,
+        LookupValidationError,
+    )
     from plugins.module_utils.uuid_utils import ensure_uuid, ensure_uuid_list
 
 DOCUMENTATION = """
@@ -140,14 +142,16 @@ FILTERS = (
 
 
 class LookupModule(AuthentikLookupModule):
+    lookup_name = "OAuth2 provider"
+
     def selector(self, terms):
         name = self.get_selector(terms, "name")
         provider_id = self.get_option("id")
         if provider_id is not None:
             if name is not None:
-                raise AnsibleError("Specify either id or name.")
+                raise LookupValidationError("Specify either id or name.")
             if isinstance(provider_id, bool) or not isinstance(provider_id, int) or provider_id < 1:
-                raise AnsibleError("Provider id must be a positive integer.")
+                raise LookupValidationError("Provider id must be a positive integer.")
         return provider_id, name
 
     def exec_lookup(self, terms):
@@ -155,7 +159,7 @@ class LookupModule(AuthentikLookupModule):
         filters = self.get_query_params(FILTERS)
         if provider_id is not None:
             if filters:
-                raise AnsibleError("Provider id cannot be combined with list filters.")
+                raise LookupValidationError("Provider id cannot be combined with list filters.")
             return [self.client.providers.providers_oauth2_retrieve(id=provider_id)]
         if name is not None:
             filters["name"] = name
@@ -168,7 +172,7 @@ class LookupModule(AuthentikLookupModule):
                         else ensure_uuid(filters[key])
                     )
                 except (TypeError, ValueError, AttributeError):
-                    raise AnsibleError(f"Invalid UUID in {key}.") from None
+                    raise LookupValidationError(f"Invalid UUID in {key}.") from None
         return self.fetch_pages(self.client.providers.providers_oauth2_list, **filters)
 
     def _api_error_message(self, exc):

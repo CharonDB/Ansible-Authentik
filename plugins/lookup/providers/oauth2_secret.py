@@ -1,11 +1,13 @@
-from ansible.errors import AnsibleError
-
 try:
     from ansible_collections.charondb.authentik.plugins.module_utils.authentik_lookup_module import (
         AuthentikLookupModule,
+        LookupValidationError,
     )
 except ImportError:
-    from plugins.module_utils.authentik_lookup_module import AuthentikLookupModule
+    from plugins.module_utils.authentik_lookup_module import (
+        AuthentikLookupModule,
+        LookupValidationError,
+    )
 
 DOCUMENTATION = """
 name: oauth2_secret
@@ -64,20 +66,22 @@ _raw:
 
 
 class LookupModule(AuthentikLookupModule):
+    lookup_name = "OAuth2 client secret"
+
     def exec_lookup(self, terms):
         if len(terms) != 1 or not isinstance(terms[0], str) or not terms[0].strip():
-            raise AnsibleError("Specify exactly one non-empty OAuth2 provider name.")
+            raise LookupValidationError("Specify exactly one non-empty OAuth2 provider name.")
         name = terms[0]
         try:
             response = self.client.providers.providers_oauth2_list(name=name)
         except Exception:
             # Raw SDK errors can contain provider data.
-            raise AnsibleError("Unable to retrieve the OAuth2 provider.") from None
+            raise LookupValidationError("Unable to retrieve the OAuth2 provider.") from None
 
         if not response.results or response.results[0].name != name:
-            raise AnsibleError("No matching OAuth2 provider found.")
+            raise LookupValidationError("No matching OAuth2 provider found.")
         if len(response.results) != 1 or response.pagination.count != 1:
-            raise AnsibleError("Multiple OAuth2 providers matched the name.")
+            raise LookupValidationError("Multiple OAuth2 providers matched the name.")
         return response
 
     @staticmethod
@@ -85,5 +89,5 @@ class LookupModule(AuthentikLookupModule):
         # The base lookup wraps this scalar in Ansible's required result list.
         secret = results[0].client_secret
         if not secret:
-            raise AnsibleError("The OAuth2 provider has no available client secret.")
+            raise LookupValidationError("The OAuth2 provider has no available client secret.")
         return secret
