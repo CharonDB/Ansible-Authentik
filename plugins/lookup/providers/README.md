@@ -11,12 +11,15 @@ Use `all_pages=true` to collect all matches, or `page` to select one page
 even when automatic pagination is enabled. `page_size` controls the batch size. An ID selects one
 provider and cannot be combined with list filters.
 
+Set `provider_id` to the numeric ID of an existing OAuth2 provider in your inventory or playbook.
+
 ```yaml
 - name: Read OAuth2 providers
   ansible.builtin.set_fact:
     portal_providers: "{{ lookup('charondb.authentik.providers.oauth2', 'Portal') }}"
     public_providers: "{{ lookup('charondb.authentik.providers.oauth2', client_type='public') }}"
-    selected_provider: "{{ lookup('charondb.authentik.providers.oauth2', id=42) | first }}"
+    selected_provider: "{{ lookup('charondb.authentik.providers.oauth2', id=provider_id) | first }}"
+  no_log: true
 ```
 
 See the [provider options](oauth2.yml) for all supported filters.
