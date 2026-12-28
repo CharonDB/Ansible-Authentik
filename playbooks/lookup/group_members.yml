@@ -10,8 +10,6 @@
       ansible.builtin.set_fact:
         member_names: >-
           {{ lookup('charondb.authentik.core.user',
-                    server_url=lookup('ansible.builtin.env', 'AUTHENTIK_SERVER_URL'),
-                    api_token=lookup('ansible.builtin.env', 'AUTHENTIK_API_TOKEN'),
                     groups=[target_group], is_active=true,
                     include_groups=false, include_roles=false,
                     ordering='username', page_size=25)

@@ -197,7 +197,7 @@ class TestOAuth2Provider(
         assert result["changed"] is True
         create_method.assert_called_once()
         payload = create_method.call_args.kwargs["o_auth2_provider_request"]
-        assert payload.model_dump(mode="json")["redirect_uris"] == [
+        assert payload.to_dict()["redirect_uris"] == [
             {"url": url, "matching_mode": "strict"} for url in urls
         ]
 

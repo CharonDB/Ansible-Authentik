@@ -1,6 +1,7 @@
 from typing import ClassVar
 
 import pytest
+from authentik_client import UsageEnum
 
 from plugins.modules.admin import file
 from tests.unit.base import BaseModuleTests
@@ -53,6 +54,8 @@ class TestFile(BaseModuleTests, ModuleInitializationMixin):
         assert result["changed"] is True
         assert "file" not in result
         assert self.api.mock_calls == [lookup_call, delete_call]
+        assert self.api.admin_file_list.call_args.kwargs["usage"] is UsageEnum.MEDIA
+        assert self.api.admin_file_destroy.call_args.kwargs["usage"] is UsageEnum.MEDIA
 
         repeated = run_module(state="absent")
         assert repeated["changed"] is False

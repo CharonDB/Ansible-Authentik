@@ -1,0 +1,48 @@
+---
+- name: Verify missing resources without making changes
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Choose an unused application slug and provider name
+      ansible.builtin.set_fact:
+        missing_name: "lookup-{{ lookup('ansible.builtin.password', '/dev/null', chars=['ascii_lowercase'], length=24) }}"
+
+    - name: Verify an unmatched list query returns an empty list
+      ansible.builtin.assert:
+        that:
+          - lookup('charondb.authentik.core.application', name=missing_name) == []
+      no_log: true
+
+    - name: Check missing direct retrieval
+      block:
+        - name: Request the absent application
+          ansible.builtin.set_fact:
+            unexpected_app: "{{ lookup('charondb.authentik.core.application', slug=missing_name) }}"
+          no_log: true
+        - name: Fail if the absent application was returned
+          ansible.builtin.fail:
+            msg: Unexpected success
+      rescue:
+        - name: Verify the application error retains the HTTP status
+          ansible.builtin.assert:
+            that:
+              - "'Application lookup failed (HTTP 404)' in ansible_failed_result.msg"
+          no_log: true
+
+    - name: Check missing secret retrieval
+      block:
+        - name: Request a secret for the absent provider
+          ansible.builtin.assert:
+            that:
+              - lookup('charondb.authentik.providers.oauth2_secret', missing_name) | length > 0
+          no_log: true
+          diff: false
+        - name: Fail if a secret was returned
+          ansible.builtin.fail:
+            msg: Unexpected success
+      rescue:
+        - name: Verify the secret lookup reports a missing provider
+          ansible.builtin.assert:
+            that:
+              - "'No matching OAuth2 provider found' in ansible_failed_result.msg"
+          no_log: true

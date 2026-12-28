@@ -13,7 +13,7 @@ flow resolution, redirect URIs, and redaction of supplied, generated, and existi
 
 Client secrets are masked by default. To register a secret returned by Authentik,
 set `include_client_secret: true` and use `no_log: true` on the task and any
-task that reads the secret. Check mode and errors never reveal it.
+task that reads the secret. Set `diff: false` on those tasks and avoid cached facts.
 Ansible continues to redact secrets supplied as module arguments.
 
 ## Usage
@@ -36,7 +36,8 @@ Use `module_defaults` to set connection parameters for all provider modules at o
       charondb.authentik.providers.oauth2:
         name: "My OAuth2 Provider"
         client_type: confidential
-        authorization_flow: "default-authorization-flow"
+        authorization_flow: "default-provider-authorization-implicit-consent"
+        invalidation_flow: "default-invalidation-flow"
         state: present
 ```
 

@@ -7,6 +7,9 @@ description:
 - Read current tenant settings without adding defaults for missing flags.
 requirements:
 - authentik_client
+notes:
+  - A denied request or a response that is not a settings object raises a lookup error.
+  - API errors report the lookup and available HTTP status without response bodies.
 options:
   server_url:
     description: Authentik server URL.
@@ -48,26 +51,30 @@ _raw:
 
 import json
 
-from ansible.errors import AnsibleError
-
 try:
     from ansible_collections.charondb.authentik.plugins.module_utils.authentik_lookup_module import (
         AuthentikLookupModule,
+        LookupValidationError,
     )
 except ImportError:
-    from plugins.module_utils.authentik_lookup_module import AuthentikLookupModule
+    from plugins.module_utils.authentik_lookup_module import (
+        AuthentikLookupModule,
+        LookupValidationError,
+    )
 
 
 class LookupModule(AuthentikLookupModule):
+    lookup_name = "Tenant settings"
+
     def exec_lookup(self, terms):
         if terms:
-            raise AnsibleError("The settings lookup takes no terms.")
+            raise LookupValidationError("The settings lookup takes no terms.")
         # The generated Settings model requires every flag, even for sparse responses.
         response = self.client.admin.admin_settings_retrieve_without_preload_content()
         with response:
             if response.status != 200:
-                raise AnsibleError(f"Unable to read tenant settings (HTTP {response.status}).")
+                raise LookupValidationError(self._api_error_message(response.status))
             settings = json.loads(response.read())
         if not isinstance(settings, dict):
-            raise AnsibleError("Expected a tenant settings object.")
+            raise LookupValidationError("Expected a tenant settings object.")
         return [settings]

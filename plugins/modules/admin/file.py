@@ -31,11 +31,16 @@ class AuthentikFileModule(AuthentikBaseModule):
             self.fail("name must contain a file name")
         return super().exec_module(**kwargs)
 
+    def _usage(self):
+        from authentik_client import UsageEnum
+
+        return UsageEnum(self.params["usage"])
+
     def get_resource(self):
         files = self.client.admin.admin_file_list(
             manageable_only=True,
             search=self.name.lower(),
-            usage=self.params["usage"],
+            usage=self._usage(),
         )
         return next((file for file in files if file.name == self.name), None)
 
@@ -58,7 +63,7 @@ class AuthentikFileModule(AuthentikBaseModule):
         return self.get_resource()
 
     def delete_resource(self, current):
-        self.client.admin.admin_file_destroy(name=current.name, usage=self.params["usage"])
+        self.client.admin.admin_file_destroy(name=current.name, usage=self._usage())
 
 
 def main():

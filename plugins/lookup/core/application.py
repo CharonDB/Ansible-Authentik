@@ -7,6 +7,9 @@ description:
 - Retrieve one application by slug or list applications matching the supplied filters.
 requirements:
 - authentik_client
+notes:
+  - An unmatched list returns an empty list. A missing application slug raises an HTTP 404 lookup error.
+  - API errors report the lookup and available HTTP status without response bodies.
 options:
   server_url:
     description: Authentik server URL.
@@ -52,7 +55,7 @@ options:
     type: bool
     default: true
   name:
-    description: Filter by application name.
+    description: Match an exact application name within the fetched pages. Use O(search) for partial matches.
     type: str
   group:
     description: Filter by application group.
@@ -91,14 +94,17 @@ _raw:
   elements: dict
 """
 
-from ansible.errors import AnsibleError
 
 try:
     from ansible_collections.charondb.authentik.plugins.module_utils.authentik_lookup_module import (
         AuthentikModelLookupModule,
+        LookupValidationError,
     )
 except ImportError:
-    from plugins.module_utils.authentik_lookup_module import AuthentikModelLookupModule
+    from plugins.module_utils.authentik_lookup_module import (
+        AuthentikModelLookupModule,
+        LookupValidationError,
+    )
 
 FILTERS = (
     "ordering",
@@ -117,11 +123,19 @@ FILTERS = (
 
 
 class LookupModule(AuthentikModelLookupModule):
+    lookup_name = "Application"
+
     def exec_lookup(self, terms):
         slug = self.get_selector(terms, "slug")
         filters = self.get_query_params(FILTERS)
         if slug is not None:
             if filters:
-                raise AnsibleError("slug cannot be combined with list filters or pagination.")
+                raise LookupValidationError(
+                    "slug cannot be combined with list filters or pagination."
+                )
             return [self.client.core.core_applications_retrieve(slug=slug)]
-        return self.fetch_pages(self.client.core.core_applications_list, **filters)
+        response = self.fetch_pages(self.client.core.core_applications_list, **filters)
+        if "name" not in filters:
+            return response
+        # Some servers include unrelated applications even with a name filter.
+        return [app for app in self.extract_results(response) if app.name == filters["name"]]

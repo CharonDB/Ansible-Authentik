@@ -7,6 +7,9 @@ description:
 - Return file metadata without downloading file contents.
 requirements:
 - authentik_client
+notes:
+  - An unmatched file name or search returns an empty list.
+  - API errors report the lookup and available HTTP status without response bodies.
 options:
   server_url:
     description: Authentik server URL.
@@ -38,6 +41,7 @@ options:
   usage:
     description: File usage to list.
     type: str
+    choices: [media]
     default: media
   search:
     description: Search file names.
@@ -61,23 +65,35 @@ _raw:
   elements: dict
 """
 
-from ansible.errors import AnsibleError
 
 try:
     from ansible_collections.charondb.authentik.plugins.module_utils.authentik_lookup_module import (
         AuthentikModelLookupModule,
+        LookupValidationError,
     )
 except ImportError:
-    from plugins.module_utils.authentik_lookup_module import AuthentikModelLookupModule
+    from plugins.module_utils.authentik_lookup_module import (
+        AuthentikModelLookupModule,
+        LookupValidationError,
+    )
 
 
 class LookupModule(AuthentikModelLookupModule):
+    lookup_name = "File"
+
     def exec_lookup(self, terms):
         name = self.get_selector(terms, "name")
         filters = self.get_query_params(("usage", "search", "manageable_only"))
+        if "usage" in filters:
+            from authentik_client import UsageEnum
+
+            try:
+                filters["usage"] = UsageEnum(filters["usage"])
+            except ValueError:
+                raise LookupValidationError("File usage must be media.") from None
         if name is None:
             return self.client.admin.admin_file_list(**filters)
         if "search" in filters:
-            raise AnsibleError("name cannot be combined with search.")
+            raise LookupValidationError("name cannot be combined with search.")
         files = self.client.admin.admin_file_list(search=name.lower(), **filters)
         return [file for file in files if file.name == name]

@@ -1,24 +1,29 @@
-from ansible.errors import AnsibleError
-
 try:
     from ansible_collections.charondb.authentik.plugins.module_utils.authentik_lookup_module import (
         AuthentikLookupModule,
+        LookupValidationError,
     )
     from ansible_collections.charondb.authentik.plugins.module_utils.uuid_utils import (
         ensure_uuid,
         ensure_uuid_list,
     )
 except ImportError:
-    from plugins.module_utils.authentik_lookup_module import AuthentikLookupModule
+    from plugins.module_utils.authentik_lookup_module import (
+        AuthentikLookupModule,
+        LookupValidationError,
+    )
     from plugins.module_utils.uuid_utils import ensure_uuid, ensure_uuid_list
 
 DOCUMENTATION = """
 name: oauth2
 short_description: List OAuth2 providers or retrieve one by ID
 description:
-  - Returns one API page of provider metadata without client secrets. An ID cannot be combined with list filters.
+  - Returns provider metadata without client secrets, one API page by default. An ID cannot be combined with list filters.
 author:
   - Charon De Beukelaer (@charondb)
+notes:
+  - An unmatched list returns an empty list. A missing provider ID raises an HTTP 404 lookup error.
+  - API errors report the lookup and available HTTP status without response bodies.
 options:
   _terms:
     description: One optional exact provider name.
@@ -77,6 +82,10 @@ options:
   ordering:
     description: API ordering expression.
     type: str
+  all_pages:
+    description: Fetch all matching pages unless O(page) is set.
+    type: bool
+    default: false
   page:
     description: Page number, starting at one.
     type: int
@@ -110,7 +119,7 @@ EXAMPLES = """
 
 RETURN = """
 _raw:
-  description: Returns one API page of provider metadata without client secrets. An ID cannot be combined with list filters.
+  description: Returns provider metadata without client secrets, one API page by default. An ID cannot be combined with list filters.
   type: list
   elements: dict
 """
@@ -136,20 +145,16 @@ FILTERS = (
 
 
 class LookupModule(AuthentikLookupModule):
+    lookup_name = "OAuth2 provider"
+
     def selector(self, terms):
-        name = self.get_option("name")
+        name = self.get_selector(terms, "name")
         provider_id = self.get_option("id")
-        if terms:
-            if len(terms) != 1 or name is not None:
-                raise AnsibleError("Specify only one provider name, as a term or with name=.")
-            name = terms[0]
-        if name is not None and (not isinstance(name, str) or not name.strip()):
-            raise AnsibleError("Provide a non-empty OAuth2 provider name.")
         if provider_id is not None:
             if name is not None:
-                raise AnsibleError("Specify either id or name.")
+                raise LookupValidationError("Specify either id or name.")
             if isinstance(provider_id, bool) or not isinstance(provider_id, int) or provider_id < 1:
-                raise AnsibleError("Provider id must be a positive integer.")
+                raise LookupValidationError("Provider id must be a positive integer.")
         return provider_id, name
 
     def exec_lookup(self, terms):
@@ -157,7 +162,7 @@ class LookupModule(AuthentikLookupModule):
         filters = self.get_query_params(FILTERS)
         if provider_id is not None:
             if filters:
-                raise AnsibleError("Provider id cannot be combined with list filters.")
+                raise LookupValidationError("Provider id cannot be combined with list filters.")
             return [self.client.providers.providers_oauth2_retrieve(id=provider_id)]
         if name is not None:
             filters["name"] = name
@@ -170,14 +175,8 @@ class LookupModule(AuthentikLookupModule):
                         else ensure_uuid(filters[key])
                     )
                 except (TypeError, ValueError, AttributeError):
-                    raise AnsibleError(f"Invalid UUID in {key}.") from None
-        return self.client.providers.providers_oauth2_list(**filters)
-
-    def _api_error_message(self, exc):
-        # SDK validation errors can include the entire provider response.
-        status = getattr(exc, "status", None)
-        suffix = f" (HTTP {status})" if isinstance(status, int) else ""
-        return f"OAuth2 provider lookup failed{suffix}"
+                    raise LookupValidationError(f"Invalid UUID in {key}.") from None
+        return self.fetch_pages(self.client.providers.providers_oauth2_list, **filters)
 
     @staticmethod
     def serialize_results(results):

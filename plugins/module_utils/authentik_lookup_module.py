@@ -2,65 +2,94 @@ from __future__ import annotations
 
 import datetime
 import decimal
-import re
 import uuid
 from collections.abc import Mapping
 from enum import Enum
 
-from ansible.errors import AnsibleError
+from ansible.errors import AnsibleError, AnsibleRequiredOptionError
 from ansible.plugins.lookup import LookupBase
 
 try:
     from ansible_collections.charondb.authentik.plugins.module_utils.authentik_client import (
         AuthentikClient,
-        AuthentikClientError,
     )
 except ImportError:
     from plugins.module_utils.authentik_client import (
         AuthentikClient,
-        AuthentikClientError,
     )
+
+
+class LookupValidationError(AnsibleError):
+    """A public diagnostic built from fixed messages and option names only."""
 
 
 class AuthentikLookupModule(LookupBase):
     """Domain-neutral connection and result handling for Authentik lookups."""
 
-    def run(self, terms, variables=None, **kwargs):
-        self.set_options(var_options=variables, direct=kwargs)
+    lookup_name = "Authentik"
 
-        server_url = self.get_option("server_url")
-        api_token = self.get_option("api_token")
-        verify_ssl = self.get_option("verify_ssl")
+    def _configure(self, variables, kwargs):
+        # Lookup variables can still contain templates when Ansible resolves options.
+        # Avoid evaluating unrelated variables or credentials overridden by the caller.
+        connection_vars = {}
+        for option in ("server_url", "api_token", "verify_ssl"):
+            name = f"authentik_{option}"
+            if option not in kwargs and variables is not None and name in variables:
+                value = variables[name]
+                connection_vars[name] = self._templar.template(value) if self._templar else value
+        self.set_options(var_options=connection_vars, direct=kwargs)
+
+    def run(self, terms, variables=None, **kwargs):
+        self.client = None
+        try:
+            self._configure(variables, kwargs)
+            server_url = self.get_option("server_url")
+            api_token = self.get_option("api_token")
+            verify_ssl = self.get_option("verify_ssl")
+        except AnsibleRequiredOptionError:
+            raise AnsibleError(f"{self.lookup_name} requires server_url and api_token.") from None
+        except Exception:
+            # Ansible can include the rejected value in option and template errors.
+            raise AnsibleError(f"Invalid options for {self.lookup_name} lookup.") from None
 
         if not server_url:
             raise AnsibleError("'server_url' is required for Authentik lookups.")
         if not api_token:
             raise AnsibleError("'api_token' is required for Authentik lookups.")
 
-        self.client = None
+        error = None
         try:
             if verify_ssl is None:
                 self.client = AuthentikClient(host=server_url, token=api_token)
             else:
                 self.client = AuthentikClient(
-                    host=server_url,
-                    token=api_token,
-                    verify_ssl=verify_ssl,
+                    host=server_url, token=api_token, verify_ssl=verify_ssl
                 )
             response = self.exec_lookup(terms)
-            return [self.serialize_results(self.extract_results(response))]
-        except (AuthentikClientError, AnsibleError) as exc:
-            message = self._sanitize_error_message(str(exc), api_token)
-            raise AnsibleError(message or "Authentik lookup failed.") from None
+            result = self.serialize_results(self.extract_results(response))
+        except LookupValidationError as exc:
+            error = str(exc)
         except Exception as exc:
-            raise AnsibleError(self._api_error_message(exc)) from None
+            # SDK reasons, bodies and validation errors can contain entire records.
+            error = self._api_error_message(getattr(exc, "status", None))
         finally:
             if self.client is not None:
                 try:
                     self.client.close()
-                except Exception as exc:
-                    message = self._sanitize_error_message(str(exc), api_token)
-                    raise AnsibleError(f"Unable to close the Authentik client: {message}") from None
+                except Exception:
+                    if error is None:
+                        error = f"Unable to close the client for {self.lookup_name} lookup."
+
+        # Raise outside the handler so the SDK exception is not chained.
+        if error is not None:
+            raise AnsibleError(error)
+        return [result]
+
+    def _api_error_message(self, status):
+        message = f"{self.lookup_name} lookup failed"
+        if type(status) is int and 100 <= status <= 599:
+            return f"{message} (HTTP {status})"
+        return message
 
     def exec_lookup(self, terms):
         """Return the SDK response for this lookup."""
@@ -117,36 +146,6 @@ class AuthentikLookupModule(LookupBase):
     def serialize_results(results):
         return [AuthentikLookupModule._json_safe(result) for result in results]
 
-    @staticmethod
-    def _sanitize_error_message(message, api_token=None):
-        if not isinstance(message, str):
-            message = str(message)
-        if api_token:
-            message = message.replace(str(api_token), "[REDACTED]")
-        message = re.sub(
-            r"(?i)\bauthorization\b\s*[:=]\s*(?:bearer|basic)\s+[^\s,'\";}]+",
-            "authorization=[REDACTED]",
-            message,
-        )
-        message = re.sub(
-            r"(?i)\b(api[_-]?token|access[_-]?token|token|authorization|password)\b\s*[:=]\s*[^\s,'\";}]+",
-            r"\1=[REDACTED]",
-            message,
-        )
-        return message
-
-    def _api_error_message(self, exc):
-        api_token = self.get_option("api_token")
-        reason = getattr(exc, "reason", None)
-        status = getattr(exc, "status", None)
-        detail = reason if reason else str(exc)
-        detail = self._sanitize_error_message(detail, api_token)
-
-        prefix = f"Authentik API error (HTTP {status})" if status else "Authentik API error"
-        if detail:
-            return f"{prefix}: {detail}"
-        return prefix
-
     def get_query_params(self, params):
         query_kwargs = {}
 
@@ -160,6 +159,9 @@ class AuthentikLookupModule(LookupBase):
 
     def fetch_pages(self, fetch, **params):
         """Collect results unless the caller requested a single page."""
+        for key in ("page", "page_size"):
+            if key in params and (isinstance(params[key], bool) or params[key] < 1):
+                raise LookupValidationError(f"{key} must be a positive integer.")
         response = fetch(**params)
         if "page" in params or not self.get_option("all_pages"):
             return response
@@ -168,7 +170,7 @@ class AuthentikLookupModule(LookupBase):
         page = 1
         while next_page := response.pagination.next:
             if next_page <= page or not float(next_page).is_integer():
-                raise AnsibleError("Authentik returned a non-advancing page number.")
+                raise LookupValidationError("Authentik returned a non-advancing page number.")
             page = int(next_page)
             response = fetch(page=page, **params)
             results.extend(response.results)
@@ -179,10 +181,12 @@ class AuthentikLookupModule(LookupBase):
         value = self.get_option(option)
         if terms:
             if len(terms) != 1 or value is not None:
-                raise AnsibleError(f"Specify exactly one {option}, as a term or an option.")
+                raise LookupValidationError(
+                    f"Specify exactly one {option}, as a term or an option."
+                )
             value = terms[0]
         if value is not None and (not isinstance(value, str) or not value.strip()):
-            raise AnsibleError(f"Provide a non-empty {option}.")
+            raise LookupValidationError(f"Provide a non-empty {option}.")
         return value
 
 

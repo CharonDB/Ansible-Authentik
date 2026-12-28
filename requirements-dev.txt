@@ -3,7 +3,7 @@ ansible-compat==26.3.0
 ansible-core==2.20.5
 ansible-lint==26.4.0
 attrs==26.1.0
-authentik_client==2026.2.3
+authentik_client==2026.11.1
 black==26.3.1
 bracex==2.6
 cffi==2.0.0

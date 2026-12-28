@@ -2,7 +2,7 @@
 
 
 DOCUMENTATION = """
-name: users
+name: user
 author:
     - Charon De Beukelaer (@charondb)
 short_description: Lookup users from Authentik
@@ -12,21 +12,30 @@ description:
 version_added: "0.1.0"
 requirements:
     - authentik_client
+notes:
+  - An unmatched query returns an empty list. Missing or ambiguous group references raise an error.
+  - API errors report the lookup and available HTTP status without response bodies.
 options:
+    _terms:
+        description: One optional username, equivalent to O(username).
     server_url:
-        description: URL of the Authentik instance.
+        description: Authentik server URL.
         type: str
         required: true
+        env:
+            - name: AUTHENTIK_SERVER_URL
         vars:
             - name: authentik_server_url
     api_token:
         description: API token for authenticating with Authentik.
         type: str
-        required: false
+        required: true
+        env:
+            - name: AUTHENTIK_API_TOKEN
         vars:
             - name: authentik_api_token
     verify_ssl:
-        description: Whether to verify SSL certificates.
+        description: Verify the server TLS certificate.
         type: bool
         default: true
         vars:
@@ -81,6 +90,10 @@ options:
         description: Field to use for ordering results.
         type: str
         required: false
+    all_pages:
+        description: Fetch all matching pages unless O(page) is set.
+        type: bool
+        default: false
     page:
         description: Page number for paginated results.
         type: int
@@ -117,7 +130,7 @@ options:
         elements: str
         required: false
     username:
-        description: Filter by username.
+        description: Filter by username. Cannot be combined with a positional username.
         type: str
         required: false
     uuid:
@@ -127,55 +140,49 @@ options:
 """
 
 EXAMPLES = """
-- name: Get all users
-  ansible.builtin.debug:
-    msg: "{{ lookup('charondb.authentik.core.user', server_url=authentik_url, api_token=authentik_token) }}"
+- name: Get a user by positional username
+  ansible.builtin.set_fact:
+    accounts: "{{ lookup('charondb.authentik.core.user', 'jdoe') }}"
+  no_log: true
 
-- name: Get active internal users
-  ansible.builtin.debug:
-    msg: >-
-      {{ lookup('charondb.authentik.core.user',
-           server_url=authentik_url,
-           api_token=authentik_token,
-           is_active=true,
-           type=['internal']) }}
+- name: List active internal users across all pages
+  ansible.builtin.set_fact:
+    active_users: >-
+      {{ lookup('charondb.authentik.core.user', is_active=true,
+                type=['internal'], all_pages=true, page_size=50) }}
+  no_log: true
 
-- name: Search for a user by username
-  ansible.builtin.debug:
-    msg: >-
-      {{ lookup('charondb.authentik.core.user',
-           server_url=authentik_url,
-           api_token=authentik_token,
-           username='jdoe') }}
-
-- name: Get users in a group by name or UUID
-  ansible.builtin.debug:
-    msg: >-
-      {{ lookup('charondb.authentik.core.user',
-           server_url=authentik_url,
-           api_token=authentik_token,
-           groups=['authentik Admins']) }}
+- name: Read the first page of group members
+  ansible.builtin.set_fact:
+    members: "{{ lookup('charondb.authentik.core.user', groups=['authentik Admins'], page=1) }}"
+  no_log: true
 """
 
 RETURN = """
 _list:
-    description: List of user objects returned by Authentik.
+    description: List of user objects including read-only identifiers. Returns one page by default.
     type: list
     elements: dict
 """
 
 try:
     from ansible_collections.charondb.authentik.plugins.module_utils.authentik_group_utils import (
+        GroupReferenceError,
         resolve_group_references,
     )
     from ansible_collections.charondb.authentik.plugins.module_utils.authentik_lookup_module import (
-        AuthentikLookupModule,
+        AuthentikModelLookupModule,
+        LookupValidationError,
     )
 except ImportError:
     from plugins.module_utils.authentik_group_utils import (
+        GroupReferenceError,
         resolve_group_references,
     )
-    from plugins.module_utils.authentik_lookup_module import AuthentikLookupModule
+    from plugins.module_utils.authentik_lookup_module import (
+        AuthentikModelLookupModule,
+        LookupValidationError,
+    )
 
 _QUERY_PARAMS = [
     "attributes",
@@ -196,21 +203,30 @@ _QUERY_PARAMS = [
     "roles_by_pk",
     "search",
     "type",
-    "username",
     "uuid",
 ]
 
 
-class AuthentikUserLookupModule(AuthentikLookupModule):
+class AuthentikUserLookupModule(AuthentikModelLookupModule):
+    lookup_name = "User"
+
     def exec_lookup(self, terms):
+        username = self.get_selector(terms, "username")
         query_kwargs = self.get_query_params(_QUERY_PARAMS)
+        if username is not None:
+            query_kwargs["username"] = username
 
         groups = self.get_option("groups")
         if groups:
-            resolved = resolve_group_references(self.client.core, groups)
+            try:
+                resolved = resolve_group_references(self.client.core, groups)
+            except GroupReferenceError:
+                raise LookupValidationError(
+                    "Group name is missing or ambiguous. Check the name or use a group UUID."
+                ) from None
             query_kwargs["groups_by_pk"] = query_kwargs.get("groups_by_pk", []) + resolved
 
-        return self.client.core.core_users_list(**query_kwargs)
+        return self.fetch_pages(self.client.core.core_users_list, **query_kwargs)
 
 
 ## We want a reference to the lookup module class for Ansible
