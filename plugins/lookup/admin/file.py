@@ -61,23 +61,28 @@ _raw:
   elements: dict
 """
 
-from ansible.errors import AnsibleError
 
 try:
     from ansible_collections.charondb.authentik.plugins.module_utils.authentik_lookup_module import (
         AuthentikModelLookupModule,
+        LookupValidationError,
     )
 except ImportError:
-    from plugins.module_utils.authentik_lookup_module import AuthentikModelLookupModule
+    from plugins.module_utils.authentik_lookup_module import (
+        AuthentikModelLookupModule,
+        LookupValidationError,
+    )
 
 
 class LookupModule(AuthentikModelLookupModule):
+    lookup_name = "File"
+
     def exec_lookup(self, terms):
         name = self.get_selector(terms, "name")
         filters = self.get_query_params(("usage", "search", "manageable_only"))
         if name is None:
             return self.client.admin.admin_file_list(**filters)
         if "search" in filters:
-            raise AnsibleError("name cannot be combined with search.")
+            raise LookupValidationError("name cannot be combined with search.")
         files = self.client.admin.admin_file_list(search=name.lower(), **filters)
         return [file for file in files if file.name == name]
