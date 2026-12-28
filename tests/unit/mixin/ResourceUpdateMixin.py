@@ -1,6 +1,3 @@
-import pytest
-
-
 class ResourceUpdateMixin:
     def _assert_update(self, run_module, update_method, options, expected_changes):
         # Act
