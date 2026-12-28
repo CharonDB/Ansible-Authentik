@@ -98,14 +98,16 @@ _raw:
 
 from uuid import UUID
 
-from ansible.errors import AnsibleError
-
 try:
     from ansible_collections.charondb.authentik.plugins.module_utils.authentik_lookup_module import (
         AuthentikModelLookupModule,
+        LookupValidationError,
     )
 except ImportError:
-    from plugins.module_utils.authentik_lookup_module import AuthentikModelLookupModule
+    from plugins.module_utils.authentik_lookup_module import (
+        AuthentikModelLookupModule,
+        LookupValidationError,
+    )
 
 _RETRIEVE_PARAMS = [
     "include_children",
@@ -127,6 +129,8 @@ _LIST_PARAMS = [
 
 
 class LookupModule(AuthentikModelLookupModule):
+    lookup_name = "Group"
+
     def exec_lookup(self, terms):
         group_uuid = self.get_selector(terms, "group_uuid")
         options = self.get_query_params(_RETRIEVE_PARAMS)
@@ -136,9 +140,11 @@ class LookupModule(AuthentikModelLookupModule):
             try:
                 group_uuid = UUID(group_uuid)
             except ValueError:
-                raise AnsibleError("Provide a valid group UUID.") from None
+                raise LookupValidationError("Provide a valid group UUID.") from None
             if filters:
-                raise AnsibleError("group_uuid cannot be combined with list filters or pagination.")
+                raise LookupValidationError(
+                    "group_uuid cannot be combined with list filters or pagination."
+                )
             return [self.client.core.core_groups_retrieve(group_uuid=group_uuid, **options)]
 
         return self.fetch_pages(self.client.core.core_groups_list, **options, **filters)

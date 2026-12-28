@@ -164,16 +164,22 @@ _list:
 
 try:
     from ansible_collections.charondb.authentik.plugins.module_utils.authentik_group_utils import (
+        GroupReferenceError,
         resolve_group_references,
     )
     from ansible_collections.charondb.authentik.plugins.module_utils.authentik_lookup_module import (
         AuthentikModelLookupModule,
+        LookupValidationError,
     )
 except ImportError:
     from plugins.module_utils.authentik_group_utils import (
+        GroupReferenceError,
         resolve_group_references,
     )
-    from plugins.module_utils.authentik_lookup_module import AuthentikModelLookupModule
+    from plugins.module_utils.authentik_lookup_module import (
+        AuthentikModelLookupModule,
+        LookupValidationError,
+    )
 
 _QUERY_PARAMS = [
     "attributes",
@@ -199,6 +205,8 @@ _QUERY_PARAMS = [
 
 
 class AuthentikUserLookupModule(AuthentikModelLookupModule):
+    lookup_name = "User"
+
     def exec_lookup(self, terms):
         username = self.get_selector(terms, "username")
         query_kwargs = self.get_query_params(_QUERY_PARAMS)
@@ -207,7 +215,12 @@ class AuthentikUserLookupModule(AuthentikModelLookupModule):
 
         groups = self.get_option("groups")
         if groups:
-            resolved = resolve_group_references(self.client.core, groups)
+            try:
+                resolved = resolve_group_references(self.client.core, groups)
+            except GroupReferenceError:
+                raise LookupValidationError(
+                    "Group name is missing or ambiguous. Check the name or use a group UUID."
+                ) from None
             query_kwargs["groups_by_pk"] = query_kwargs.get("groups_by_pk", []) + resolved
 
         return self.fetch_pages(self.client.core.core_users_list, **query_kwargs)
