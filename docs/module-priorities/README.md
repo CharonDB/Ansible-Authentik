@@ -12,6 +12,9 @@ Each module has its own reviewable priority file. Priority numbers are global an
 
 Impact and work are comparative planning estimates, not delivery promises. Proposed FQCNs remain subject to Stage 0 review.
 
+The original planning files retain historical names and status estimates.
+Use the [resource index](../../plugins/modules/README.md) for implemented modules.
+
 ## P0
 
 | Priority | Module | Impact | Work | Status |
@@ -19,10 +22,10 @@ Impact and work are comparative planning estimates, not delivery promises. Propo
 | 01 | [`core.user`](01-core-user.md) | Very high | Small | Existing — stabilize |
 | 02 | [`core.group`](02-core-group.md) | Very high | Small | Existing — stabilize |
 | 03 | [`managed.blueprint`](03-managed-blueprint.md) | Very high | Medium | Planned |
-| 04 | [`core.application`](04-core-application.md) | Very high | Medium | Stub — implement |
+| 04 | [`core.application`](04-core-application.md) | Very high | Medium | Existing — stabilize |
 | 05 | [`property_mapping.provider_scope`](05-property-mapping-provider-scope.md) | High | Medium | Planned |
 | 06 | [`crypto.certificate_key_pair`](06-crypto-certificate-key-pair.md) | High | Medium | Planned |
-| 07 | [`provider.oauth2`](07-provider-oauth2.md) | Very high | Large | Planned |
+| 07 | [`providers.oauth2`](07-provider-oauth2.md) | Very high | Large | Existing — stabilize |
 
 ## P1
 

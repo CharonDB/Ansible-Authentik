@@ -27,7 +27,7 @@ Agents may push their stage branch and open one PR. They must not merge or begin
 - [Review limits and human gate](review-rules.md)
 - [PR lifecycle and verification](pr-lifecycle.md)
 - [Agent task template](agent-task-template.md)
-- [Implementation rules](../agent-crud-implementation-workflow.md)
+- [CRUD resource design template](../crud-resource-design-template.md)
 
 ## Progress tracker
 
