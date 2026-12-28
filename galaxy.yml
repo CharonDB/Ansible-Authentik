@@ -1,7 +1,7 @@
 ---
 namespace: charondb
 name: authentik
-version: 0.1.0
+version: 0.2.0
 readme: README.md
 authors:
   - Charon De Beukelaer (@charondb)
@@ -29,6 +29,7 @@ build_ignore:
   - .ansible                    # local ansible runtime state
   - .aws                        # local AWS configuration
   - .codex                      # local Codex state
+  - .coverage                  # local coverage data
   - .env                        # local dev-stack credentials
   - .env.example
   - .github                     # CI config; also holds gitignored local skills
@@ -45,6 +46,7 @@ build_ignore:
   - dist                        # collection build output; never ship
   - docs                        # internal project docs (workflow, contracts, roadmap)
   - execution-environment.yml   # EE build recipe (consumers don't need it)
+  - htmlcov                    # generated coverage reports
   - Makefile                    # dev task runner
   - playbooks/test              # development playbooks depend on source-tree tests
   - pyproject.toml              # ruff/pytest/coverage config
