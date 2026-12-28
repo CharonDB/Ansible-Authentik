@@ -3,7 +3,7 @@ from uuid import UUID
 
 import pytest
 from ansible.errors import AnsibleError
-from authentik_client import AdminApi, CoreApi, ProvidersApi
+from authentik_client import AdminApi, CoreApi, ProvidersApi, UsageEnum
 
 from plugins.lookup.admin import file, settings
 from plugins.lookup.core import application, group, user
@@ -152,6 +152,7 @@ def test_file_filters(run_lookup, mock_api, mock_response, name):
     mock_response(client.admin, "admin_file_list")
     result = run(file, name=name, usage="media", manageable_only=False)
     assert [item["name"] for item in result] == ([] if name == "Test" else ["Test Resource"])
+    assert client.admin.admin_file_list.call_args.kwargs["usage"] is UsageEnum.MEDIA
     client.admin.admin_file_list.assert_called_once_with(
         usage="media", manageable_only=False, **({"search": name.lower()} if name else {})
     )

@@ -41,6 +41,7 @@ DOCUMENTATION:
     usage:
       description: File usage to list.
       type: str
+      choices: [media]
       default: media
     search:
       description: Search file names.

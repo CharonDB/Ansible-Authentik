@@ -41,6 +41,7 @@ options:
   usage:
     description: File usage to list.
     type: str
+    choices: [media]
     default: media
   search:
     description: Search file names.
@@ -83,6 +84,13 @@ class LookupModule(AuthentikModelLookupModule):
     def exec_lookup(self, terms):
         name = self.get_selector(terms, "name")
         filters = self.get_query_params(("usage", "search", "manageable_only"))
+        if "usage" in filters:
+            from authentik_client import UsageEnum
+
+            try:
+                filters["usage"] = UsageEnum(filters["usage"])
+            except ValueError:
+                raise LookupValidationError("File usage must be media.") from None
         if name is None:
             return self.client.admin.admin_file_list(**filters)
         if "search" in filters:
