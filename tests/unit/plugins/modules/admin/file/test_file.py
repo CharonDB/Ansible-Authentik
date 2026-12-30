@@ -5,7 +5,7 @@ from authentik_client import UsageEnum
 
 from plugins.modules.admin import file
 from tests.unit.base import BaseModuleTests
-from tests.unit.mixin import ModuleInitializationMixin
+from test.unit.plugins.modules.mixin import ModuleInitializationMixin
 
 
 class TestFile(BaseModuleTests, ModuleInitializationMixin):

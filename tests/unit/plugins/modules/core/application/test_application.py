@@ -5,7 +5,7 @@ import pytest
 
 from plugins.modules.core import application
 from tests.unit.base import BaseModuleTests
-from tests.unit.mixin import (
+from test.unit.plugins.modules.mixin import (
     ModuleInitializationMixin,
     ResourceCheckModeMixin,
     ResourceCreateMixin,

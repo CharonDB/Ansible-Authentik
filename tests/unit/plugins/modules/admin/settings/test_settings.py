@@ -6,7 +6,7 @@ import pytest
 
 from plugins.modules.admin import settings
 from tests.unit.base import BaseModuleTests
-from tests.unit.mixin import ModuleInitializationMixin
+from tests.unit.plugins.modules.mixin import ModuleInitializationMixin
 
 
 class TestSettings(BaseModuleTests, ModuleInitializationMixin):
