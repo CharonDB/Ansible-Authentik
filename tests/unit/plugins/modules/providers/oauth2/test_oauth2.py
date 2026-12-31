@@ -20,16 +20,7 @@ AUTHORIZATION_FLOW = "00000000-0000-4000-8000-000000000001"
 INVALIDATION_FLOW = "00000000-0000-4000-8000-000000000003"
 
 
-class TestOAuth2Provider(
-    BaseModuleTests,
-    ModuleInitializationMixin,
-    ResourceCreateMixin,
-    ResourceUpdateMixin,
-    ResourceDeleteMixin,
-    ResourceCheckModeMixin,
-    ResourceErrorMixin,
-    ResourceListLookupMixin,
-):
+class OAuth2ProviderConfig(BaseModuleTests):
     MODULE = oauth2
     RESOURCE_KEY = "provider"
 
@@ -101,6 +92,12 @@ class TestOAuth2Provider(
             "invalidation_flow": INVALIDATION_FLOW,
         }
 
+
+class TestOAuth2Initialization(OAuth2ProviderConfig, ModuleInitializationMixin):
+    pass
+
+
+class TestOAuth2Create(OAuth2ProviderConfig, ResourceCreateMixin):
     @pytest.mark.parametrize("field", ["authorization_flow", "invalidation_flow"])
     def test_missing_creation_flow(
         self, run_module, missing_resource, create_parameters, lookup_call, field
@@ -143,6 +140,20 @@ class TestOAuth2Provider(
             [call(slug=slug) for slug in flow_ids], any_order=True
         )
 
+    def test_create_strict_redirect_uris(
+        self, run_module, missing_resource, create_method, create_parameters
+    ):
+        urls = ["https://portal.example.invalid/callback", "https://app.example.invalid/callback"]
+        result = run_module(**create_parameters, redirect_uris=urls)
+        assert result["changed"] is True
+        create_method.assert_called_once()
+        payload = create_method.call_args.kwargs["o_auth2_provider_request"]
+        assert payload.to_dict()["redirect_uris"] == [
+            {"url": url, "matching_mode": "strict"} for url in urls
+        ]
+
+
+class TestOAuth2Flows(OAuth2ProviderConfig):
     def test_matching_flow_slug_is_idempotent(
         self, run_module, existing_resource, flows, mock_response, lookup_call
     ):
@@ -189,18 +200,8 @@ class TestOAuth2Provider(
         assert self.api.mock_calls == [lookup_call]
         self.client_class.return_value.close.assert_called_once_with()
 
-    def test_create_strict_redirect_uris(
-        self, run_module, missing_resource, create_method, create_parameters
-    ):
-        urls = ["https://portal.example.invalid/callback", "https://app.example.invalid/callback"]
-        result = run_module(**create_parameters, redirect_uris=urls)
-        assert result["changed"] is True
-        create_method.assert_called_once()
-        payload = create_method.call_args.kwargs["o_auth2_provider_request"]
-        assert payload.to_dict()["redirect_uris"] == [
-            {"url": url, "matching_mode": "strict"} for url in urls
-        ]
 
+class TestOAuth2Update(OAuth2ProviderConfig, ResourceUpdateMixin):
     def test_redirect_uri_update_is_idempotent(
         self, run_module, existing_resource, persist_update, update_method, lookup_call
     ):
@@ -218,6 +219,24 @@ class TestOAuth2Provider(
         assert run_module(**options)["changed"] is False
         update_method.assert_called_once()
 
+
+class TestOAuth2Delete(OAuth2ProviderConfig, ResourceDeleteMixin):
+    pass
+
+
+class TestOAuth2CheckMode(OAuth2ProviderConfig, ResourceCheckModeMixin):
+    pass
+
+
+class TestOAuth2Errors(OAuth2ProviderConfig, ResourceErrorMixin):
+    pass
+
+
+class TestOAuth2Lookup(OAuth2ProviderConfig, ResourceListLookupMixin):
+    pass
+
+
+class TestOAuth2Secrets(OAuth2ProviderConfig):
     @pytest.mark.parametrize("supply_secret", [False, True], ids=["generated", "supplied"])
     def test_create_and_repeat_keep_secret_private(
         self,
