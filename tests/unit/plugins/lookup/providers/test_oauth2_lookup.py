@@ -28,7 +28,8 @@ class TestOAuth2Lookup(
     DOMAIN = "providers"
     API_CLASS = ProvidersApi
     LIST_OPERATION = "providers_oauth2_list"
-    ERROR_OPERATION = "providers_oauth2_retrieve"
+    RETRIEVE_OPERATION = "providers_oauth2_retrieve"
+    ERROR_OPERATION = RETRIEVE_OPERATION
     ERROR_OPTIONS: ClassVar = {"id": 1}
 
     def check_page_results(self, results, first):
@@ -37,10 +38,10 @@ class TestOAuth2Lookup(
     @pytest.mark.parametrize("by_id", [False, True])
     def test_provider_metadata_excludes_secret(self, mock_response, by_id):
         if by_id:
-            provider = mock_response(self.api, "providers_oauth2_retrieve")
+            provider = mock_response(self.api, self.RETRIEVE_OPERATION)
             expected = call.providers_oauth2_retrieve(id=99)
         else:
-            provider = mock_response(self.api, "providers_oauth2_list").results[0]
+            provider = mock_response(self.api, self.LIST_OPERATION).results[0]
             expected = call.providers_oauth2_list()
 
         result = self.run_lookup(**({"id": 99} if by_id else {}))
@@ -64,7 +65,7 @@ class TestOAuth2Lookup(
             "client_type": "public",
             "ordering": "name",
         }
-        mock_response(self.api, "providers_oauth2_list")
+        mock_response(self.api, self.LIST_OPERATION)
         self.run_lookup(**filters, authorization_flow=str(pk), property_mappings=[str(pk)])
         self.api.providers_oauth2_list.assert_called_once_with(
             **filters, authorization_flow=pk, property_mappings=[pk]
@@ -86,9 +87,7 @@ class TestOAuth2Lookup(
         return request.param
 
     def test_api_failure_omits_response_details(self, mock_error):
-        mock_error(
-            self.api, "providers_oauth2_list", status=403, reason="synthetic-sensitive-detail"
-        )
+        mock_error(self.api, self.LIST_OPERATION, status=403, reason="synthetic-sensitive-detail")
         with pytest.raises(AnsibleError) as error:
             self.run_lookup([])
         assert str(error.value) == "OAuth2 provider lookup failed (HTTP 403)"

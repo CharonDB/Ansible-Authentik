@@ -13,12 +13,12 @@ class TestOAuth2SecretLookup(BaseLookupTests, LookupErrorMixin, LookupValidation
     MODULE = oauth2_secret
     DOMAIN = "providers"
     API_CLASS = ProvidersApi
-    ERROR_OPERATION = "providers_oauth2_list"
+    LIST_OPERATION = "providers_oauth2_list"
     ERROR_TERMS = ("portal",)
     VALIDATION_MESSAGE = "exactly one"
 
     def test_exact_name_returns_only_secret(self, mock_response):
-        provider = mock_response(self.api, "providers_oauth2_list").results[0]
+        provider = mock_response(self.api, self.LIST_OPERATION).results[0]
         assert self.run_lookup([provider.name]) == [provider.client_secret]
         self.api.providers_oauth2_list.assert_called_once_with(name=provider.name)
         self.client.close.assert_called_once_with()
@@ -31,7 +31,7 @@ class TestOAuth2SecretLookup(BaseLookupTests, LookupErrorMixin, LookupValidation
         "case", ["missing", "different", "ambiguous", "paginated", "unavailable", "error"]
     )
     def test_fail_closed(self, mock_response, case):
-        listing = mock_response(self.api, "providers_oauth2_list")
+        listing = mock_response(self.api, self.LIST_OPERATION)
         provider = listing.results[0]
         secret = provider.client_secret
         name = provider.name

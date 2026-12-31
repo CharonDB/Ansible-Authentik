@@ -15,11 +15,10 @@ class TestFileLookup(BaseLookupTests, LookupErrorMixin, LookupFilterMixin, Looku
     DOMAIN = "admin"
     API_CLASS = AdminApi
     LIST_OPERATION = "admin_file_list"
-    ERROR_OPERATION = LIST_OPERATION
 
     @pytest.mark.parametrize("name", [None, "Test Resource", "Test"])
     def test_file_filters(self, mock_response, name):
-        mock_response(self.api, "admin_file_list")
+        mock_response(self.api, self.LIST_OPERATION)
         result = self.run_lookup(name=name, usage="media", manageable_only=False)[0]
         assert [item["name"] for item in result] == ([] if name == "Test" else ["Test Resource"])
         assert self.api.admin_file_list.call_args.kwargs["usage"] is UsageEnum.MEDIA

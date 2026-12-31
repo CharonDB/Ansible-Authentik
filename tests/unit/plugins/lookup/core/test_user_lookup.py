@@ -22,7 +22,6 @@ class TestUserLookup(
     DOMAIN = "core"
     API_CLASS = CoreApi
     LIST_OPERATION = "core_users_list"
-    ERROR_OPERATION = LIST_OPERATION
 
     def check_page_results(self, results, first):
         assert type(results[0]["type"]) is str

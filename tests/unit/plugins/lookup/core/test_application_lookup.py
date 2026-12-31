@@ -22,18 +22,19 @@ class TestApplicationLookup(
     DOMAIN = "core"
     API_CLASS = CoreApi
     LIST_OPERATION = "core_applications_list"
-    ERROR_OPERATION = "core_applications_retrieve"
+    RETRIEVE_OPERATION = "core_applications_retrieve"
+    ERROR_OPERATION = RETRIEVE_OPERATION
     ERROR_TERMS = ("portal",)
 
     def test_application_by_slug(self, mock_response):
-        obj = mock_response(self.api, "core_applications_retrieve")
+        obj = mock_response(self.api, self.RETRIEVE_OPERATION)
         assert self.run_lookup([obj.slug])[0][0]["slug"] == obj.slug
         self.api.core_applications_retrieve.assert_called_once_with(slug=obj.slug)
 
     @pytest.mark.parametrize("all_pages", [False, True])
     @pytest.mark.parametrize("name", ["Test Resource", "missing"])
     def test_application_name_excludes_unrelated_results(self, mock_response, name, all_pages):
-        page = mock_response(self.api, "core_applications_list")
+        page = mock_response(self.api, self.LIST_OPERATION)
         page.pagination.next = 0
         page.results.append(page.results[0].model_copy(update={"name": "Unrelated"}))
         result = self.run_lookup(name=name, all_pages=all_pages)[0]
