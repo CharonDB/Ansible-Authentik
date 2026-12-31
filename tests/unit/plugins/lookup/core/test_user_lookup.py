@@ -11,13 +11,7 @@ from tests.unit.plugins.lookup.mixin import (
 )
 
 
-class TestUserLookup(
-    BaseLookupTests,
-    LookupErrorMixin,
-    LookupFilterMixin,
-    LookupPaginationMixin,
-    LookupValidationMixin,
-):
+class UserLookupConfig(BaseLookupTests):
     MODULE = user
     DOMAIN = "core"
     API_CLASS = CoreApi
@@ -47,3 +41,19 @@ class TestUserLookup(
             options,
             {"username": "test-user", "is_active": False},
         )
+
+
+class TestUserLookupErrors(UserLookupConfig, LookupErrorMixin):
+    pass
+
+
+class TestUserLookupFilters(UserLookupConfig, LookupFilterMixin):
+    pass
+
+
+class TestUserLookupPagination(UserLookupConfig, LookupPaginationMixin):
+    pass
+
+
+class TestUserLookupValidation(UserLookupConfig, LookupValidationMixin):
+    pass

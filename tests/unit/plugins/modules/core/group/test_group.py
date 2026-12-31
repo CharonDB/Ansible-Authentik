@@ -19,16 +19,7 @@ from tests.unit.plugins.modules.mixin import (
 PARENT_ID = "00000000-0000-4000-8000-000000000001"
 
 
-class TestGroup(
-    BaseModuleTests,
-    ModuleInitializationMixin,
-    ResourceCreateMixin,
-    ResourceUpdateMixin,
-    ResourceDeleteMixin,
-    ResourceCheckModeMixin,
-    ResourceErrorMixin,
-    ResourceListLookupMixin,
-):
+class GroupConfig(BaseModuleTests):
     MODULE = group
     RESOURCE_KEY = "group"
 
@@ -58,6 +49,28 @@ class TestGroup(
         "members": ([42], ("Unsupported parameters", "members")),
     }
 
+
+class TestGroupInitialization(GroupConfig, ModuleInitializationMixin):
+    pass
+
+
+class TestGroupCreate(GroupConfig, ResourceCreateMixin):
+    pass
+
+
+class TestGroupDelete(GroupConfig, ResourceDeleteMixin):
+    pass
+
+
+class TestGroupErrors(GroupConfig, ResourceErrorMixin):
+    pass
+
+
+class TestGroupLookup(GroupConfig, ResourceListLookupMixin):
+    pass
+
+
+class TestGroupParents(GroupConfig):
     @pytest.mark.parametrize("exists", [False, True], ids=["create", "update"])
     @pytest.mark.parametrize("matches", [0, 2], ids=["missing", "ambiguous"])
     def test_unresolvable_parent_stops_without_mutation(
@@ -99,12 +112,6 @@ class TestGroup(
         assert result["changed"] is False
         assert self.api.mock_calls == [lookup_call, call.core_groups_list(name="staff")]
 
-    def test_clear_memberships(self, run_module, existing_resource, persist_update, update_method):
-        options = {"users": [], "parents": [], "roles": []}
-        self._assert_update(run_module, update_method, options, options)
-        assert run_module(**options)["changed"] is False
-        update_method.assert_called_once()
-
     @pytest.mark.parametrize("exists", [False, True], ids=["create", "update"])
     def test_named_parent_is_sent_as_uuid(
         self, request, run_module, load_response, create_method, update_method, exists
@@ -129,6 +136,16 @@ class TestGroup(
             payload = create_method.call_args.kwargs["group_request"]
         assert payload.model_dump(mode="json")["parents"] == [str(parent_id)]
 
+
+class TestGroupUpdate(GroupConfig, ResourceUpdateMixin):
+    def test_clear_memberships(self, run_module, existing_resource, persist_update, update_method):
+        options = {"users": [], "parents": [], "roles": []}
+        self._assert_update(run_module, update_method, options, options)
+        assert run_module(**options)["changed"] is False
+        update_method.assert_called_once()
+
+
+class TestGroupCheckMode(GroupConfig, ResourceCheckModeMixin):
     @pytest.mark.xfail(
         strict=True,
         raises=AssertionError,

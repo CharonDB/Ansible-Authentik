@@ -9,12 +9,26 @@ from tests.unit.plugins.lookup.base import BaseLookupTests
 from tests.unit.plugins.lookup.mixin import LookupErrorMixin, LookupValidationMixin
 
 
-class TestSettingsLookup(BaseLookupTests, LookupErrorMixin, LookupValidationMixin):
+class SettingsLookupConfig(BaseLookupTests):
     MODULE = settings
     DOMAIN = "admin"
     API_CLASS = AdminApi
     ERROR_OPERATION = "admin_settings_retrieve_without_preload_content"
 
+    @pytest.fixture
+    def invalid_lookup(self):
+        return ["unexpected"], {}
+
+
+class TestSettingsLookupErrors(SettingsLookupConfig, LookupErrorMixin):
+    pass
+
+
+class TestSettingsLookupValidation(SettingsLookupConfig, LookupValidationMixin):
+    pass
+
+
+class TestSettingsLookupResponse(SettingsLookupConfig):
     @pytest.mark.parametrize(
         "status,body",
         [(200, b'{"flags":{"flows_continuous_login":false}}'), (403, b"private"), (200, b"[]")],
@@ -31,6 +45,3 @@ class TestSettingsLookup(BaseLookupTests, LookupErrorMixin, LookupValidationMixi
             assert "private" not in str(error.value)
         response.__exit__.assert_called_once()
 
-    @pytest.fixture
-    def invalid_lookup(self):
-        return ["unexpected"], {}

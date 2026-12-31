@@ -20,16 +20,7 @@ USERNAME = "alice"
 GROUP_ID = "00000000-0000-4000-8000-000000000002"
 
 
-class TestUser(
-    BaseModuleTests,
-    ModuleInitializationMixin,
-    ResourceCreateMixin,
-    ResourceUpdateMixin,
-    ResourceDeleteMixin,
-    ResourceCheckModeMixin,
-    ResourceErrorMixin,
-    ResourceListLookupMixin,
-):
+class UserConfig(BaseModuleTests):
     MODULE = user
     RESOURCE_KEY = "user"
 
@@ -75,6 +66,32 @@ class TestUser(
         "password": ("placeholder", ("Unsupported parameters", "password")),
     }
 
+
+class TestUserInitialization(UserConfig, ModuleInitializationMixin):
+    pass
+
+
+class TestUserCreate(UserConfig, ResourceCreateMixin):
+    pass
+
+
+class TestUserUpdate(UserConfig, ResourceUpdateMixin):
+    pass
+
+
+class TestUserDelete(UserConfig, ResourceDeleteMixin):
+    pass
+
+
+class TestUserErrors(UserConfig, ResourceErrorMixin):
+    pass
+
+
+class TestUserLookup(UserConfig, ResourceListLookupMixin):
+    pass
+
+
+class TestUserGroups(UserConfig):
     @pytest.mark.parametrize("matches", [0, 2], ids=["missing", "ambiguous"])
     @pytest.mark.parametrize("exists", [False, True], ids=["create", "update"])
     def test_unresolvable_group_stops_without_mutation(
@@ -110,6 +127,8 @@ class TestUser(
 
         self.client_class.return_value.close.assert_called_once_with()
 
+
+class TestUserCheckMode(UserConfig, ResourceCheckModeMixin):
     @pytest.mark.xfail(
         strict=True,
         raises=AssertionError,

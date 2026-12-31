@@ -17,13 +17,7 @@ from tests.unit.plugins.lookup.mixin import (
 )
 
 
-class TestOAuth2Lookup(
-    BaseLookupTests,
-    LookupErrorMixin,
-    LookupFilterMixin,
-    LookupPaginationMixin,
-    LookupValidationMixin,
-):
+class OAuth2LookupConfig(BaseLookupTests):
     MODULE = oauth2
     DOMAIN = "providers"
     API_CLASS = ProvidersApi
@@ -35,6 +29,37 @@ class TestOAuth2Lookup(
     def check_page_results(self, results, first):
         assert all("client_secret" not in item for item in results)
 
+    @pytest.fixture(
+        params=[
+            ([""], {}),
+            (["a", "b"], {}),
+            (["a"], {"name": "b"}),
+            (["a"], {"id": 1}),
+            ([], {"id": 1, "page": 1}),
+            ([], {"id": 0}),
+            ([], {"signing_key": "bad"}),
+            ([], {"property_mappings": ["bad"]}),
+        ]
+    )
+    def invalid_lookup(self, request):
+        return request.param
+
+    @pytest.fixture(params=[True, False], ids=["term", "keyword"])
+    def lookup_filters(self, request):
+        if request.param:
+            return ["Portal"], {}, {"name": "Portal"}
+        return [], {"name": "Portal"}, {"name": "Portal"}
+
+
+class TestOAuth2LookupPagination(OAuth2LookupConfig, LookupPaginationMixin):
+    pass
+
+
+class TestOAuth2LookupValidation(OAuth2LookupConfig, LookupValidationMixin):
+    pass
+
+
+class TestOAuth2LookupResult(OAuth2LookupConfig):
     @pytest.mark.parametrize("by_id", [False, True])
     def test_provider_metadata_excludes_secret(self, mock_response, by_id):
         if by_id:
@@ -55,6 +80,8 @@ class TestOAuth2Lookup(
         assert self.api.mock_calls == [expected]
         self.client.close.assert_called_once_with()
 
+
+class TestOAuth2LookupFilters(OAuth2LookupConfig, LookupFilterMixin):
     def test_provider_filters(self, mock_response):
         pk = UUID(int=1)
         filters = {
@@ -71,30 +98,11 @@ class TestOAuth2Lookup(
             **filters, authorization_flow=pk, property_mappings=[pk]
         )
 
-    @pytest.fixture(
-        params=[
-            ([""], {}),
-            (["a", "b"], {}),
-            (["a"], {"name": "b"}),
-            (["a"], {"id": 1}),
-            ([], {"id": 1, "page": 1}),
-            ([], {"id": 0}),
-            ([], {"signing_key": "bad"}),
-            ([], {"property_mappings": ["bad"]}),
-        ]
-    )
-    def invalid_lookup(self, request):
-        return request.param
 
+class TestOAuth2LookupErrors(OAuth2LookupConfig, LookupErrorMixin):
     def test_api_failure_omits_response_details(self, mock_error):
         mock_error(self.api, self.LIST_OPERATION, status=403, reason="synthetic-sensitive-detail")
         with pytest.raises(AnsibleError) as error:
             self.run_lookup([])
         assert str(error.value) == "OAuth2 provider lookup failed (HTTP 403)"
         self.client.close.assert_called_once_with()
-
-    @pytest.fixture(params=[True, False], ids=["term", "keyword"])
-    def lookup_filters(self, request):
-        if request.param:
-            return ["Portal"], {}, {"name": "Portal"}
-        return [], {"name": "Portal"}, {"name": "Portal"}

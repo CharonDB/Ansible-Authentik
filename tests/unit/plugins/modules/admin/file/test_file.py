@@ -8,7 +8,7 @@ from tests.unit.base import BaseModuleTests
 from tests.unit.plugins.modules.mixin import ModuleInitializationMixin
 
 
-class TestFile(BaseModuleTests, ModuleInitializationMixin):
+class FileConfig(BaseModuleTests):
     MODULE = file
     RESOURCE_KEY = "file"
 
@@ -19,6 +19,12 @@ class TestFile(BaseModuleTests, ModuleInitializationMixin):
     REQUIRED_PARAMETERS: ClassVar[dict] = {"name": "Branding/Logo.svg"}
     INVALID_PARAMETERS: ClassVar[dict] = {"usage": ("invalid", ("usage", "media", "invalid"))}
 
+
+class TestFileInitialization(FileConfig, ModuleInitializationMixin):
+    pass
+
+
+class TestFileUpload(FileConfig):
     def test_upload_and_repeat(
         self, run_module, existing_resource, source, lookup_call, create_call
     ):
@@ -42,6 +48,8 @@ class TestFile(BaseModuleTests, ModuleInitializationMixin):
         assert result["file"]["name"] == existing_resource.name
         assert self.api.mock_calls == [lookup_call]
 
+
+class TestFileDelete(FileConfig):
     def test_delete_exact_match_and_repeat(
         self, run_module, existing_resource, lookup_call, delete_call
     ):
@@ -61,6 +69,8 @@ class TestFile(BaseModuleTests, ModuleInitializationMixin):
         assert repeated["changed"] is False
         assert self.api.mock_calls == [lookup_call, delete_call, lookup_call]
 
+
+class TestFileCheckMode(FileConfig):
     @pytest.mark.parametrize(
         ("exists", "state", "changed"),
         [
@@ -81,6 +91,8 @@ class TestFile(BaseModuleTests, ModuleInitializationMixin):
             assert "file" not in result
         assert self.api.mock_calls == [lookup_call]
 
+
+class TestFileValidation(FileConfig):
     @pytest.mark.parametrize("name", [None, "", "  \t "], ids=["missing", "empty", "whitespace"])
     def test_invalid_name_stops_before_lookup(self, run_module, name):
         result = run_module(name=name, expected_code=1)
@@ -107,6 +119,8 @@ class TestFile(BaseModuleTests, ModuleInitializationMixin):
         assert self.api.mock_calls == [lookup_call]
         self.client_class.return_value.close.assert_called_once_with()
 
+
+class TestFileErrors(FileConfig):
     def test_lookup_failure_prevents_upload(self, run_module, source, lookup_call, mock_error):
         error = mock_error(self.api, self.LOOKUP_OPERATION, status=403, reason="Forbidden")
         result = run_module(src=source, expected_code=1)

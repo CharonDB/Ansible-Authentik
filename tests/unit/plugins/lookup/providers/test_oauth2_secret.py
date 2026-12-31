@@ -9,7 +9,7 @@ from tests.unit.plugins.lookup.base import BaseLookupTests
 from tests.unit.plugins.lookup.mixin import LookupErrorMixin, LookupValidationMixin
 
 
-class TestOAuth2SecretLookup(BaseLookupTests, LookupErrorMixin, LookupValidationMixin):
+class OAuth2SecretLookupConfig(BaseLookupTests):
     MODULE = oauth2_secret
     DOMAIN = "providers"
     API_CLASS = ProvidersApi
@@ -17,15 +17,25 @@ class TestOAuth2SecretLookup(BaseLookupTests, LookupErrorMixin, LookupValidation
     ERROR_TERMS = ("portal",)
     VALIDATION_MESSAGE = "exactly one"
 
+    @pytest.fixture(params=[[], [" "], ["a", "b"], [42]])
+    def invalid_lookup(self, request):
+        return request.param, {}
+
+
+class TestOAuth2SecretLookupErrors(OAuth2SecretLookupConfig, LookupErrorMixin):
+    pass
+
+
+class TestOAuth2SecretLookupValidation(OAuth2SecretLookupConfig, LookupValidationMixin):
+    pass
+
+
+class TestOAuth2SecretLookupResult(OAuth2SecretLookupConfig):
     def test_exact_name_returns_only_secret(self, mock_response):
         provider = mock_response(self.api, self.LIST_OPERATION).results[0]
         assert self.run_lookup([provider.name]) == [provider.client_secret]
         self.api.providers_oauth2_list.assert_called_once_with(name=provider.name)
         self.client.close.assert_called_once_with()
-
-    @pytest.fixture(params=[[], [" "], ["a", "b"], [42]])
-    def invalid_lookup(self, request):
-        return request.param, {}
 
     @pytest.mark.parametrize(
         "case", ["missing", "different", "ambiguous", "paginated", "unavailable", "error"]
