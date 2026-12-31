@@ -44,4 +44,3 @@ class TestSettingsLookupResponse(SettingsLookupConfig):
                 self.run_lookup()
             assert "private" not in str(error.value)
         response.__exit__.assert_called_once()
-
