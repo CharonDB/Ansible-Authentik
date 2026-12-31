@@ -28,7 +28,9 @@ class LookupErrorMixin:
     @pytest.mark.parametrize("status", [403, 404, None])
     def test_sdk_failure(self, status):
         plugin = make_lookup(self.MODULE, **(self.ERROR_OPTIONS or {}))
-        operation = self.ERROR_OPERATION if self.ERROR_OPERATION is not None else self.LIST_OPERATION
+        operation = (
+            self.ERROR_OPERATION if self.ERROR_OPERATION is not None else self.LIST_OPERATION
+        )
         method = getattr(self.api, operation)
         if status is None:
             error = ValueError(DETAIL)
