@@ -5,7 +5,7 @@ import pytest
 
 from plugins.modules.core import application
 from tests.unit.base import BaseModuleTests
-from tests.unit.mixin import (
+from tests.unit.plugins.modules.mixin import (
     ModuleInitializationMixin,
     ResourceCheckModeMixin,
     ResourceCreateMixin,
@@ -15,15 +15,7 @@ from tests.unit.mixin import (
 )
 
 
-class TestApplication(
-    BaseModuleTests,
-    ModuleInitializationMixin,
-    ResourceCreateMixin,
-    ResourceUpdateMixin,
-    ResourceDeleteMixin,
-    ResourceCheckModeMixin,
-    ResourceErrorMixin,
-):
+class ApplicationConfig(BaseModuleTests):
     MODULE = application
     RESOURCE_KEY = "application"
 
@@ -69,11 +61,35 @@ class TestApplication(
     def create_parameters(self, required_parameters):
         return {**required_parameters, "name": "Portal"}
 
+
+class TestApplicationInitialization(ApplicationConfig, ModuleInitializationMixin):
+    pass
+
+
+class TestApplicationCreate(ApplicationConfig, ResourceCreateMixin):
     def test_create_requires_name(self, run_module, missing_resource, lookup_call):
         result = run_module(expected_code=1)
         assert "name" in result["msg"]
         assert self.api.mock_calls == [lookup_call]
 
+
+class TestApplicationUpdate(ApplicationConfig, ResourceUpdateMixin):
+    pass
+
+
+class TestApplicationDelete(ApplicationConfig, ResourceDeleteMixin):
+    pass
+
+
+class TestApplicationCheckMode(ApplicationConfig, ResourceCheckModeMixin):
+    pass
+
+
+class TestApplicationErrors(ApplicationConfig, ResourceErrorMixin):
+    pass
+
+
+class TestApplicationProviders(ApplicationConfig):
     @pytest.mark.parametrize("exists", [False, True], ids=["create", "update"])
     @pytest.mark.parametrize("matches", [0, 2], ids=["missing", "ambiguous"])
     def test_unresolvable_provider(

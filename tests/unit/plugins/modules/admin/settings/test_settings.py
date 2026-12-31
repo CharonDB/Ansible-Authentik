@@ -6,10 +6,10 @@ import pytest
 
 from plugins.modules.admin import settings
 from tests.unit.base import BaseModuleTests
-from tests.unit.mixin import ModuleInitializationMixin
+from tests.unit.plugins.modules.mixin import ModuleInitializationMixin
 
 
-class TestSettings(BaseModuleTests, ModuleInitializationMixin):
+class SettingsConfig(BaseModuleTests):
     MODULE = settings
     RESOURCE_KEY = "settings"
     REQUIRED_PARAMETERS: ClassVar[dict] = {}
@@ -36,14 +36,6 @@ class TestSettings(BaseModuleTests, ModuleInitializationMixin):
         "pagination_max_page_size": 200,
     }
 
-    def test_invalid_state(self, run_module, transport):
-        """Tenant settings have no absent state."""
-        result = run_module(state="absent", expected_code=1)
-        assert "Unsupported parameters" in result["msg"]
-        assert "state" in result["msg"]
-        self.client_class.assert_not_called()
-        transport.assert_not_called()
-
     @staticmethod
     def _assert_requests(transport, *requests):
         assert transport.call_count == len(requests)
@@ -57,6 +49,18 @@ class TestSettings(BaseModuleTests, ModuleInitializationMixin):
                 assert headers["Content-Type"] == "application/json"
             assert payload == body
 
+
+class TestSettingsInitialization(SettingsConfig, ModuleInitializationMixin):
+    def test_invalid_state(self, run_module, transport):
+        """Tenant settings have no absent state."""
+        result = run_module(state="absent", expected_code=1)
+        assert "Unsupported parameters" in result["msg"]
+        assert "state" in result["msg"]
+        self.client_class.assert_not_called()
+        transport.assert_not_called()
+
+
+class TestSettingsRead(SettingsConfig):
     @pytest.mark.parametrize("check_mode", [False, True])
     def test_read_only(self, run_module, transport, current_settings, check_mode):
         result = run_module(_ansible_check_mode=check_mode)
@@ -64,6 +68,8 @@ class TestSettings(BaseModuleTests, ModuleInitializationMixin):
         assert result["settings"] == current_settings
         self._assert_requests(transport, ("GET", None))
 
+
+class TestSettingsUpdate(SettingsConfig):
     def test_partial_update_and_repeat(
         self, run_module, transport, current_settings, update_parameter
     ):
@@ -117,6 +123,8 @@ class TestSettings(BaseModuleTests, ModuleInitializationMixin):
         assert result["settings"] == current_settings
         self._assert_requests(transport, ("GET", None))
 
+
+class TestSettingsErrors(SettingsConfig):
     @pytest.mark.parametrize(
         ("method", "status", "reason"),
         [("GET", 403, "Forbidden"), ("PATCH", 400, "Bad Request"), ("PATCH", 503, "Unavailable")],
