@@ -6,7 +6,7 @@ import pytest
 
 from plugins.modules.core import user
 from tests.unit.base import BaseModuleTests
-from test.unit.plugins.modules.mixin import (
+from tests.unit.plugins.modules.mixin import (
     ModuleInitializationMixin,
     ResourceCheckModeMixin,
     ResourceCreateMixin,
