@@ -51,10 +51,6 @@ class SettingsConfig(BaseModuleTests):
 
 
 class TestSettingsInitialization(SettingsConfig, ModuleInitializationMixin):
-    pass
-
-
-class TestSettingsValidation(SettingsConfig):
     def test_invalid_state(self, run_module, transport):
         """Tenant settings have no absent state."""
         result = run_module(state="absent", expected_code=1)
