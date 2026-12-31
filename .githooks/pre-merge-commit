@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+
+exec ./.venv/bin/python -m pytest tests/unit -rx --cov=plugins/modules --cov=plugins/lookup --cov-report=term-missing

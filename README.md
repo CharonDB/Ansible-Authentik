@@ -148,8 +148,20 @@ ansible-playbook -i localhost, playbooks/lookup/resource_lookups.yml
 ```
 
 Run `.venv/bin/pytest tests/unit -rx` for resource, shared utility and lookup
-tests. The [CI workflow](.github/workflows/lint.yml) checks Ruff lint and
-formatting. Live checks require a separate development instance.
+tests. CI runs these unit tests with coverage for both `plugins/modules/` and `plugins/lookup/`, checks Ruff lint, and formatting on pull requests. Live checks require a
+separate development instance.
+
+To run the unit tests with module coverage before local merge commits,
+install the repository's Git hook:
+
+```bash
+git config --local core.hooksPath .githooks
+```
+
+This replaces any existing `core.hooksPath` setting. Git does not run the
+`pre-merge-commit` hook for fast-forward or squash merges, or after resolving
+merge conflicts. GitHub merges rely on CI rather than local hooks.
+
 Keep lookup options synchronized between inline Python documentation and
 adjacent YAML. Resource module documentation lives in adjacent YAML.
 
