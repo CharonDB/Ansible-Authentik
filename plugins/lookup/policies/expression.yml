@@ -1,0 +1,62 @@
+DOCUMENTATION:
+  name: expression
+  author:
+  - Charon De Beukelaer (@charondb)
+  short_description: Look up Authentik expression policies
+  description:
+  - Retrieve one expression policy by UUID or list expression policies matching filters.
+  requirements:
+  - authentik_client
+  options:
+    server_url:
+      description: Authentik server URL.
+      type: str
+      required: true
+      env:
+      - name: AUTHENTIK_SERVER_URL
+      vars:
+      - name: authentik_server_url
+    api_token:
+      description: API token with read access to the requested resource.
+      type: str
+      required: true
+      env:
+      - name: AUTHENTIK_API_TOKEN
+      vars:
+      - name: authentik_api_token
+    verify_ssl:
+      description: Verify the server TLS certificate.
+      type: bool
+      default: true
+      vars:
+      - name: authentik_verify_ssl
+    _terms:
+      description: One optional expression policy UUID.
+    policy_uuid:
+      description: Retrieve one expression policy by UUID.
+      type: str
+    name:
+      description: Filter by policy name.
+      type: str
+    expression:
+      description: Filter by expression content.
+      type: str
+    execution_logging:
+      description: Filter by execution logging status.
+      type: bool
+    search:
+      description: Search term for expression policies.
+      type: str
+    ordering:
+      description: Field used to order expression policies.
+      type: str
+    page:
+      description: Return a single page by number, starting at 1.
+      type: int
+    page_size:
+      description: Number of policies requested per page.
+      type: int
+    all_pages:
+      description: Fetch all matching policies unless page or policy_uuid is set.
+      type: bool
+      default: true
