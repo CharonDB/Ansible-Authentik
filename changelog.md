@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.0
+
+### Access control and RBAC
+
+#### Modules
+
+| Module | Purpose |
+| --- | --- |
+| `charondb.authentik.policies.expression` | Manage expression policy names, expressions and execution logging |
+
+#### Lookup plugins
+
+| Lookup plugin | Purpose |
+| --- | --- |
+| `charondb.authentik.policies.expression` | Retrieve expression policies by UUID or filter them by name and configuration |
+
 ## 0.2.0
 
 ### Lookup plugins and standardization
