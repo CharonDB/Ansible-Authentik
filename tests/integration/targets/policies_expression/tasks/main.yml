@@ -1,0 +1,133 @@
+---
+- name: Choose a unique expression policy name
+  ansible.builtin.set_fact:
+    policy_name: "ansible-expression-{{ lookup('ansible.builtin.password', '/dev/null', chars=['ascii_lowercase'], length=16) }}"
+
+- name: Exercise expression policy management and lookup
+  module_defaults:
+    charondb.authentik.policies.expression:
+      server_url: "{{ authentik_server_url }}"
+      api_token: "{{ authentik_api_token }}"
+      name: "{{ policy_name }}"
+  block:
+    - name: Preview creation
+      charondb.authentik.policies.expression:
+        expression: return True
+        execution_logging: true
+      check_mode: true
+      register: preview
+
+    - name: Verify the preview left the policy absent
+      ansible.builtin.assert:
+        that:
+          - preview is changed
+          - lookup('charondb.authentik.policies.expression', name=policy_name) | length == 0
+
+    - name: Create the policy
+      charondb.authentik.policies.expression:
+        expression: return True
+        execution_logging: true
+      register: created
+
+    - name: Repeat creation
+      charondb.authentik.policies.expression:
+        expression: return True
+        execution_logging: true
+      register: repeated
+
+    - name: Verify creation, idempotence and filtered lookup
+      ansible.builtin.assert:
+        that:
+          - created is changed
+          - repeated is not changed
+          - created.policy.name == policy_name
+          - matches | length == 1
+          - matches[0].pk == created.policy.pk
+          - matches[0].expression == 'return True'
+          - matches[0].execution_logging
+      vars:
+        matches: "{{ lookup('charondb.authentik.policies.expression', name=policy_name, execution_logging=true) }}"
+
+    - name: Preview an expression change
+      charondb.authentik.policies.expression:
+        expression: return False
+      check_mode: true
+      register: preview
+
+    - name: Verify the original expression by UUID
+      ansible.builtin.assert:
+        that:
+          - preview is changed
+          - saved.pk == created.policy.pk
+          - saved.expression == 'return True'
+      vars:
+        saved: "{{ lookup('charondb.authentik.policies.expression', created.policy.pk) | first }}"
+
+    - name: Change only the expression
+      charondb.authentik.policies.expression:
+        expression: return False
+      register: updated
+
+    - name: Verify logging was preserved
+      ansible.builtin.assert:
+        that:
+          - updated is changed
+          - updated.policy.execution_logging
+          - updated.policy.expression == 'return False'
+
+    - name: Disable logging without supplying the expression
+      charondb.authentik.policies.expression:
+        execution_logging: false
+      register: disabled
+
+    - name: Reapply both updated fields
+      charondb.authentik.policies.expression:
+        expression: return False
+        execution_logging: false
+      register: repeated
+
+    - name: Preview deletion
+      charondb.authentik.policies.expression:
+        state: absent
+      check_mode: true
+      register: preview
+
+    - name: Verify the updated policy still exists after the preview
+      ansible.builtin.assert:
+        that:
+          - disabled is changed
+          - repeated is not changed
+          - preview is changed
+          - saved.pk == created.policy.pk
+          - saved.expression == 'return False'
+          - not saved.execution_logging
+      vars:
+        saved: "{{ lookup('charondb.authentik.policies.expression', policy_uuid=created.policy.pk) | first }}"
+
+    - name: Delete the policy
+      charondb.authentik.policies.expression:
+        state: absent
+      register: deleted
+
+    - name: Repeat deletion
+      charondb.authentik.policies.expression:
+        state: absent
+      register: repeated
+
+    - name: Verify deletion and idempotence
+      ansible.builtin.assert:
+        that:
+          - deleted is changed
+          - repeated is not changed
+          - lookup('charondb.authentik.policies.expression', name=policy_name) | length == 0
+
+  always:
+    - name: Remove the fixture if a test interrupted the lifecycle
+      charondb.authentik.policies.expression:
+        state: absent
+      when: created is defined
+
+    - name: Verify cleanup
+      ansible.builtin.assert:
+        that:
+          - lookup('charondb.authentik.policies.expression', name=policy_name) | length == 0
