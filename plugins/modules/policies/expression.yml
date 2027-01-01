@@ -1,0 +1,54 @@
+DOCUMENTATION:
+  module: expression
+  short_description: Manage Authentik expression policies
+  description:
+    - Create, update and delete Authentik expression policies.
+  version_added: "0.3.0"
+  author:
+    - Charon De Beukelaer (@charondb)
+  requirements:
+    - authentik_client
+  notes:
+    - Check mode is supported.
+    - Omitted optional fields are left unchanged on existing policies.
+  extends_documentation_fragment:
+    - charondb.authentik.base.PROVIDER
+  options:
+    name:
+      description: Exact expression policy name.
+      type: str
+      required: true
+    expression:
+      description: Python expression evaluated by the policy.
+      type: str
+    execution_logging:
+      description: Whether policy execution is logged.
+      type: bool
+    state:
+      description: Whether the expression policy should exist.
+      type: str
+      choices: [present, absent]
+      default: present
+
+EXAMPLES: |
+  - name: Allow users in the engineering group
+    charondb.authentik.policies.expression:
+      name: Engineering access
+      expression: "return ak_is_group_member(request.user, name='Engineering')"
+      execution_logging: true
+      state: present
+
+  - name: Ensure the expression policy is absent
+    charondb.authentik.policies.expression:
+      name: Engineering access
+      state: absent
+
+RETURN:
+  policy:
+    description: The expression policy returned by the Authentik API.
+    type: dict
+    returned: when state is present and the policy already exists or was created
+  changed:
+    description: Whether any change was made.
+    type: bool
+    returned: always
